@@ -3,16 +3,20 @@ $schema: https://moonrepo.dev/schemas/project.json
 language: typescript
 
 project:
-  name: nuxt
-  description: NuxtApp
-  owner: MauroGonzalez51
-  maintainers: ["MauroGonzalez51"]
+    name: nuxt
+    description: NuxtApp
+    owner: MauroGonzalez51
+    maintainers: ["MauroGonzalez51"]
 
 tasks:
-  dev:
-    command: npx nuxi dev
-    toolchain: node
+    dev:
+        command: npx nuxi dev
+        toolchain: node
 
-  prepare:
-    command: npx nuxi prepare
-    toolchain: node
+    prepare:
+        command: npx nuxi prepare
+        toolchain: node
+
+    drizzle-push:
+        command: npx drizzle-kit push
+        toolchain: node
