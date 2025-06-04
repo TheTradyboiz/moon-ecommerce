@@ -1,6 +1,0 @@
-[workspace]
-resolver = '2'
-members = ['apps/actix']
-
-[profile.release]
-lto = true

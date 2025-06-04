@@ -6,7 +6,7 @@ moon-ecommerce is a template project designed for building e-commerce applicatio
 
 - **[Moonrepo](https://moonrepo.dev/):** A tool for managing monorepositories, enabling the organization and optimization of multiple projects in a single repository.
 - **[Nuxt.js](https://nuxt.com/):** A framework based on Vue.js for building modern web applications, with support for SSR (Server-Side Rendering) and static site generation.
-- **[Actix](https://actix.rs/):** A web framework in Rust, ideal for building fast, secure, and scalable APIs.
+<!-- - **[Actix](https://actix.rs/):** A web framework in Rust, ideal for building fast, secure, and scalable APIs. -->
 
 ## Features
 
