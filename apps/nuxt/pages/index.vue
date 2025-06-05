@@ -1,3 +1,17 @@
+<script setup lang="ts">
+    const { $broadcast } = useNuxtApp();
+
+    onMounted(() => {
+        $broadcast.on(
+            "message",
+            () => {
+                console.log("Button was clicked on other page");
+            },
+            { autoCleanup: true },
+        );
+    });
+</script>
+
 <template>
-    <div>Hello there!</div>
+    <button @click="$broadcast.notify({ event: 'message' })">Click me</button>
 </template>
