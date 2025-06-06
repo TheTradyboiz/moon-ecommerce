@@ -11,7 +11,7 @@ import {
     jsonb,
     primaryKey,
 } from "drizzle-orm/pg-core";
-import { images } from "./index";
+import { images, shoppingBagProducts } from "./index";
 
 export const productStatus = pgEnum("product_status", [
     "in-stock",
@@ -40,6 +40,7 @@ export const productsRelations = relations(products, ({ many }) => ({
     translations: many(productsTranslations),
     images: many(productImages),
     categories: many(productCategories),
+    shoppingBag: many(shoppingBagProducts),
 }));
 
 // ! --------------------------------------------------------------------------------------------|>
@@ -47,10 +48,12 @@ export const productsRelations = relations(products, ({ many }) => ({
 export const productsTranslations = pgTable("product_translations", {
     id: serial("id").primaryKey(),
     locale: varchar("locale", { length: 5 }).notNull(),
-    productId: integer("product_id").references(() => products.id, {
-        onDelete: "cascade",
-        onUpdate: "cascade",
-    }),
+    productId: integer("product_id")
+        .notNull()
+        .references(() => products.id, {
+            onDelete: "cascade",
+            onUpdate: "cascade",
+        }),
     name: varchar("name", { length: 255 }).notNull(),
     description: text("description"),
     specs: jsonb("specs"),
@@ -115,10 +118,12 @@ export const categoriesRelations = relations(categories, ({ many }) => ({
 
 export const categoriesTranslations = pgTable("categories_translations", {
     id: serial("id").primaryKey(),
-    categoryId: integer("category_id").references(() => categories.id, {
-        onDelete: "cascade",
-        onUpdate: "cascade",
-    }),
+    categoryId: integer("category_id")
+        .notNull()
+        .references(() => categories.id, {
+            onDelete: "cascade",
+            onUpdate: "cascade",
+        }),
     locale: varchar("locale", { length: 5 }).notNull(),
     name: varchar("name", { length: 255 }).notNull(),
     description: text("description"),

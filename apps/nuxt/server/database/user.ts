@@ -9,6 +9,7 @@ import {
     boolean,
     uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { shoppingBag } from "./index";
 
 export const users = pgTable("users", {
     id: serial("id").primaryKey(),
@@ -25,18 +26,21 @@ export const users = pgTable("users", {
         .notNull(),
 });
 
-export const usersRelations = relations(users, ({ many }) => ({
+export const usersRelations = relations(users, ({ many, one }) => ({
     address: many(userAddresses),
+    shoppingBag: one(shoppingBag),
 }));
 
 export const userAddresses = pgTable(
     "user_addresses",
     {
         id: serial("id").primaryKey(),
-        userId: integer("user_id").references(() => users.id, {
-            onDelete: "cascade",
-            onUpdate: "cascade",
-        }),
+        userId: integer("user_id")
+            .notNull()
+            .references(() => users.id, {
+                onDelete: "cascade",
+                onUpdate: "cascade",
+            }),
         firstName: varchar("first_name", { length: 100 }).notNull(),
         lastName: varchar("last_name", { length: 100 }),
         company: varchar("company", { length: 100 }),
