@@ -1,3 +1,10 @@
+/**
+ * TODO
+ * 
+ * Separate this into different modules
+ * 
+ */
+
 import { relations } from "drizzle-orm";
 import {
     pgTable,
@@ -8,7 +15,7 @@ import {
     integer,
     boolean,
     timestamp,
-    PrimaryKey,
+    primaryKey,
     jsonb,
     customType,
     uniqueIndex,
@@ -103,7 +110,9 @@ export const images = pgTable("images", {
     createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const imagesRelations = relations(images, () => ({}));
+export const imagesRelations = relations(images, ({ many }) => ({
+    products: many(productImages),
+}));
 
 // ! ---------------------------------------------------------------------|>
 
@@ -130,6 +139,8 @@ export const products = pgTable("products", {
 
 export const productsRelations = relations(products, ({ many }) => ({
     translations: many(productsTranslations),
+    images: many(productImages),
+    categories: many(productCategories),
 }));
 
 export const productsTranslations = pgTable("product_translations", {
@@ -150,6 +161,97 @@ export const productsTranslationsRelations = relations(
         product: one(products, {
             fields: [productsTranslations.productId],
             references: [products.id],
+        }),
+    }),
+);
+
+export const productImages = pgTable(
+    "product_images",
+    {
+        productId: integer("product_id")
+            .notNull()
+            .references(() => products.id, {
+                onDelete: "cascade",
+                onUpdate: "cascade",
+            }),
+        imageId: integer("image_id")
+            .notNull()
+            .references(() => images.id, {
+                onUpdate: "cascade",
+                onDelete: "cascade",
+            }),
+    },
+    (table) => [primaryKey({ columns: [table.productId, table.imageId] })],
+);
+
+export const productImagesRelations = relations(productImages, ({ one }) => ({
+    product: one(products, {
+        fields: [productImages.productId],
+        references: [products.id],
+    }),
+    image: one(images, {
+        fields: [productImages.imageId],
+        references: [images.id],
+    }),
+}));
+
+export const productCategories = pgTable(
+    "product_categories",
+    {
+        productId: integer("product_id")
+            .notNull()
+            .references(() => products.id),
+        categoryId: integer("category_id")
+            .notNull()
+            .references(() => categories.id),
+    },
+    (table) => [primaryKey({ columns: [table.productId, table.categoryId] })],
+);
+
+export const productCategoriesRelations = relations(
+    productCategories,
+    ({ one }) => ({
+        product: one(products, {
+            fields: [productCategories.productId],
+            references: [products.id],
+        }),
+        category: one(categories, {
+            fields: [productCategories.categoryId],
+            references: [categories.id],
+        }),
+    }),
+);
+
+// ! ---------------------------------------------------------------------|>
+
+export const categories = pgTable("categories", {
+    id: serial("id").primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+        .defaultNow()
+        .notNull(),
+});
+
+export const categoriesRelations = relations(categories, ({ many }) => ({
+    products: many(productCategories),
+}));
+
+export const categoriesTranslations = pgTable("categories_translations", {
+    id: serial("id").primaryKey(),
+    categoryId: integer("category_id").references(() => categories.id, {
+        onDelete: "cascade",
+        onUpdate: "cascade",
+    }),
+    locale: varchar("locale", { length: 5 }).notNull(),
+    name: varchar("name", { length: 255 }).notNull(),
+    description: text("description"),
+});
+
+export const categoriesTranslationsRelations = relations(
+    categoriesTranslations,
+    ({ one }) => ({
+        categories: one(categories, {
+            fields: [categoriesTranslations.categoryId],
+            references: [categories.id],
         }),
     }),
 );
