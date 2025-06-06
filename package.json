@@ -1,8 +1,14 @@
 {
-  "name": "moon-ecommerce",
-  "private": true,
-  "version": "0.0.0",
-  "workspaces": [
-    "apps/nuxt"
-  ]
+    "name": "moon-ecommerce",
+    "private": true,
+    "version": "0.0.0",
+    "workspaces": [
+        "apps/nuxt"
+    ],
+    "scripts": {
+        "changelog": "npx changelog generate"
+    },
+    "devDependencies": {
+        "generate-changelog": "^1.8.0"
+    }
 }
