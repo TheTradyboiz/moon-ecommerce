@@ -36,6 +36,7 @@ export const products = pgTable("products", {
     currency: varchar("currency", { length: 3 }).default("COP").notNull(),
     sku: text("sku").notNull(),
     status: productStatus("status").default("active").notNull(),
+    quantityInInventory: integer("quantity_in_inventory").notNull().default(1),
     createdAt: timestamp("created_at", { withTimezone: true })
         .defaultNow()
         .notNull(),
