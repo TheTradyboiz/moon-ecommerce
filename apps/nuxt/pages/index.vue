@@ -1,4 +1,8 @@
 <script setup lang="ts">
+    definePageMeta({
+        title: "pages.home.title",
+    });
+
     const { $broadcast } = useNuxtApp();
 
     onMounted(() => {
