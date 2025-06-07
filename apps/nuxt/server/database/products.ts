@@ -11,7 +11,12 @@ import {
     jsonb,
     primaryKey,
 } from "drizzle-orm/pg-core";
-import { collectionsProducts, images, shoppingBagProducts } from "./index";
+import {
+    collectionsProducts,
+    images,
+    shoppingBagProducts,
+    ordersProducts,
+} from "./index";
 
 export const productStatus = pgEnum("product_status", [
     "in-stock",
@@ -40,11 +45,12 @@ export const products = pgTable("products", {
 });
 
 export const productsRelations = relations(products, ({ many }) => ({
+    collections: many(collectionsProducts),
     translations: many(productsTranslations),
     images: many(productImages),
     categories: many(productCategories),
     shoppingBag: many(shoppingBagProducts),
-    collections: many(collectionsProducts),
+    orders: many(ordersProducts),
 }));
 
 // ! --------------------------------------------------------------------------------------------|>

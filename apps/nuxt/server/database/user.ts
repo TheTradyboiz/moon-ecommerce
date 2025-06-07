@@ -9,7 +9,7 @@ import {
     boolean,
     uniqueIndex,
 } from "drizzle-orm/pg-core";
-import { shoppingBag } from "./index";
+import { shoppingBag, orders } from "./index";
 
 export const users = pgTable("users", {
     id: serial("id").primaryKey(),
@@ -29,6 +29,7 @@ export const users = pgTable("users", {
 export const usersRelations = relations(users, ({ many, one }) => ({
     address: many(userAddresses),
     shoppingBag: one(shoppingBag),
+    orders: many(orders),
 }));
 
 export const userAddresses = pgTable(
