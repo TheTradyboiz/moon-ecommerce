@@ -11,7 +11,7 @@ import {
     jsonb,
     primaryKey,
 } from "drizzle-orm/pg-core";
-import { images, shoppingBagProducts } from "./index";
+import { collectionsProducts, images, shoppingBagProducts } from "./index";
 
 export const productStatus = pgEnum("product_status", [
     "in-stock",
@@ -24,7 +24,10 @@ export const productStatus = pgEnum("product_status", [
 
 export const products = pgTable("products", {
     id: serial("id").primaryKey(),
-    price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+    fullPrice: decimal("price", { precision: 10, scale: 2 }).notNull(),
+    discount: decimal("discount", { precision: 3, scale: 2 })
+        .notNull()
+        .default("0"),
     currency: varchar("currency", { length: 3 }).default("COP").notNull(),
     sku: text("sku").notNull(),
     status: productStatus("status").default("active").notNull(),
@@ -41,6 +44,7 @@ export const productsRelations = relations(products, ({ many }) => ({
     images: many(productImages),
     categories: many(productCategories),
     shoppingBag: many(shoppingBagProducts),
+    collections: many(collectionsProducts),
 }));
 
 // ! --------------------------------------------------------------------------------------------|>
@@ -84,7 +88,7 @@ export const productImages = pgTable(
             .notNull()
             .references(() => images.id, {
                 onUpdate: "cascade",
-                onDelete: "cascade",
+                onDelete: "restrict",
             }),
     },
     (table) => [primaryKey({ columns: [table.productId, table.imageId] })],
@@ -146,10 +150,16 @@ export const productCategories = pgTable(
     {
         productId: integer("product_id")
             .notNull()
-            .references(() => products.id),
+            .references(() => products.id, {
+                onDelete: "cascade",
+                onUpdate: "cascade",
+            }),
         categoryId: integer("category_id")
             .notNull()
-            .references(() => categories.id),
+            .references(() => categories.id, {
+                onDelete: "cascade",
+                onUpdate: "cascade",
+            }),
     },
     (table) => [primaryKey({ columns: [table.productId, table.categoryId] })],
 );
