@@ -17,5 +17,5 @@
 </script>
 
 <template>
-    <button @click="$broadcast.notify({ event: 'message' })">Click me</button>
+    <Button @click="$broadcast.notify({ event: 'message' })"> Click me </Button>
 </template>

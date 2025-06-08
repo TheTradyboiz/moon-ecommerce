@@ -1,8 +1,20 @@
+import tailwindcss from "@tailwindcss/vite";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-    compatibilityDate: "2025-05-15",
+    compatibilityDate: "latest",
     devtools: { enabled: true },
-    modules: ["@nuxt/eslint", "@nuxtjs/i18n"],
+    css: ["~/assets/css/tailwind.css"],
+    vite: {
+        plugins: [tailwindcss()],
+    },
+    modules: [
+        "@nuxt/eslint",
+        "@nuxt/image",
+        "@nuxtjs/i18n",
+        "shadcn-nuxt",
+        "@nuxtjs/color-mode",
+    ],
     i18n: {
         baseUrl: process.env.BASE_URL,
         skipSettingLocaleOnNavigate: true,
@@ -29,5 +41,14 @@ export default defineNuxtConfig({
         bundle: {
             optimizeTranslationDirective: true,
         },
+    },
+    shadcn: {
+        prefix: "",
+        componentDir: "./components/ui",
+    },
+    colorMode: {
+        classSuffix: "",
+        storage: "cookie",
+        storageKey: `${process.env.PAGE_NAME}-color-mode`,
     },
 });

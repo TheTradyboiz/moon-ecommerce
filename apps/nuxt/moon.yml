@@ -22,3 +22,9 @@ tasks:
         toolchain: node
         options:
             cache: false
+
+    shadcn-add:
+        command: npx shadcn-vue@latest add
+        toolchain: node
+        options:
+            cache: false
