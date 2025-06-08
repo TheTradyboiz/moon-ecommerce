@@ -8,11 +8,15 @@ import {
     integer,
     boolean,
     uniqueIndex,
+    pgEnum,
 } from "drizzle-orm/pg-core";
 import { shoppingBag, orders } from "./index";
 
+export const userRole = pgEnum("user_role", ["user", "admin"]);
+
 export const users = pgTable("users", {
     id: serial("id").primaryKey(),
+    role: userRole("role").notNull().default("user"),
     email: varchar("email", { length: 255 }).unique().notNull(),
     passwordHash: text("password_hash").notNull(),
     firstName: varchar("first_name", { length: 100 }).notNull(),

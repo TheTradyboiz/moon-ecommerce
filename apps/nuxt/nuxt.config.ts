@@ -14,6 +14,7 @@ export default defineNuxtConfig({
         "@nuxtjs/i18n",
         "shadcn-nuxt",
         "@nuxtjs/color-mode",
+        "nuxt-prepare",
     ],
     i18n: {
         baseUrl: process.env.BASE_URL,
