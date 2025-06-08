@@ -25,6 +25,7 @@ export const shoppingBag = pgTable(
             .defaultNow()
             .notNull(),
         updatedAt: timestamp("updated_at", { withTimezone: true })
+            .defaultNow()
             .$onUpdateFn(() => new Date())
             .notNull(),
     },

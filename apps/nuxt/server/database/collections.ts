@@ -30,7 +30,7 @@ export const collections = pgTable("collections", {
 
 export const collectionsRelations = relations(collections, ({ many }) => ({
     translations: many(collectionsTranslations),
-    products: many(products),
+    products: many(collectionsProducts),
     banners: many(collectionsBanners),
 }));
 

@@ -41,6 +41,7 @@ export const products = pgTable("products", {
         .defaultNow()
         .notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true })
+        .defaultNow()
         .$onUpdateFn(() => new Date())
         .notNull(),
 });

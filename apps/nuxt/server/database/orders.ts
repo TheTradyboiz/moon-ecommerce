@@ -54,6 +54,7 @@ export const orders = pgTable("orders", {
         .defaultNow()
         .notNull(),
     updatedAt: timestamp("updated_at")
+        .defaultNow()
         .$onUpdateFn(() => new Date())
         .notNull(),
 });
