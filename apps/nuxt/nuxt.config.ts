@@ -8,12 +8,17 @@ export default defineNuxtConfig({
     vite: {
         plugins: [tailwindcss()],
     },
+    components: [
+        { path: "~/components" },
+        { path: "~/components/common", prefix: "" },
+    ],
     modules: [
         "@nuxt/eslint",
         "@nuxt/image",
         "@nuxtjs/i18n",
         "shadcn-nuxt",
         "@nuxtjs/color-mode",
+        "@vueuse/nuxt",
         "nuxt-prepare",
     ],
     i18n: {
