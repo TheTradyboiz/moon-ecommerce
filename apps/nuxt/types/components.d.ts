@@ -3,61 +3,87 @@ import type { FunctionalComponent } from "vue";
 
 declare global {
     namespace Components {
-        type GenericDropdownItem = Prettify<
-            {
+        namespace GenericDropdown {
+            type Item = Prettify<
+                {
+                    label: string;
+                    shortcout?: string;
+                    icon: FunctionalComponent<LucideProps>;
+                    disabled?: boolean;
+                    hidden?: boolean;
+                } & OneOf<
+                    [
+                        { to: string },
+                        { action: () => unknown },
+                        { sub: GenericDropdownItem[][] },
+                    ]
+                >
+            >;
+        }
+
+        namespace SidebarGenerate {
+            type BaseSidebarItem = {
                 label: string;
-                shortcout?: string;
                 icon: FunctionalComponent<LucideProps>;
-                disabled?: boolean;
+                tooltip: string;
                 hidden?: boolean;
-            } & OneOf<
-                [
-                    { to: string },
-                    { action: () => unknown },
-                    { sub: GenericDropdownItem[][] },
-                ]
-            >
-        >;
-
-        type BaseSidebarItem = {
-            label: string;
-            icon: FunctionalComponent<LucideProps>;
-            tooltip: string;
-            hidden?: boolean;
-        };
-
-        type LinkSidebarItem = BaseSidebarItem & {
-            type: "link";
-            to: string;
-            disabled?: boolean;
-        };
-
-        type ButtonSiddebarItem = BaseSidebarItem & {
-            type: "button";
-            action: () => unknown;
-            disabled?: boolean;
-        };
-
-        type DropdownSidebarItem = BaseSidebarItem & {
-            type: "dropdown";
-            subItems: GenericDropdownItem[][];
-        };
-
-        type SidebarContentItem =
-            | LinkSidebarItem
-            | ButtonSiddebarItem
-            | DropdownSidebarItem;
-
-        type SidebarContent = {
-            groupName?: string;
-            groupAction?: {
-                title: string;
-                icon: FunctionalComponent<LucideProps>;
-                action: () => unknown;
             };
-            collapsible?: boolean;
-            items: SidebarContentItem[];
-        };
+
+            type LinkSidebarItem = BaseSidebarItem & {
+                type: "link";
+                to: string;
+                disabled?: boolean;
+            };
+
+            type ButtonSidebarItem = BaseSidebarItem & {
+                type: "button";
+                action: () => unknown;
+                disabled?: boolean;
+            };
+
+            type DropdownSidebarItem = BaseSidebarItem & {
+                type: "dropdown";
+                subItems: GenericDropdownItem[][];
+            };
+
+            type SidebarContentItem =
+                | LinkSidebarItem
+                | ButtonSidebarItem
+                | DropdownSidebarItem;
+
+            /**
+             * Configuration for the group of elements in the sidebar
+             * @property groupName - Name of the group to be displayed
+             * @property groupAction - Information about the GroupActionButton
+             * @property collapsible - Render the SidebarGroup as a collapsible
+             * @property items - SubItems to be rendered
+             */
+            type SidebarContent = {
+                groupName?: string;
+                groupAction?: {
+                    title: string;
+                    icon: FunctionalComponent<LucideProps>;
+                    action: () => unknown;
+                };
+                collapsible?: boolean;
+                items: SidebarContentItem[];
+            };
+        }
+
+        namespace Breadcrumb {
+            type Item = {
+                label: string;
+                href?: string;
+            };
+
+            type GeneratedItem =
+                | { type: "item"; label: string }
+                | { type: "ellipsis" }
+                | { type: "link"; label: string; href: string };
+
+            type GeneratedItemType =
+                Components.Breadcrumb.GeneratedItem["type"];
+        }
     }
 }
 

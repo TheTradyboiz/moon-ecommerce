@@ -1,3 +1,16 @@
+import "vue-router";
+
+declare module "vue-router" {
+    interface RouteMeta {
+        breadcrumb: {
+            label: string | (() => string);
+            type: Exclude<Components.Breadcrumb.GeneratedItemType, "ellipsis">;
+            visible?: boolean;
+            parent?: string;
+        };
+    }
+}
+
 declare module "#app" {
     interface NuxtApp {
         $broadcast: {
@@ -14,6 +27,15 @@ declare module "#app" {
                 event: E,
                 { key }: { key: string },
             ) => void;
+        };
+    }
+
+    interface PageMeta {
+        breadcrumb: {
+            label: string | (() => string);
+            type: Exclude<Components.Breadcrumb.GeneratedItemType, "ellipsis">;
+            visible?: boolean;
+            parent?: string;
         };
     }
 }

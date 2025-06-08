@@ -2,7 +2,7 @@
     import { ChevronDown } from "lucide-vue-next";
 
     interface Props {
-        items: Components.SidebarContent[];
+        items: Components.SidebarGenerate.SidebarContent[];
     }
 
     defineProps<Props>();
@@ -13,7 +13,7 @@
         <template v-if="!group.collapsible">
             <SidebarGroup>
                 <SidebarGroupLabel v-if="group.groupName">
-                    {{ group.groupName }}
+                    {{ $t(group.groupName) }}
                 </SidebarGroupLabel>
 
                 <template v-if="group.groupAction">

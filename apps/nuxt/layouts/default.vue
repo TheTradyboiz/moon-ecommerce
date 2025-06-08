@@ -2,6 +2,37 @@
     import { Menu, Home, User, ChevronsUpDown } from "lucide-vue-next";
 
     const isMobile = useMediaQuery("(max-width: 768px)");
+
+    const { breadcrumbs } = useBreadcrumb();
+
+    const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
+        () => [
+            {
+                groupName: "components.sidebar.application.group_name",
+                items: [
+                    {
+                        type: "link",
+                        label: "pages.home.title",
+                        tooltip: "pages.home.title",
+                        icon: Home,
+                        to: "/",
+                    },
+                ],
+            },
+        ],
+    );
+
+    const userDropdownItems = computed<Components.GenericDropdown.Item[][]>(
+        () => [
+            [
+                {
+                    label: "user.display",
+                    icon: User,
+                    to: "/",
+                },
+            ],
+        ],
+    );
 </script>
 
 <template>
@@ -17,37 +48,13 @@
             <SidebarProvider>
                 <Sidebar collapsible="icon">
                     <SidebarContent>
-                        <SidebarGenerate
-                            :items="[
-                                {
-                                    groupName: 'Application',
-                                    collapsible: true,
-                                    items: [
-                                        {
-                                            type: 'link',
-                                            label: 'Home',
-                                            icon: Home,
-                                            tooltip: 'Home',
-                                            to: '/',
-                                        },
-                                    ],
-                                },
-                            ]"
-                        />
+                        <SidebarGenerate :items="sidebarItems" />
                     </SidebarContent>
                     <SidebarFooter>
                         <SidebarMenu>
                             <SidebarMenuItem>
                                 <GenericDropdownMenuRoot
-                                    :items="[
-                                        [
-                                            {
-                                                label: 'Home',
-                                                icon: Home,
-                                                to: '/',
-                                            },
-                                        ],
-                                    ]"
+                                    :items="userDropdownItems"
                                     :content-props="{
                                         side: 'right',
                                         collisionPadding: { bottom: 10 },
@@ -56,7 +63,9 @@
                                     <template #trigger>
                                         <SidebarMenuButton>
                                             <User />
-                                            <span>User</span>
+                                            <span>{{
+                                                $t("user.display")
+                                            }}</span>
                                             <ChevronsUpDown class="ml-auto" />
                                         </SidebarMenuButton>
                                     </template>
@@ -74,15 +83,64 @@
                                 <Button
                                     variant="ghost"
                                     size="icon"
-                                    class="lg:hidden border-r"
+                                    class="lg:hidden"
                                 >
                                     <Menu />
                                     <span class="sr-only">Toggle Sidebar</span>
                                 </Button>
                             </SidebarTrigger>
+
+                            <Breadcrumb class="border-l pl-4 px-2">
+                                <BreadcrumbList>
+                                    <template
+                                        v-for="(item, index) in breadcrumbs"
+                                        :key="item.type"
+                                    >
+                                        <BreadcrumbItem>
+                                            <template
+                                                v-if="item.type === 'item'"
+                                            >
+                                                <BreadcrumbPage
+                                                    class="cursor-default"
+                                                >
+                                                    {{ $t(item.label) }}
+                                                </BreadcrumbPage>
+                                            </template>
+
+                                            <template
+                                                v-if="item.type === 'link'"
+                                            >
+                                                <BreadcrumbLink
+                                                    :href="item.href"
+                                                >
+                                                    {{ $t(item.label) }}
+                                                </BreadcrumbLink>
+                                            </template>
+
+                                            <template
+                                                v-if="item.type === 'ellipsis'"
+                                            >
+                                                <BreadcrumbEllipsis />
+                                            </template>
+
+                                            <BreadcrumbSeparator
+                                                v-if="
+                                                    index <
+                                                    breadcrumbs.length - 1
+                                                "
+                                            />
+                                        </BreadcrumbItem>
+                                    </template>
+                                </BreadcrumbList>
+                            </Breadcrumb>
                         </div>
                     </header>
                     <section class="flex-1 overflow-auto p-4 lg:p-6">
+                        <code>
+                            <pre>
+                                {{ breadcrumbs }}
+                            </pre>
+                        </code>
                         <slot />
                     </section>
                 </main>

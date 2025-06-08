@@ -2,7 +2,7 @@
     import type { DropdownMenuContentProps } from "reka-ui";
 
     interface Props {
-        items: Components.GenericDropdownItem[][];
+        items: Components.GenericDropdown.Item[][];
         contentProps?: DropdownMenuContentProps;
     }
 
@@ -13,8 +13,8 @@
     const { items, contentProps } = props;
 
     function filterDropdownItems(
-        items: Components.GenericDropdownItem[][],
-    ): Components.GenericDropdownItem[][] {
+        items: Components.GenericDropdown.Item[][],
+    ): Components.GenericDropdown.Item[][] {
         return items
             .map((group) =>
                 group.filter((item) => {

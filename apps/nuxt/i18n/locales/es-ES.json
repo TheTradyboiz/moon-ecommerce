@@ -3,5 +3,15 @@
         "home": {
             "title": "Inicio"
         }
+    },
+    "components": {
+        "sidebar": {
+            "application": {
+                "group_name": "Aplicacion"
+            }
+        }
+    },
+    "user": {
+        "display": "Usuario"
     }
 }

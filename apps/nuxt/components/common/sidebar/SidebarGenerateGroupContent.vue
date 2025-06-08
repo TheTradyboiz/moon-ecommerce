@@ -1,6 +1,6 @@
 <script setup lang="ts">
     interface Props {
-        items: Components.SidebarContentItem[];
+        items: Components.SidebarGenerate.SidebarContentItem[];
     }
 
     defineProps<Props>();

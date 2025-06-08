@@ -1,6 +1,10 @@
 <script setup lang="ts">
     definePageMeta({
         title: "pages.home.title",
+        breadcrumb: {
+            label: "pages.home.title",
+            type: "item",
+        },
     });
 
     const { $broadcast } = useNuxtApp();

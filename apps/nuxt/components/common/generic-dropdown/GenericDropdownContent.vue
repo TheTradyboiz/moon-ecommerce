@@ -1,6 +1,6 @@
 <script setup lang="ts">
     interface Props {
-        group: Components.GenericDropdownItem[];
+        group: Components.GenericDropdown.Item[];
     }
 
     defineProps<Props>();

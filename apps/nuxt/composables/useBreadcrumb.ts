@@ -1,0 +1,81 @@
+// composables/useBreadcrumb.ts
+import type { WatchStopHandle } from "vue";
+
+const MAX_ITEMS = 3;
+
+export default function () {
+    const breadcrumbs = useState<Components.Breadcrumb.GeneratedItem[]>(
+        () => [],
+    );
+    const watcher = useState<WatchStopHandle>();
+
+    const router = useRouter();
+    const route = useRoute();
+
+    function updateBreadcrumbs() {
+        const routes = router.getRoutes();
+
+        const segments = route.path.split("/").filter(Boolean);
+
+        const paths = segments.map((_, index) => {
+            const pathSegments = segments.slice(0, index + 1);
+            return "/" + pathSegments.join("/");
+        });
+
+        const items = paths
+            .map((path) => {
+                const matchedRoute = routes.find((r) => r.path === path);
+
+                if (!matchedRoute) return;
+
+                if (!matchedRoute.meta.breadcrumb) return;
+
+                if (matchedRoute.meta.breadcrumb.visible === false) return;
+
+                const breadcrumb = matchedRoute.meta.breadcrumb;
+
+                const label =
+                    typeof breadcrumb.label === "function"
+                        ? breadcrumb.label()
+                        : breadcrumb.label;
+
+                return {
+                    label,
+                    href: path,
+                    type: matchedRoute.meta.breadcrumb.type,
+                };
+            })
+            .filter(
+                (item) => item !== undefined,
+            ) satisfies Components.Breadcrumb.GeneratedItem[];
+
+        if (items.length > MAX_ITEMS) {
+            breadcrumbs.value = [
+                items[0],
+                { type: "ellipsis" },
+                ...items.slice(-MAX_ITEMS + 1),
+            ];
+            return;
+        }
+
+        breadcrumbs.value = items;
+    }
+
+    onMounted(() => {
+        const stopWatcher = watch(() => route.path, updateBreadcrumbs, {
+            immediate: true,
+        });
+
+        watcher.value = stopWatcher;
+    });
+
+    onUnmounted(() => {
+        if (watcher.value) {
+            watcher.value();
+        }
+    });
+
+    return {
+        breadcrumbs,
+    };
+}
