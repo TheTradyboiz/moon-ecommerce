@@ -3,10 +3,14 @@
 
     interface Props {
         items: Components.GenericDropdownItem[][];
-        contentProps: DropdownMenuContentProps;
+        contentProps?: DropdownMenuContentProps;
     }
 
-    const { items } = defineProps<Props>();
+    const props = withDefaults(defineProps<Props>(), {
+        contentProps: undefined,
+    });
+
+    const { items, contentProps } = props;
 
     function filterDropdownItems(
         items: Components.GenericDropdownItem[][],

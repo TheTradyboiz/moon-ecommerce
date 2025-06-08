@@ -17,26 +17,23 @@
             <SidebarProvider>
                 <Sidebar collapsible="icon">
                     <SidebarContent>
-                        <SidebarGroup>
-                            <SidebarGroupLabel>Home</SidebarGroupLabel>
-                            <SidebarGroupContent>
-                                <SidebarMenu>
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            as-child
-                                            tooltip="Home"
-                                        >
-                                            <NuxtLink
-                                                :to="$localePath({ path: '/' })"
-                                            >
-                                                <Home />
-                                                <span>Home</span>
-                                            </NuxtLink>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                </SidebarMenu>
-                            </SidebarGroupContent>
-                        </SidebarGroup>
+                        <SidebarGenerate
+                            :items="[
+                                {
+                                    groupName: 'Application',
+                                    collapsible: true,
+                                    items: [
+                                        {
+                                            type: 'link',
+                                            label: 'Home',
+                                            icon: Home,
+                                            tooltip: 'Home',
+                                            to: '/',
+                                        },
+                                    ],
+                                },
+                            ]"
+                        />
                     </SidebarContent>
                     <SidebarFooter>
                         <SidebarMenu>
@@ -85,6 +82,9 @@
                             </SidebarTrigger>
                         </div>
                     </header>
+                    <section class="flex-1 overflow-auto p-4 lg:p-6">
+                        <slot />
+                    </section>
                 </main>
             </SidebarProvider>
         </div>
