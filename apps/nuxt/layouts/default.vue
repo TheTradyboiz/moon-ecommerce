@@ -134,6 +134,14 @@
                                 </BreadcrumbList>
                             </Breadcrumb>
                         </div>
+                        <div class="flex items-center gap-2">
+                            <SettingsLocale />
+                            <SettingsColorMode
+                                :content-props="{
+                                    align: 'end',
+                                }"
+                            />
+                        </div>
                     </header>
                     <section class="flex-1 overflow-auto p-4 lg:p-6">
                         <code>

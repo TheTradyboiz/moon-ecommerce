@@ -9,6 +9,13 @@
             "application": {
                 "group_name": "Application"
             }
+        },
+        "settings": {
+            "color_mode": {
+                "dark": "Dark Mode",
+                "light": "Light Mode",
+                "system": "System Default"
+            }
         }
     },
     "user": {

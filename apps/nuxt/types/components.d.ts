@@ -84,6 +84,12 @@ declare global {
             type GeneratedItemType =
                 Components.Breadcrumb.GeneratedItem["type"];
         }
+
+        type ColorModeOption = {
+            value: "light" | "dark" | "system";
+            icon: FunctionalComponent<LucideProps>;
+            label: string;
+        };
     }
 }
 

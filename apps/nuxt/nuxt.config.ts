@@ -35,12 +35,12 @@ export default defineNuxtConfig({
         locales: [
             {
                 code: "en-US",
-                language: "en-US",
+                language: "English",
                 file: "en-US.json",
             },
             {
                 code: "es-ES",
-                language: "es-ES",
+                language: "Español",
                 file: "es-ES.json",
             },
         ],
