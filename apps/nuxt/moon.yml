@@ -23,6 +23,18 @@ tasks:
         options:
             cache: false
 
+    add:
+        command: yarn add
+        toolchain: node
+        options:
+            cache: false
+
+    add-D:
+        command: yarn add -D
+        toolchain: node
+        options:
+            cache: false
+
     shadcn-add:
         command: npx shadcn-vue@latest add
         toolchain: node
