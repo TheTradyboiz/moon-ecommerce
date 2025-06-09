@@ -12,7 +12,7 @@
             <template v-if="item.sub">
                 <DropdownMenuSub>
                     <DropdownMenuSubTrigger :disabled="item.disabled">
-                        <NavbarDropdownItemContent :item="item" />
+                        <GenericDropdownItemContent :item="item" />
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                         <DropdownMenuSubContent class="w-48">
@@ -20,7 +20,7 @@
                                 v-for="(_group, index) in item.sub"
                                 :key="_group"
                             >
-                                <NavbarDropdownContent :group="_group" />
+                                <GenericDropdownContent :group="_group" />
                                 <DropdownMenuSeparator
                                     v-if="index < item.sub.length - 1"
                                 />

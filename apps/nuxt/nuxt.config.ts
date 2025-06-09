@@ -19,6 +19,7 @@ export default defineNuxtConfig({
         "shadcn-nuxt",
         "@nuxtjs/color-mode",
         "@vueuse/nuxt",
+        "nuxt-auth-utils",
         "nuxt-prepare",
     ],
     i18n: {
@@ -54,7 +55,6 @@ export default defineNuxtConfig({
     },
     colorMode: {
         classSuffix: "",
-        storage: "cookie",
         storageKey: `${process.env.PAGE_NAME}-color-mode`,
     },
 });

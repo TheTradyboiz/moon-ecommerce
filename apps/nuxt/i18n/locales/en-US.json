@@ -18,6 +18,17 @@
             }
         }
     },
+    "auth": {
+        "register": {
+            "title": "Register"
+        },
+        "login": {
+            "title": "Login"
+        },
+        "misc": {
+            "logout": "Logout"
+        }
+    },
     "user": {
         "display": "User"
     }

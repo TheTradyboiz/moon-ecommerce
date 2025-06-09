@@ -18,6 +18,17 @@
             }
         }
     },
+    "auth": {
+        "register": {
+            "title": "Registrarse"
+        },
+        "login": {
+            "title": "Iniciar Sesion"
+        },
+        "misc": {
+            "logout": "Cerrar Sesion"
+        }
+    },
     "user": {
         "display": "Usuario"
     }

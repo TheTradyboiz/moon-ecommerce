@@ -23,6 +23,12 @@ tasks:
         options:
             cache: false
 
+    drizzle-studio:
+        command: npx drizzle-kit studio
+        toolchain: node
+        options:
+            cache: false
+
     add:
         command: yarn add
         toolchain: node

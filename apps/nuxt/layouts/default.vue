@@ -1,9 +1,18 @@
 <script setup lang="ts">
-    import { Menu, Home, User, ChevronsUpDown } from "lucide-vue-next";
+    import {
+        Menu,
+        Home,
+        User,
+        ChevronsUpDown,
+        UserPlus,
+        LogIn,
+        LogOut,
+    } from "lucide-vue-next";
 
     const isMobile = useMediaQuery("(max-width: 768px)");
 
     const { breadcrumbs } = useBreadcrumb();
+    const { user } = useUserSession();
 
     const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
         () => [
@@ -26,9 +35,20 @@
         () => [
             [
                 {
-                    label: "user.display",
-                    icon: User,
-                    to: "/",
+                    label: "auth.register.title",
+                    icon: UserPlus,
+                    to: "/auth/register",
+                },
+                {
+                    label: "auth.login.title",
+                    icon: LogIn,
+                    to: "/auth/login",
+                },
+                {
+                    label: "auth.misc.logout",
+                    icon: LogOut,
+                    disabled: !!user,
+                    action: () => console.log("logout"),
                 },
             ],
         ],
@@ -76,7 +96,7 @@
                 </Sidebar>
                 <main class="flex flex-col flex-1 w-full">
                     <header
-                        class="flex items-center justify-between border-b p-4 lg:px-6"
+                        class="flex items-center justify-between border-b p-4 lg:px-6 h-16"
                     >
                         <div class="flex items-center space-x-2">
                             <SidebarTrigger>
@@ -136,19 +156,16 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <SettingsLocale />
-                            <SettingsColorMode
-                                :content-props="{
-                                    align: 'end',
-                                }"
-                            />
+                            <ClientOnly>
+                                <SettingsColorMode
+                                    :content-props="{
+                                        align: 'end',
+                                    }"
+                                />
+                            </ClientOnly>
                         </div>
                     </header>
                     <section class="flex-1 overflow-auto p-4 lg:p-6">
-                        <code>
-                            <pre>
-                                {{ breadcrumbs }}
-                            </pre>
-                        </code>
                         <slot />
                     </section>
                 </main>

@@ -7,6 +7,7 @@ export default defineNuxtPrepareHandler(() => {
         DATABASE_URL: z.string(),
         BASE_URL: z.string().url(),
         PAGE_NAME: z.string().min(1),
+        NUXT_SESSION_PASSWORD: z.string().min(1),
     });
 
     const result = EnvSchema.safeParse(process.env);
