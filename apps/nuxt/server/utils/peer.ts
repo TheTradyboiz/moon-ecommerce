@@ -11,10 +11,10 @@ export class PeerWrapper<T extends WSPeer> {
         this.#peer = peer;
     }
 
-    send<
-        E extends Socket.toClientEvent,
-        D extends Socket.ExtractData<E, Socket.toClient>,
-    >(event: E, data: D) {
+    send<Event extends Socket.toClientEvent>(
+        event: Event,
+        data: Socket.toClientEventDataMap[Event],
+    ) {
         this.#peer.send(
             JSON.stringify({
                 event,
@@ -25,11 +25,11 @@ export class PeerWrapper<T extends WSPeer> {
         return this;
     }
 
-    publish<
-        N extends Socket.RoomName,
-        E extends Socket.toClientEvent,
-        D extends Socket.ExtractData<E, Socket.toClient>,
-    >(room: N, event: E, data: D) {
+    publish<Event extends Socket.toClientEvent>(
+        room: Socket.RoomName,
+        event: Event,
+        data: Socket.toClientEventDataMap[Event],
+    ) {
         this.#peer.publish(
             room,
             JSON.stringify({ event, data } as Socket.toClient),

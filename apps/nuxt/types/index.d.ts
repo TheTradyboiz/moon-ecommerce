@@ -1,4 +1,3 @@
-import type { UseWebSocketReturn } from "@vueuse/core";
 import "vue-router";
 
 declare module "vue-router" {
@@ -28,7 +27,18 @@ declare module "#app" {
                 { key }: { key: string },
             ) => void;
         };
-        $socket: UseWebSocketReturn<unknown>;
+        
+        $socket: {
+            status: "OPEN" | "CONNECTING" | "CLOSED";
+            send: <Event extends Socket.toServerEvent>(
+                event: Event,
+                data: Socket.toServerEventDataMap[Event],
+            ) => void;
+            on: <TargetEvent extends Socket.toClientEvent>(
+                targetEvent: TargetEvent,
+                cb: (data: Socket.toClientEventDataMap[TargetEvent]) => void,
+            ) => void;
+        };
     }
 
     interface PageMeta {
@@ -58,7 +68,18 @@ declare module "vue" {
                 { key }: { key: string },
             ) => void;
         };
-        $socket: UseWebSocketReturn<unknown>;
+
+        $socket: {
+            status: "OPEN" | "CONNECTING" | "CLOSED";
+            send: <Event extends Socket.toServerEvent>(
+                event: Event,
+                data: Socket.toServerEventDataMap[Event],
+            ) => void;
+            on: <TargetEvent extends Socket.toClientEvent>(
+                targetEvent: TargetEvent,
+                cb: (data: Socket.toClientEventDataMap[TargetEvent]) => void,
+            ) => void;
+        };
     }
 }
 

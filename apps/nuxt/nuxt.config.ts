@@ -14,6 +14,7 @@ export default defineNuxtConfig({
     ],
     imports: {
         dirs: ["composables/**"],
+        imports: [{ from: "vue-sonner", name: "toast" }],
     },
     modules: [
         "@nuxt/eslint",
