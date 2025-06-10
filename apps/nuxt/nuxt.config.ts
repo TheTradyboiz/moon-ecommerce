@@ -12,6 +12,9 @@ export default defineNuxtConfig({
         { path: "~/components" },
         { path: "~/components/common", prefix: "" },
     ],
+    imports: {
+        dirs: ["composables/**"],
+    },
     modules: [
         "@nuxt/eslint",
         "@nuxt/image",

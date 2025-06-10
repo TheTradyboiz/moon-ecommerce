@@ -2,6 +2,14 @@
     "pages": {
         "home": {
             "title": "Inicio"
+        },
+        "auth": {
+            "register": {
+                "title": "Crear Cuenta"
+            },
+            "login": {
+                "title": "Iniciar Sesion"
+            }
         }
     },
     "components": {
@@ -20,10 +28,45 @@
     },
     "auth": {
         "register": {
-            "title": "Crear Cuenta"
-        },
-        "login": {
-            "title": "Iniciar Sesion"
+            "fields": {
+                "first_name": {
+                    "label": "Nombres",
+                    "description": "Sera utilizado para autocompletar las direcciones",
+                    "required_error": "Por favor, proporciona tu nombre"
+                },
+                "last_name": {
+                    "label": "Apellidos"
+                },
+                "email": {
+                    "label": "Correo Electronico",
+                    "description": "Sera utilizado para asociar tu cuenta en caso que olvides la contraseña",
+                    "valid": "Debe de ser un correo electronico valido",
+                    "required_error": "Correo Electronico requerido"
+                },
+                "phone": {
+                    "label": "Telefono",
+                    "code": {
+                        "label": "Codigo de Pais",
+                        "required_error": "El codigo de pais es requerido",
+                        "valid": "Debe tener el formato +XX"
+                    },
+                    "phone_number": {
+                        "label": "Numero de telefono",
+                        "required_error": "Introduce tu numero de telefono",
+                        "valid": "Debe contener solamente digitos"
+                    }
+                },
+                "password": {
+                    "label": "Contraseña",
+                    "required_error": "Necesitas una contraseña para continuar",
+                    "length": "Tu contraseña deberia tener al menos {length} caracteres"
+                },
+                "confirm": {
+                    "label": "Confirmar Contraseña",
+                    "required_error": "Escribe tu contraseña otra vez",
+                    "match_error": "Las contraseñas deben coincidir"
+                }
+            }
         },
         "misc": {
             "logout": "Cerrar Sesion"

@@ -2,6 +2,14 @@
     "pages": {
         "home": {
             "title": "Home"
+        },
+        "auth": {
+            "register": {
+                "title": "Crear Cuenta"
+            },
+            "login": {
+                "title": "Iniciar Sesion"
+            }
         }
     },
     "components": {
@@ -20,10 +28,45 @@
     },
     "auth": {
         "register": {
-            "title": "Register"
-        },
-        "login": {
-            "title": "Login"
+            "fields": {
+                "first_name": {
+                    "label": "First Name",
+                    "description": "Will be used to autocomplete your addresses",
+                    "required_error": "Please type your first name"
+                },
+                "last_name": {
+                    "label": "Last Name"
+                },
+                "email": {
+                    "label": "Email",
+                    "description": "This will be used to associate your account in case you forget your password",
+                    "valid": "Must be a valid email",
+                    "required_error": "Email is required"
+                },
+                "phone": {
+                    "label": "Phone",
+                    "code": {
+                        "label": "Country Code",
+                        "required_error": "Country Code is required",
+                        "valid": "Country Code should match the format +XX"
+                    },
+                    "phone_number": {
+                        "label": "Phone Number",
+                        "required_error": "Please provide your phone number",
+                        "valid": "Must contain only digits"
+                    }
+                },
+                "password": {
+                    "label": "Password",
+                    "required_error": "Need a password in order to continue",
+                    "length": "Password should be at least {length} caracters"
+                },
+                "confirm": {
+                    "label": "Confirm Password",
+                    "required_error": "Type your password again",
+                    "match_error": "Passwords must match"
+                }
+            }
         },
         "misc": {
             "logout": "Logout"

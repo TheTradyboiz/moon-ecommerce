@@ -13,6 +13,7 @@
 
     const { breadcrumbs } = useBreadcrumb();
     const { user } = useUserSession();
+    const { open, component, setCurrentComponent } = useSheet();
 
     const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
         () => [
@@ -35,14 +36,22 @@
         () => [
             [
                 {
-                    label: "auth.register.title",
+                    label: "pages.auth.register.title",
                     icon: UserPlus,
-                    to: "/auth/register",
+                    action: () => {
+                        setCurrentComponent(
+                            () =>
+                                import(
+                                    "~/components/auth/AuthRegisterSheet.vue"
+                                ),
+                        );
+                        open.value = !open.value;
+                    },
                 },
                 {
-                    label: "auth.login.title",
+                    label: "pages.auth.login.title",
                     icon: LogIn,
-                    to: "/auth/login",
+                    action: () => {},
                 },
                 {
                     label: "auth.misc.logout",
@@ -166,6 +175,9 @@
                         </div>
                     </header>
                     <section class="flex-1 overflow-auto p-4">
+                        <Sheet v-model:open="open">
+                            <component :is="component" />
+                        </Sheet>
                         <slot />
                     </section>
                 </main>
