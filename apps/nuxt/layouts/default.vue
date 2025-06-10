@@ -165,7 +165,7 @@
                             </ClientOnly>
                         </div>
                     </header>
-                    <section class="flex-1 overflow-auto p-4 lg:p-6">
+                    <section class="flex-1 overflow-auto p-4">
                         <slot />
                     </section>
                 </main>
