@@ -27,7 +27,7 @@ declare module "#app" {
                 { key }: { key: string },
             ) => void;
         };
-        
+
         $socket: {
             status: "OPEN" | "CONNECTING" | "CLOSED";
             send: <Event extends Socket.toServerEvent>(

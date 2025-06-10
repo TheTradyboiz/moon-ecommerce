@@ -1,5 +1,7 @@
 <script setup lang="ts">
     import { useForm } from "vee-validate";
+    import { ServerResponseCodes } from "~/types/server-response-codes";
+    import type { H3Error } from "h3";
 
     const { RegisterSchema } = useRegisterSchema();
     const { handleSubmit } = useForm({
@@ -16,7 +18,29 @@
     });
 
     const onSubmit = handleSubmit((values) => {
-        console.log(values);
+        $fetch("/api/auth/register", {
+            method: "POST",
+            body: values,
+        })
+            .then((response) => console.log(response))
+            .catch((error: H3Error) => {
+                const { ErrorCode } = ServerResponseCodes;
+
+                switch (error.statusMessage) {
+                    case ErrorCode.CouldNotResolveRequestIp:
+                        break;
+                    case ErrorCode.EmailAlreadyInUse:
+                        break;
+                    case ErrorCode.PasswordsDoNotMatch:
+                        break;
+                    case ErrorCode.UserCreateError:
+                        break;
+                    case ErrorCode.TooManyRequests:
+                        break;
+                    default:
+                        break;
+                }
+            });
     });
 </script>
 
@@ -88,7 +112,7 @@
                     }}</FormLabel>
                     <FormControl>
                         <Input
-                            type="text"
+                            type="password"
                             placeholder="**********"
                             v-bind="componentField"
                         />
@@ -106,7 +130,7 @@
                     }}</FormLabel>
                     <FormControl>
                         <Input
-                            type="text"
+                            type="password"
                             placeholder="**********"
                             v-bind="componentField"
                         />

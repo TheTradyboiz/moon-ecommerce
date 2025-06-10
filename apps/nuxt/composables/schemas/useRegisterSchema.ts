@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export default function () {
+    // TODO: This should be placed into shared/
     const MIN_PASSWORD_LENGTH = 6;
     const PHONE_COUNTRY_CODE_REGEX = /^\+\d{1,4}$/;
     const PHONE_NUMBER_REGEX = /^\d{6,15}$/;
