@@ -1,3 +1,4 @@
+import type { UseWebSocketReturn } from "@vueuse/core";
 import "vue-router";
 
 declare module "vue-router" {
@@ -6,7 +7,6 @@ declare module "vue-router" {
             label: string | (() => string);
             type: Exclude<Components.Breadcrumb.GeneratedItemType, "ellipsis">;
             visible?: boolean;
-            parent?: string;
         };
     }
 }
@@ -28,14 +28,15 @@ declare module "#app" {
                 { key }: { key: string },
             ) => void;
         };
+        $socket: UseWebSocketReturn<unknown>;
     }
 
     interface PageMeta {
+        title: string;
         breadcrumb: {
             label: string | (() => string);
             type: Exclude<Components.Breadcrumb.GeneratedItemType, "ellipsis">;
             visible?: boolean;
-            parent?: string;
         };
     }
 }
@@ -57,6 +58,7 @@ declare module "vue" {
                 { key }: { key: string },
             ) => void;
         };
+        $socket: UseWebSocketReturn<unknown>;
     }
 }
 

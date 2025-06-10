@@ -20,7 +20,7 @@
     },
     "auth": {
         "register": {
-            "title": "Registrarse"
+            "title": "Crear Cuenta"
         },
         "login": {
             "title": "Iniciar Sesion"

@@ -57,4 +57,9 @@ export default defineNuxtConfig({
         classSuffix: "",
         storageKey: `${process.env.PAGE_NAME}-color-mode`,
     },
+    nitro: {
+        experimental: {
+            websocket: true,
+        },
+    },
 });
