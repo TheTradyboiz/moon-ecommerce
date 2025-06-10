@@ -23,6 +23,7 @@ export default defineNuxtConfig({
         "@nuxtjs/color-mode",
         "@vueuse/nuxt",
         "nuxt-auth-utils",
+        "@vee-validate/nuxt",
         "nuxt-prepare",
     ],
     i18n: {
@@ -59,6 +60,9 @@ export default defineNuxtConfig({
     colorMode: {
         classSuffix: "",
         storageKey: `${process.env.PAGE_NAME}-color-mode`,
+    },
+    "vee-validate": {
+        autoImports: false,
     },
     nitro: {
         experimental: {

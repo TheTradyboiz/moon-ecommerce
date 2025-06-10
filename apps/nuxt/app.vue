@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    import "vue-sonner/style.css";
+
     const { finalizePendingLocaleChange } = useI18n();
 
     async function onBeforeEnter() {
@@ -11,6 +13,7 @@
     <NuxtLayout>
         <NuxtRouteAnnouncer />
         <NuxtPage :transition="{ name: 'my', mode: 'out-in', onBeforeEnter }" />
+        <Toaster class="pointer-events-auto" />
     </NuxtLayout>
 </template>
 

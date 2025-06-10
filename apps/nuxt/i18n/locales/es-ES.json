@@ -28,6 +28,10 @@
     },
     "auth": {
         "register": {
+            "slogan": {
+                "title": "Informacion del Cliente",
+                "description": "Sigue los pasos para crear una cuenta"
+            },
             "fields": {
                 "first_name": {
                     "label": "Nombres",

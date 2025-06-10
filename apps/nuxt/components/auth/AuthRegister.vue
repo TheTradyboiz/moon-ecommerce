@@ -1,72 +1,155 @@
 <script setup lang="ts">
-    import type { z } from "zod";
+    import { useForm } from "vee-validate";
 
     const { RegisterSchema } = useRegisterSchema();
+    const { handleSubmit } = useForm({
+        validationSchema: toTypedSchema(RegisterSchema.value),
+        initialValues: {
+            firstName: "",
+            lastName: "",
+            email: "",
+            phoneCode: "",
+            phoneNumber: "",
+            password: "",
+            confirmPassword: "",
+        },
+    });
 
-    function handleSubmit(values: z.infer<typeof RegisterSchema.value>) {
+    const onSubmit = handleSubmit((values) => {
         console.log(values);
-    }
+    });
 </script>
 
 <template>
-    <AutoForm
-        class="space-y-4"
-        :schema="RegisterSchema"
-        :field-config="{
-            firstName: {
-                label: $t('auth.register.fields.first_name.label'),
-                description: $t('auth.register.fields.first_name.description'),
-                inputProps: {
-                    autocomplete: 'given-name',
-                },
-            },
-            lastName: {
-                label: $t('auth.register.fields.last_name.label'),
-                inputProps: {
-                    autocomplete: 'family-name',
-                },
-            },
-            email: {
-                label: $t('auth.register.fields.email.label'),
-                description: $t('auth.register.fields.email.description'),
-                inputProps: {
-                    type: 'email',
-                    autocomplete: 'email',
-                },
-            },
-            phone: {
-                code: {
-                    label: $t('auth.register.fields.phone.code.label'),
-                    inputProps: {
-                        type: 'text',
-                        autocomplete: 'tel-country-code',
-                    },
-                },
-                phoneNumber: {
-                    label: $t('auth.register.fields.phone.phone_number.label'),
-                    inputProps: {
-                        type: 'text',
-                        autocomplete: 'tel-local',
-                    },
-                },
-            },
-            password: {
-                label: $t('auth.register.fields.password.label'),
-                inputProps: {
-                    type: 'password',
-                    autocomplete: 'new-password',
-                },
-            },
-            confirmPassword: {
-                label: $t('auth.register.fields.confirm.label'),
-                inputProps: {
-                    type: 'password',
-                    autocomplete: 'off',
-                },
-            },
-        }"
-        @submit="handleSubmit"
-    >
-        <slot />
-    </AutoForm>
+    <form class="space-y-4" @submit="onSubmit">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <FormField v-slot="{ componentField }" name="firstName">
+                <FormItem>
+                    <FormLabel>{{
+                        $t("auth.register.fields.first_name.label")
+                    }}</FormLabel>
+                    <FormControl>
+                        <Input
+                            type="text"
+                            placeholder="John"
+                            v-bind="componentField"
+                        />
+                    </FormControl>
+                    <FormDescription>
+                        {{ $t("auth.register.fields.first_name.description") }}
+                    </FormDescription>
+                    <FormMessage />
+                </FormItem>
+            </FormField>
+
+            <FormField v-slot="{ componentField }" name="lastName">
+                <FormItem>
+                    <FormLabel>{{
+                        $t("auth.register.fields.last_name.label")
+                    }}</FormLabel>
+                    <FormControl>
+                        <Input
+                            type="text"
+                            placeholder="Doe"
+                            v-bind="componentField"
+                        />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+            </FormField>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+            <FormField v-slot="{ componentField }" name="email">
+                <FormItem>
+                    <FormLabel>{{
+                        $t("auth.register.fields.email.label")
+                    }}</FormLabel>
+                    <FormControl>
+                        <Input
+                            type="text"
+                            placeholder="johndoe@example.com"
+                            v-bind="componentField"
+                        />
+                    </FormControl>
+                    <FormDescription>
+                        {{ $t("auth.register.fields.email.description") }}
+                    </FormDescription>
+                    <FormMessage />
+                </FormItem>
+            </FormField>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+            <FormField v-slot="{ componentField }" name="password">
+                <FormItem>
+                    <FormLabel>{{
+                        $t("auth.register.fields.password.label")
+                    }}</FormLabel>
+                    <FormControl>
+                        <Input
+                            type="text"
+                            placeholder="**********"
+                            v-bind="componentField"
+                        />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+            </FormField>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+            <FormField v-slot="{ componentField }" name="confirmPassword">
+                <FormItem>
+                    <FormLabel>{{
+                        $t("auth.register.fields.confirm.label")
+                    }}</FormLabel>
+                    <FormControl>
+                        <Input
+                            type="text"
+                            placeholder="**********"
+                            v-bind="componentField"
+                        />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+            </FormField>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <FormField v-slot="{ componentField }" name="phoneCode">
+                <FormItem>
+                    <FormLabel>{{
+                        $t("auth.register.fields.phone.code.label")
+                    }}</FormLabel>
+                    <FormControl>
+                        <Input
+                            type="text"
+                            placeholder="+57"
+                            v-bind="componentField"
+                        />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+            </FormField>
+
+            <FormField v-slot="{ componentField }" name="phoneNumber">
+                <FormItem>
+                    <FormLabel>{{
+                        $t("auth.register.fields.phone.phone_number.label")
+                    }}</FormLabel>
+                    <FormControl>
+                        <Input
+                            type="text"
+                            placeholder="123456789"
+                            v-bind="componentField"
+                        />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+            </FormField>
+        </div>
+
+        <Button type="submit" class="w-full"> Submit </Button>
+    </form>
 </template>

@@ -13,7 +13,8 @@
 
     const { breadcrumbs } = useBreadcrumb();
     const { user } = useUserSession();
-    const { open, component, setCurrentComponent } = useSheet();
+    const { open, modalComponent, setCurrentComponent, modalOptions } =
+        useModal();
 
     const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
         () => [
@@ -42,7 +43,7 @@
                         setCurrentComponent(
                             () =>
                                 import(
-                                    "~/components/auth/AuthRegisterSheet.vue"
+                                    "~/components/auth/AuthRegisterModal.vue"
                                 ),
                         );
                         open.value = !open.value;
@@ -175,9 +176,20 @@
                         </div>
                     </header>
                     <section class="flex-1 overflow-auto p-4">
-                        <Sheet v-model:open="open">
-                            <component :is="component" />
+                        <Sheet
+                            v-if="modalOptions.type === 'sheet'"
+                            v-model:open="open"
+                        >
+                            <component :is="modalComponent" />
                         </Sheet>
+
+                        <Dialog
+                            v-if="modalOptions.type === 'dialog'"
+                            v-model:open="open"
+                        >
+                            <component :is="modalComponent" />
+                        </Dialog>
+
                         <slot />
                     </section>
                 </main>

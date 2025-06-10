@@ -1,0 +1,18 @@
+<template>
+    <SheetContent>
+        <SheetHeader>
+            <SheetTitle> {{ $t("auth.register.slogan.title") }} </SheetTitle>
+            <SheetDescription>{{
+                $t("auth.register.slogan.description")
+            }}</SheetDescription>
+        </SheetHeader>
+        <div class="px-4 space-y-6">
+            <AuthRegister />
+            <Separator />
+            <div class="flex space-x-2 justify-end">
+                <SettingsLocale />
+                <SettingsColorMode />
+            </div>
+        </div>
+    </SheetContent>
+</template>
