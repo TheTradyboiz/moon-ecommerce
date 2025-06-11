@@ -3,6 +3,9 @@
     import { ServerResponseCodes } from "~/types/server-response-codes";
     import type { H3Error } from "h3";
 
+    const { t } = useI18n();
+    const { open } = useModal();
+
     const { RegisterSchema } = useRegisterSchema();
     const { handleSubmit } = useForm({
         validationSchema: toTypedSchema(RegisterSchema.value),
@@ -22,23 +25,76 @@
             method: "POST",
             body: values,
         })
-            .then((response) => console.log(response))
+            .then((response) => {
+                if (response.code === "user-created") {
+                    toast.success(
+                        t("auth.register.success.user_created.title"),
+                        {
+                            description: t(
+                                "auth.register.success.user_created.description",
+                            ),
+                            action: {
+                                label: "Login",
+                                onClick: () => console.log("login modal"),
+                            },
+                        },
+                    );
+
+                    open.value = false;
+                }
+            })
             .catch((error: H3Error) => {
                 const { ErrorCode } = ServerResponseCodes;
 
                 switch (error.statusMessage) {
-                    case ErrorCode.CouldNotResolveRequestIp:
+                    case ErrorCode.CouldNotResolveRequestIp: {
+                        toast.error(
+                            t("auth.errors.could_not_resolve_ip.name"),
+                            { position: "top-left" },
+                        );
                         break;
-                    case ErrorCode.EmailAlreadyInUse:
+                    }
+                    case ErrorCode.EmailAlreadyInUse: {
+                        toast.error(
+                            t("auth.errors.email_already_in_use.name"),
+                            {
+                                description: t(
+                                    "auth.errors.email_already_in_use.description",
+                                ),
+                            },
+                        );
                         break;
-                    case ErrorCode.PasswordsDoNotMatch:
+                    }
+                    case ErrorCode.PasswordsDoNotMatch: {
+                        toast.error(
+                            t("auth.errors.passwords_do_not_match.name"),
+                            {
+                                description: t(
+                                    "auth.errors.passwords_do_not_match.description",
+                                ),
+                            },
+                        );
                         break;
-                    case ErrorCode.UserCreateError:
+                    }
+                    case ErrorCode.UserCreateError: {
+                        toast.error(t("auth.errors.user_create_error.name"), {
+                            description: t(
+                                "auth.errors.user_create_error.description",
+                            ),
+                        });
+
                         break;
-                    case ErrorCode.TooManyRequests:
+                    }
+                    case ErrorCode.TooManyRequests: {
+                        toast.error(t("auth.errors.too_many_requests.name"), {
+                            description: t(
+                                "auth.errors.too_many_requests.description",
+                            ),
+                        });
                         break;
+                    }
                     default:
-                        break;
+                        console.error(error);
                 }
             });
     });

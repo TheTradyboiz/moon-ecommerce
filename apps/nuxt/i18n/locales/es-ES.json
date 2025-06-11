@@ -27,10 +27,37 @@
         }
     },
     "auth": {
+        "errors": {
+            "passwords_do_not_match": {
+                "name": "Las contraseñas no coinciden",
+                "description": "Por favor, escribe tu contraseña correctamente"
+            },
+            "email_already_in_use": {
+                "name": "El email ya se encuentra en uso",
+                "description": "Por favor, utiliza otro correo"
+            },
+            "user_create_error": {
+                "name": "No se pudo crear un nuevo usuario",
+                "description": "Por favor, intentalo de nuevo mas tarde"
+            },
+            "too_many_requests": {
+                "name": "Oops! Demasiado rapido",
+                "description": "Haz hecho demasiadas peticiones"
+            },
+            "could_not_resolve_ip": {
+                "name": "No se pudo determinar el origen"
+            }
+        },
         "register": {
             "slogan": {
                 "title": "Informacion del Cliente",
                 "description": "Sigue los pasos para crear una cuenta"
+            },
+            "success": {
+                "user_created": {
+                    "title": "Cuenta creada correctamente",
+                    "description": "Ahora puedes iniciar sesion"
+                }
             },
             "fields": {
                 "first_name": {

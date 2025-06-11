@@ -27,10 +27,37 @@
         }
     },
     "auth": {
+        "errors": {
+            "passwords_do_not_match": {
+                "name": "Passwords doesn't match",
+                "description": "Please type your password correctly"
+            },
+            "email_already_in_use": {
+                "name": "Email is already in use",
+                "description": "Please, use another email"
+            },
+            "user_create_error": {
+                "name": "Could not create a new user",
+                "description": "Please, try again later"
+            },
+            "too_many_requests": {
+                "name": "Oops! That's too fast",
+                "description": "You've done too many requests"
+            },
+            "could_not_resolve_ip": {
+                "name": "Could not determine origin"
+            }
+        },
         "register": {
             "slogan": {
                 "title": "Customer Information",
                 "description": "Follow the steps in order to create an account"
+            },
+            "success": {
+                "user_created": {
+                    "title": "Account created succesfully",
+                    "description": "Now you can Log In"
+                }
             },
             "fields": {
                 "first_name": {
