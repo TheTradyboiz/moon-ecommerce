@@ -11,7 +11,7 @@
             <Separator />
             <div class="flex space-x-2 justify-end">
                 <SettingsLocale />
-                <SettingsColorMode />
+                <SettingsColorMode :content-props="{ align: 'end' }" />
             </div>
         </div>
     </SheetContent>

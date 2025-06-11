@@ -8,6 +8,7 @@
     });
 
     const { $broadcast } = useNuxtApp();
+    const { user, session } = useUserSession();
 
     onMounted(() => {
         $broadcast.on(
@@ -21,5 +22,17 @@
 </script>
 
 <template>
-    <Button @click="$broadcast.notify({ event: 'message' })"> Click me </Button>
+    <div>
+        <code>
+            <pre>
+                {{ user }}
+            </pre>
+            <pre>
+                {{ session }}
+            </pre>
+        </code>
+        <Button @click="$broadcast.notify({ event: 'message' })">
+            Click me
+        </Button>
+    </div>
 </template>

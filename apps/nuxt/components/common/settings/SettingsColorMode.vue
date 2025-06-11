@@ -50,17 +50,23 @@
 </script>
 
 <template>
-    <TooltipProvider>
-        <Tooltip>
-            <TooltipTrigger as-child>
-                <Button variant="outline" size="icon" @click="updateColorMode">
-                    <component :is="currentMode.icon" class="size-4" />
-                    <span class="sr-only">{{ $t(currentMode.label) }}</span>
-                </Button>
-            </TooltipTrigger>
-            <TooltipContent v-bind="contentProps">
-                <p class="line-clamp-2">{{ $t(currentMode.label) }}</p>
-            </TooltipContent>
-        </Tooltip>
-    </TooltipProvider>
+    <ClientOnly>
+        <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger as-child>
+                    <Button
+                        variant="outline"
+                        size="icon"
+                        @click="updateColorMode"
+                    >
+                        <component :is="currentMode.icon" class="size-4" />
+                        <span class="sr-only">{{ $t(currentMode.label) }}</span>
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent v-bind="contentProps">
+                    <p class="line-clamp-2">{{ $t(currentMode.label) }}</p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
+    </ClientOnly>
 </template>

@@ -46,13 +46,19 @@
                                     "~/components/auth/AuthRegisterModal.vue"
                                 ),
                         );
-                        open.value = !open.value;
+                        open.value = true;
                     },
                 },
                 {
                     label: "pages.auth.login.title",
                     icon: LogIn,
-                    action: () => {},
+                    action: () => {
+                        setCurrentComponent(
+                            () =>
+                                import("~/components/auth/AuthLoginModal.vue"),
+                        );
+                        open.value = true;
+                    },
                 },
                 {
                     label: "auth.misc.logout",
@@ -166,13 +172,11 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <SettingsLocale />
-                            <ClientOnly>
-                                <SettingsColorMode
-                                    :content-props="{
-                                        align: 'end',
-                                    }"
-                                />
-                            </ClientOnly>
+                            <SettingsColorMode
+                                :content-props="{
+                                    align: 'end',
+                                }"
+                            />
                         </div>
                     </header>
                     <section class="flex-1 overflow-auto p-4">
