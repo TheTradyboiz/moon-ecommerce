@@ -5,10 +5,10 @@
         },
         "auth": {
             "register": {
-                "title": "Crear Cuenta"
+                "title": "Create Account"
             },
             "login": {
-                "title": "Iniciar Sesion"
+                "title": "Login"
             }
         }
     },
@@ -46,6 +46,13 @@
             },
             "could_not_resolve_ip": {
                 "name": "Could not determine origin"
+            },
+            "user_not_exists": {
+                "name": "Current user does not exists",
+                "description": "Please check your credentials"
+            },
+            "incorrect_password": {
+                "name": "Oops! That's not your password"
             }
         },
         "register": {

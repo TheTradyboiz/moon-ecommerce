@@ -7,9 +7,11 @@ interface RateLimitConfig {
     duration: number;
 }
 
+// TODO: Values just for testing
+
 const rateLimitConfigs: Record<RateLimiterAction, RateLimitConfig> = {
-    register: { points: 5, duration: 60 * 60 },
-    login: { points: 10, duration: 60 * 15 },
+    register: { points: 500, duration: 60 * 60 },
+    login: { points: 100, duration: 60 * 15 },
 } as const;
 
 const limiters: Record<RateLimiterAction, RateLimiterMemory> =

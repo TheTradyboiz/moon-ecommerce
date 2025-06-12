@@ -1,5 +1,5 @@
+import type { UserSession } from "nuxt-auth-utils";
 import { z } from "zod";
-import { setUserSession } from "#imports";
 
 type SuccessCode = "user-logged";
 
@@ -47,7 +47,7 @@ export default defineWrappedResponseHandler(
                 role: user.role,
             },
             loggedInAt: Date.now(),
-        });
+        } satisfies UserSession);
 
         return {
             code: "user-logged",

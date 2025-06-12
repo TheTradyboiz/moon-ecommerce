@@ -46,6 +46,13 @@
             },
             "could_not_resolve_ip": {
                 "name": "No se pudo determinar el origen"
+            },
+            "user_not_exists": {
+                "name": "El usuario digitado no existe",
+                "description": "Revisa tus credenciales"
+            },
+            "incorrect_password": {
+                "name": "Oops! Esa no es tu contraseña"
             }
         },
         "register": {

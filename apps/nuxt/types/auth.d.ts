@@ -1,16 +1,18 @@
 import type { InferEnum } from "drizzle-orm";
 import type { userRole } from "~/server/database/index";
+import "nuxt-auth-utils";
 
 type UserRole = InferEnum<typeof userRole>;
 
-declare module "#auth-utils" {
+declare module "nuxt-auth-utils" {
     interface User {
-        id: string;
+        id: number;
         email: string;
         role: UserRole;
     }
 
     interface UserSession {
+        user: User;
         loggedInAt: number;
     }
 }

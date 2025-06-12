@@ -12,7 +12,7 @@
     const isMobile = useMediaQuery("(max-width: 768px)");
 
     const { breadcrumbs } = useBreadcrumb();
-    const { user } = useUserSession();
+    const { user, clear } = useUserSession();
     const { open, modalComponent, setCurrentComponent, modalOptions } =
         useModal();
 
@@ -63,8 +63,8 @@
                 {
                     label: "auth.misc.logout",
                     icon: LogOut,
-                    disabled: !!user,
-                    action: () => console.log("logout"),
+                    disabled: !user,
+                    action: () => clear(),
                 },
             ],
         ],

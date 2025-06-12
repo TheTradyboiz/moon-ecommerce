@@ -5854,7 +5854,7 @@ nth-check@^2.0.1, nth-check@^2.1.1:
   dependencies:
     boolbase "^1.0.0"
 
-nuxt-auth-utils@0.5.20:
+nuxt-auth-utils@^0.5.20:
   version "0.5.20"
   resolved "https://registry.yarnpkg.com/nuxt-auth-utils/-/nuxt-auth-utils-0.5.20.tgz#39c4ce4500e673d2a6069cc771031d5a144f71d4"
   integrity sha512-hoXopfYeK4Cdu17WxxDWYc66EH7ZYG8JUodPxxef9vjfXOXqz3s1gxi/JWsiqkwN6s7K1RpKEESZGg1EopCgAA==

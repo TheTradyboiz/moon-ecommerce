@@ -12,9 +12,9 @@ interface DialogModalOptions {
 type ModalOptions = SheetModalOptions | DialogModalOptions;
 
 export default function () {
-    const open = useState(() => false);
+    const open = useState("modal:open", () => false);
     const modalComponent = shallowRef<Component | null>(null);
-    const modalOptions = useState<ModalOptions>("modal-options", () => ({
+    const modalOptions = useState<ModalOptions>("modal:options", () => ({
         type: "sheet",
         side: "right",
     }));
@@ -24,10 +24,7 @@ export default function () {
         options: ModalOptions = { type: "sheet", side: "right" },
     ) {
         modalComponent.value = defineAsyncComponent(__component);
-
-        if (options) {
-            modalOptions.value = options;
-        }
+        modalOptions.value = { ...options };
     }
 
     return {

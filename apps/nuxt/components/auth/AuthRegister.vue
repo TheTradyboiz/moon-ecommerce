@@ -33,10 +33,6 @@
                             description: t(
                                 "auth.register.success.user_created.description",
                             ),
-                            action: {
-                                label: "Login",
-                                onClick: () => console.log("login modal"),
-                            },
                         },
                     );
 
@@ -61,6 +57,7 @@
                                 description: t(
                                     "auth.errors.email_already_in_use.description",
                                 ),
+                                position: "top-left",
                             },
                         );
                         break;
@@ -72,6 +69,7 @@
                                 description: t(
                                     "auth.errors.passwords_do_not_match.description",
                                 ),
+                                position: "top-left",
                             },
                         );
                         break;
@@ -81,6 +79,7 @@
                             description: t(
                                 "auth.errors.user_create_error.description",
                             ),
+                            position: "top-left",
                         });
 
                         break;
@@ -90,6 +89,7 @@
                             description: t(
                                 "auth.errors.too_many_requests.description",
                             ),
+                            position: "top-left",
                         });
                         break;
                     }
