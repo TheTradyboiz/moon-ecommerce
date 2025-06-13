@@ -4,8 +4,8 @@
         Home,
         User,
         ChevronsUpDown,
-        UserPlus,
-        LogIn,
+        // UserPlus,
+        // LogIn,
         LogOut,
     } from "lucide-vue-next";
 
@@ -13,8 +13,7 @@
 
     const { breadcrumbs } = useBreadcrumb();
     const { user, clear } = useUserSession();
-    const { open, modalComponent, setCurrentComponent, modalOptions } =
-        useModal();
+    const modal = useModal();
 
     const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
         () => [
@@ -36,30 +35,30 @@
     const userDropdownItems = computed<Components.GenericDropdown.Item[][]>(
         () => [
             [
-                {
-                    label: "pages.auth.register.title",
-                    icon: UserPlus,
-                    action: () => {
-                        setCurrentComponent(
-                            () =>
-                                import(
-                                    "~/components/auth/AuthRegisterModal.vue"
-                                ),
-                        );
-                        open.value = true;
-                    },
-                },
-                {
-                    label: "pages.auth.login.title",
-                    icon: LogIn,
-                    action: () => {
-                        setCurrentComponent(
-                            () =>
-                                import("~/components/auth/AuthLoginModal.vue"),
-                        );
-                        open.value = true;
-                    },
-                },
+                // {
+                //     label: "pages.auth.register.title",
+                //     icon: UserPlus,
+                //     action: () => {
+                //         setCurrentComponent(
+                //             () =>
+                //                 import(
+                //                     "~/components/auth/AuthRegisterModal.vue"
+                //                 ),
+                //         );
+                //         open.value = true;
+                //     },
+                // },
+                // {
+                //     label: "pages.auth.login.title",
+                //     icon: LogIn,
+                //     action: () => {
+                //         setCurrentComponent(
+                //             () =>
+                //                 import("~/components/auth/AuthLoginModal.vue"),
+                //         );
+                //         open.value = true;
+                //     },
+                // },
                 {
                     label: "auth.misc.logout",
                     icon: LogOut,
@@ -181,18 +180,14 @@
                     </header>
                     <section class="flex-1 overflow-auto p-4">
                         <Sheet
-                            v-if="modalOptions.type === 'sheet'"
-                            v-model:open="open"
+                            v-if="modal.currentComponent && modal.open"
+                            v-model:open="modal.open.value"
                         >
-                            <component :is="modalComponent" />
+                            <component
+                                :is="modal.currentComponent.value.value"
+                                v-if="modal.currentComponent.value?.value"
+                            />
                         </Sheet>
-
-                        <Dialog
-                            v-if="modalOptions.type === 'dialog'"
-                            v-model:open="open"
-                        >
-                            <component :is="modalComponent" />
-                        </Dialog>
 
                         <slot />
                     </section>
