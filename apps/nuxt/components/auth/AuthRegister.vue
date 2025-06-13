@@ -4,7 +4,7 @@
     import type { H3Error } from "h3";
 
     const { t } = useI18n();
-    const { open } = useModal();
+    const modal = useModal();
 
     const { RegisterSchema } = useRegisterSchema();
     const { handleSubmit } = useForm({
@@ -33,10 +33,16 @@
                             description: t(
                                 "auth.register.success.user_created.description",
                             ),
+                            position: "top-left",
                         },
                     );
 
-                    open.value = false;
+                    modal.loadComponent({
+                        loader: () =>
+                            import(
+                                "~/components/auth/modal/AuthLoginModal.vue"
+                            ),
+                    });
                 }
             })
             .catch((error: H3Error) => {
@@ -112,6 +118,7 @@
                         <Input
                             type="text"
                             placeholder="John"
+                            autocomplete="given-name"
                             v-bind="componentField"
                         />
                     </FormControl>
@@ -131,6 +138,7 @@
                         <Input
                             type="text"
                             placeholder="Doe"
+                            autocomplete="family-name"
                             v-bind="componentField"
                         />
                     </FormControl>
@@ -149,6 +157,7 @@
                         <Input
                             type="text"
                             placeholder="johndoe@example.com"
+                            autocomplete="email"
                             v-bind="componentField"
                         />
                     </FormControl>
@@ -170,6 +179,7 @@
                         <Input
                             type="password"
                             placeholder="**********"
+                            autocomplete="new-password"
                             v-bind="componentField"
                         />
                     </FormControl>
@@ -188,6 +198,7 @@
                         <Input
                             type="password"
                             placeholder="**********"
+                            autocomplete="off"
                             v-bind="componentField"
                         />
                     </FormControl>
@@ -206,6 +217,7 @@
                         <Input
                             type="text"
                             placeholder="+57"
+                            autocomplete="tel-country-code"
                             v-bind="componentField"
                         />
                     </FormControl>
@@ -222,6 +234,7 @@
                         <Input
                             type="text"
                             placeholder="123456789"
+                            autocomplete="tel-local"
                             v-bind="componentField"
                         />
                     </FormControl>

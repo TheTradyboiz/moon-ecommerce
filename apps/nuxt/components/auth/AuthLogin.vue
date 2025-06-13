@@ -83,6 +83,7 @@
                         <Input
                             type="email"
                             placeholder="JohnDoe@example.com"
+                            autocomplete="email"
                             v-bind="componentField"
                         />
                     </FormControl>
@@ -99,6 +100,7 @@
                         <Input
                             type="password"
                             placeholder="**********"
+                            autocomplete="current-password"
                             v-bind="componentField"
                         />
                     </FormControl>

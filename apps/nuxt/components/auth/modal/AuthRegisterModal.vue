@@ -15,7 +15,7 @@
             }}</SheetDescription>
         </SheetHeader>
         <div class="px-4 space-y-6">
-            <AuthRegister />
+            <LazyAuthRegister hydrate-on-interaction />
             <Separator />
             <div class="flex space-x-2 justify-end">
                 <SettingsLocale />

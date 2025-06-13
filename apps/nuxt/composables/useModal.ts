@@ -1,11 +1,5 @@
 import type { ShallowRef } from "vue";
 
-type ComponentLoader = () => Promise<{ default: Component }>;
-
-interface Args {
-    loader: ComponentLoader;
-}
-
 const MODAL_STORAGE_LENGTH = 3;
 
 export default function () {
@@ -34,7 +28,7 @@ export default function () {
             (currentComponentIndex.value + 1) % MODAL_STORAGE_LENGTH;
     }
 
-    function loadComponent({ loader }: Args) {
+    function loadComponent({ loader }: Modal.Args) {
         const component = defineAsyncComponent({
             loader,
             delay: 0,

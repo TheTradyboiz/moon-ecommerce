@@ -4,8 +4,8 @@
         Home,
         User,
         ChevronsUpDown,
-        // UserPlus,
-        // LogIn,
+        UserPlus,
+        LogIn,
         LogOut,
     } from "lucide-vue-next";
 
@@ -35,34 +35,36 @@
     const userDropdownItems = computed<Components.GenericDropdown.Item[][]>(
         () => [
             [
-                // {
-                //     label: "pages.auth.register.title",
-                //     icon: UserPlus,
-                //     action: () => {
-                //         setCurrentComponent(
-                //             () =>
-                //                 import(
-                //                     "~/components/auth/AuthRegisterModal.vue"
-                //                 ),
-                //         );
-                //         open.value = true;
-                //     },
-                // },
-                // {
-                //     label: "pages.auth.login.title",
-                //     icon: LogIn,
-                //     action: () => {
-                //         setCurrentComponent(
-                //             () =>
-                //                 import("~/components/auth/AuthLoginModal.vue"),
-                //         );
-                //         open.value = true;
-                //     },
-                // },
+                {
+                    label: "pages.auth.register.title",
+                    icon: UserPlus,
+                    action: () => {
+                        modal.loadComponent({
+                            loader: () =>
+                                import(
+                                    "~/components/auth/modal/AuthRegisterModal.vue"
+                                ),
+                        });
+                        modal.open.value = true;
+                    },
+                },
+                {
+                    label: "pages.auth.login.title",
+                    icon: LogIn,
+                    action: () => {
+                        modal.loadComponent({
+                            loader: () =>
+                                import(
+                                    "~/components/auth/modal/AuthLoginModal.vue"
+                                ),
+                        });
+                        modal.open.value = true;
+                    },
+                },
                 {
                     label: "auth.misc.logout",
                     icon: LogOut,
-                    disabled: !user,
+                    disabled: !!user,
                     action: () => clear(),
                 },
             ],
