@@ -9,6 +9,6 @@ export const ServerResponseCodes = {
         IncorrectPassword: "incorrect_password_error",
     },
     MiddlewareRouteError: {
-        Message: "message",
+        NotEnoughPermissions: "not_enough_permissions",
     },
 } as const;

@@ -6,10 +6,24 @@
     }
 
     defineProps<Props>();
+
+    function filterSidebarItems(
+        items: Components.SidebarGenerate.SidebarContent[],
+    ) {
+        return items
+            .map((group) => ({
+                ...group,
+                items: group.items.filter((item) => !item.hidden),
+            }))
+            .filter((group) => group.items.length > 0);
+    }
 </script>
 
 <template>
-    <template v-for="group in items" :key="group.groupName || useId()">
+    <template
+        v-for="group in filterSidebarItems(items)"
+        :key="group.groupName || useId()"
+    >
         <template v-if="!group.collapsible">
             <SidebarGroup>
                 <SidebarGroupLabel v-if="group.groupName">

@@ -3,11 +3,13 @@
         Menu,
         Home,
         User,
+        UserCog,
         ChevronsUpDown,
         UserPlus,
         LogIn,
         LogOut,
     } from "lucide-vue-next";
+    import type { User as UserType } from "nuxt-auth-utils";
 
     const isMobile = useMediaQuery("(max-width: 768px)");
 
@@ -22,10 +24,19 @@
                 items: [
                     {
                         type: "link",
+                        to: "/",
                         label: "pages.home.title",
                         tooltip: "pages.home.title",
                         icon: Home,
-                        to: "/",
+                    },
+                    {
+                        type: "link",
+                        to: "/admin",
+                        label: "pages.admin.title",
+                        tooltip: "pages.admin.title",
+                        icon: UserCog,
+                        hidden:
+                            (user.value as UserType | null)?.role !== "admin",
                     },
                 ],
             },
@@ -64,7 +75,7 @@
                 {
                     label: "auth.misc.logout",
                     icon: LogOut,
-                    disabled: !!user,
+                    disabled: !user.value,
                     action: () => clear(),
                 },
             ],

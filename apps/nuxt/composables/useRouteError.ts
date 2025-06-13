@@ -10,7 +10,7 @@ export default function () {
 
     function on<T extends ServerResponse.MiddlewareRouteError>(
         error: T,
-        cb: (...args: unknown[]) => unknown,
+        cb: () => unknown,
         path?: string,
     ) {
         const stopWatcher = watch(

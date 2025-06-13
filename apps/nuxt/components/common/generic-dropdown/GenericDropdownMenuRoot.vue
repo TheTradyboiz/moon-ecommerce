@@ -10,8 +10,6 @@
         contentProps: undefined,
     });
 
-    const { items, contentProps } = props;
-
     function filterDropdownItems(
         items: Components.GenericDropdown.Item[][],
     ): Components.GenericDropdown.Item[][] {
@@ -28,7 +26,7 @@
             .filter((group) => group.length > 0);
     }
 
-    const dropdownItems = computed(() => filterDropdownItems(items));
+    const dropdownItems = computed(() => filterDropdownItems(props.items));
 </script>
 
 <template>

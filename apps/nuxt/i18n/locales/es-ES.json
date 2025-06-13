@@ -3,6 +3,9 @@
         "home": {
             "title": "Inicio"
         },
+        "admin": {
+            "title": "Administrador"
+        },
         "auth": {
             "register": {
                 "title": "Crear Cuenta"

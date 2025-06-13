@@ -60,7 +60,7 @@
                         break;
                     }
                     case ErrorCode.IncorrectPassword: {
-                        toast.error(t("auth.errors.incorrect_password"), {
+                        toast.error(t("auth.errors.incorrect_password.name"), {
                             position: "top-left",
                         });
 
