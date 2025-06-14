@@ -1,6 +1,6 @@
 import { RateLimiterMemory } from "rate-limiter-flexible";
 
-type RateLimiterAction = "register" | "login";
+type RateLimiterAction = "register" | "login" | "images:get";
 
 interface RateLimitConfig {
     points: number;
@@ -10,8 +10,9 @@ interface RateLimitConfig {
 // TODO: Values just for testing
 
 const rateLimitConfigs: Record<RateLimiterAction, RateLimitConfig> = {
-    register: { points: 500, duration: 60 * 60 },
-    login: { points: 100, duration: 60 * 15 },
+    register: { points: 5, duration: 60 * 60 },
+    login: { points: 10, duration: 60 * 15 },
+    "images:get": { points: 100, duration: 60 * 5 },
 } as const;
 
 const limiters: Record<RateLimiterAction, RateLimiterMemory> =
