@@ -14,9 +14,7 @@ export default function () {
 
     function updateBreadcrumbs() {
         const routes = router.getRoutes();
-
         const segments = route.path.split("/").filter(Boolean);
-
         const paths = segments.map((_, index) => {
             const pathSegments = segments.slice(0, index + 1);
             return "/" + pathSegments.join("/");
@@ -27,13 +25,10 @@ export default function () {
                 const matchedRoute = routes.find((r) => r.path === path);
 
                 if (!matchedRoute) return;
-
                 if (!matchedRoute.meta.breadcrumb) return;
-
                 if (matchedRoute.meta.breadcrumb.visible === false) return;
 
                 const breadcrumb = matchedRoute.meta.breadcrumb;
-
                 const label =
                     typeof breadcrumb.label === "function"
                         ? breadcrumb.label()
@@ -42,12 +37,22 @@ export default function () {
                 return {
                     label,
                     href: path,
-                    type: matchedRoute.meta.breadcrumb.type,
+                    type: breadcrumb.type,
+                    parent: breadcrumb.parent,
                 };
             })
-            .filter(
-                (item) => item !== undefined,
-            ) satisfies Components.Breadcrumb.GeneratedItem[];
+            .filter((item): item is NonNullable<typeof item> => item !== null)
+            .map((element, index, array) => {
+                const nextItem = array[index + 1];
+
+                if (!nextItem) return { ...element };
+
+                return {
+                    label: element.label,
+                    href: element.href,
+                    type: nextItem.parent?.type || element.type,
+                };
+            }) satisfies Components.Breadcrumb.GeneratedItem[];
 
         if (items.length > MAX_ITEMS) {
             breadcrumbs.value = [

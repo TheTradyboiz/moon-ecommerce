@@ -6,6 +6,12 @@ declare module "vue-router" {
             label: string | (() => string);
             type: Exclude<Components.Breadcrumb.GeneratedItemType, "ellipsis">;
             visible?: boolean;
+            parent?: {
+                type: Exclude<
+                    Components.Breadcrumb.GeneratedItemType,
+                    "ellipsis"
+                >;
+            };
         };
     }
 }
@@ -47,6 +53,12 @@ declare module "#app" {
             label: string | (() => string);
             type: Exclude<Components.Breadcrumb.GeneratedItemType, "ellipsis">;
             visible?: boolean;
+            parent?: {
+                type: Exclude<
+                    Components.Breadcrumb.GeneratedItemType,
+                    "ellipsis"
+                >;
+            };
         };
     }
 }

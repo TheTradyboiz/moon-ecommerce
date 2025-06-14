@@ -4,6 +4,9 @@
         breadcrumb: {
             type: "item",
             label: "pages.admin.title",
+            parent: {
+                type: "link",
+            },
         },
         middleware: ["admin"],
     });

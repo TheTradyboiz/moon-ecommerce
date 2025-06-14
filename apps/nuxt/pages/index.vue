@@ -3,7 +3,7 @@
         title: "pages.home.title",
         breadcrumb: {
             label: "pages.home.title",
-            type: "link",
+            type: "item",
         },
     });
 
