@@ -16,8 +16,6 @@
         "clsx": "^2.1.1",
         "crossws": "^0.4.1",
         "drizzle-orm": "^0.44.2",
-        "idb-keyval": "^6.2.2",
-        "lru-cache": "^11.1.0",
         "lucide-vue-next": "^0.513.0",
         "nuxt": "^3.17.4",
         "nuxt-auth-utils": "^0.5.20",
