@@ -27,6 +27,11 @@
                 "light": "Modo Claro",
                 "system": "Predeterminado por el Sistema"
             }
+        },
+        "select_scroll": {
+            "errors": {
+                "one_element": "Solo puedes seleccionar un elemento"
+            }
         }
     },
     "auth": {

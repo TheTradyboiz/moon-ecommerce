@@ -27,6 +27,11 @@
                 "light": "Light Mode",
                 "system": "System Default"
             }
+        },
+        "select_scroll": {
+            "errors": {
+                "one_element": "Can select just one element"
+            }
         }
     },
     "auth": {

@@ -2,6 +2,7 @@
     interface Props {
         data: T[];
         index: keyof T;
+        multiple?: boolean;
         meta?: {
             title: string;
             description?: string;
@@ -14,6 +15,7 @@
     const props = withDefaults(defineProps<Props>(), {
         meta: () => ({ title: "", description: "" }),
         component: () => ({ itemHeight: 32 }),
+        multiple: false,
     });
 
     defineEmits<{
@@ -59,7 +61,20 @@
                         :default-value="selectedItems.has(item[index])"
                         @update:model-value="
                             (payload) => {
-                                if (payload) selectedItems.add(item[index]);
+                                if (!payload) return;
+
+                                if (!multiple && selectedItems.size === 1) {
+                                    toast.warning(
+                                        $t(
+                                            'components.select_scroll.errors.one_element',
+                                        ),
+                                        { position: 'top-left' },
+                                    );
+
+                                    return;
+                                }
+
+                                selectedItems.add(item[index]);
                             }
                         "
                     >
