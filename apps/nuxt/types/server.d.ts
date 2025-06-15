@@ -1,4 +1,5 @@
 import type { ServerResponseCodes } from "~/types/server-response-codes";
+import type { InferSelectModel } from "drizzle-orm";
 
 declare global {
     namespace ServerResponse {
@@ -17,6 +18,14 @@ declare global {
 
         type MiddlewareRouteError =
             (typeof ServerResponseCodes.MiddlewareRouteError)[keyof typeof ServerResponseCodes.MiddlewareRouteError];
+    }
+
+    namespace Models {
+        type Image = Prettify<
+            Omit<InferSelectModel<typeof tables.images>, "image"> & {
+                image: Branded.Base64;
+            }
+        >;
     }
 }
 

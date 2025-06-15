@@ -4,7 +4,13 @@ import sharp from "sharp";
 type SuccessCode = "images-sent";
 
 interface Schema {
-    images: string[];
+    meta: {
+        totalPages: number;
+        total: number;
+        page: number;
+        pageSize: number;
+    };
+    data: Models.Image[];
 }
 
 const QuerySchema = z.object({
@@ -25,11 +31,14 @@ export default defineWrappedResponseHandler(
         const query = getQuery(event);
         const { page, pageSize } = QuerySchema.parse(query);
 
-        const images = await useDrizzle()
-            .select()
-            .from(tables.images)
-            .limit(pageSize)
-            .offset((page - 1) * pageSize);
+        const [[totalResult], images] = await Promise.all([
+            useDrizzle().select({ count: count() }).from(tables.images),
+            useDrizzle()
+                .select()
+                .from(tables.images)
+                .limit(pageSize)
+                .offset((page - 1) * pageSize),
+        ]);
 
         const processedImages = await Promise.all(
             images.map(async (image) => {
@@ -42,7 +51,10 @@ export default defineWrappedResponseHandler(
                     "base64",
                 )}`;
 
-                return base64Image;
+                return {
+                    ...image,
+                    image: base64Image as Branded.Base64,
+                };
             }),
         );
 
@@ -54,7 +66,13 @@ export default defineWrappedResponseHandler(
 
         return {
             code: "images-sent",
-            images: processedImages,
+            meta: {
+                page,
+                pageSize,
+                total: totalResult.count,
+                totalPages: Math.ceil(totalResult.count / pageSize),
+            },
+            data: processedImages,
         };
     },
 );

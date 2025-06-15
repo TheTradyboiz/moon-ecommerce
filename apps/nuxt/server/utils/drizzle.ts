@@ -10,6 +10,4 @@ export function useDrizzle() {
 
 export const tables = schema;
 
-export { sql, eq, and, or, asc, desc } from "drizzle-orm";
-
-export type { InferSelectModel, InferInsertModel } from "drizzle-orm";
+export { sql, eq, and, or, asc, desc, count } from "drizzle-orm";
