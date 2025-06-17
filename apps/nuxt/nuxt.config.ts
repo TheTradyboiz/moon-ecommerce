@@ -12,6 +12,7 @@ export default defineNuxtConfig({
         { path: "~/components" },
         { path: "~/components/common", prefix: "", pathPrefix: false },
         { path: "~/components/auth/modal", pathPrefix: false },
+        { path: "~/components/emails/", prefix: "", pathPrefix: false },
     ],
     imports: {
         dirs: ["composables/**"],
@@ -69,6 +70,13 @@ export default defineNuxtConfig({
     nitro: {
         experimental: {
             websocket: true,
+        },
+    },
+    runtimeConfig: {
+        gmailUser: process.env.GMAIL_USER,
+        gmailAppPassword: process.env.GMAIL_APP_PASSWORD,
+        public: {
+            pageName: process.env.PAGE_NAME,
         },
     },
 });
