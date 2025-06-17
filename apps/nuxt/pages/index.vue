@@ -2,8 +2,8 @@
     definePageMeta({
         title: "pages.home.title",
         breadcrumb: {
-            label: "pages.home.title",
             type: "item",
+            label: "pages.home.title",
         },
     });
 
