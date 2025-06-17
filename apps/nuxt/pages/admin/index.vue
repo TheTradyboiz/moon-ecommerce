@@ -11,16 +11,7 @@
         middleware: ["admin"],
     });
 
-    const { tabs, activeTab, setActiveTab, component } = useTabs([
-        {
-            meta: {
-                label: "Home",
-                value: "pages.home.title",
-                actomic: false,
-            },
-            component: "Input",
-        },
-    ]);
+    const { tabs, activeTab, setActiveTab, component } = useAdminTabs();
 </script>
 
 <template>

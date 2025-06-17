@@ -90,6 +90,19 @@ declare global {
             icon: FunctionalComponent<LucideProps>;
             label: string;
         };
+
+        namespace TabManager {
+            interface TabMeta {
+                label: string;
+                value: string;
+                actomic?: boolean;
+            }
+
+            interface TabDefinition {
+                meta: TabMeta;
+                component: string;
+            }
+        }
     }
 }
 
