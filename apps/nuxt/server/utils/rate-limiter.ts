@@ -12,7 +12,7 @@ interface RateLimitConfig {
 const rateLimitConfigs: Record<RateLimiterAction, RateLimitConfig> = {
     register: { points: 5, duration: 60 * 60 },
     login: { points: 10, duration: 60 * 15 },
-    "images:get": { points: 100, duration: 60 * 5 },
+    "images:get": { points: 1000, duration: 60 * 5 },
     "email:sent": { points: 10, duration: 60 * 60 },
 } as const;
 
