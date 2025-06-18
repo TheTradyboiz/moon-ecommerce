@@ -12,6 +12,9 @@ tasks:
     dev:
         command: npx nuxi dev
         toolchain: node
+        local: true
+        deps:
+            - "~:drizzle-studio"
 
     prepare:
         command: npx nuxi prepare
@@ -26,8 +29,7 @@ tasks:
     drizzle-studio:
         command: npx drizzle-kit studio
         toolchain: node
-        options:
-            cache: false
+        local: true
 
     add:
         command: yarn add
