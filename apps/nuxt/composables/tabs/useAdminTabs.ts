@@ -3,15 +3,15 @@ export default function () {
         [
             {
                 meta: {
-                    label: "Home",
-                    value: "pages.home.title",
+                    label: "models.images.create.label",
+                    value: "images:create",
                     actomic: false,
                 },
-                component: "Input",
+                component: "ImagesManage",
             },
         ],
         "admin:tabs",
     );
-    
+
     return manager;
 }

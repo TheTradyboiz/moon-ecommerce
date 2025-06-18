@@ -118,6 +118,23 @@
             "logout": "Cerrar Sesion"
         }
     },
+    "models": {
+        "images": {
+            "create": {
+                "label": "Cargar Imagen",
+                "preview": {
+                    "label": "Vista Previa",
+                    "select": "Selecciona una imagen para previsualizarla"
+                },
+                "fields": {
+                    "image": {
+                        "label": "Imagen",
+                        "valid": "Debe ser una imagen valida"
+                    }
+                }
+            }
+        }
+    },
     "user": {
         "display": "Usuario"
     }

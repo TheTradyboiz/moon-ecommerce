@@ -118,6 +118,23 @@
             "logout": "Logout"
         }
     },
+    "models": {
+        "images": {
+            "create": {
+                "label": "Upload new Image",
+                "preview": {
+                    "label": "Preview",
+                    "select": "Select an Image to pre-visualize it"
+                },
+                "fields": {
+                    "image": {
+                        "label": "Image",
+                        "valid": "Must be a valid Image"
+                    }
+                }
+            }
+        }
+    },
     "user": {
         "display": "User"
     }
