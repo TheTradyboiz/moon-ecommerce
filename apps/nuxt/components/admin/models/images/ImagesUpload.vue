@@ -12,12 +12,13 @@
         }),
     });
 
-    const { handleSubmit, setFieldValue, setFieldError, resetField } = useForm({
-        validationSchema: toTypedSchema(Schema),
-        initialValues: {
-            image: undefined as FileList | undefined,
-        },
-    });
+    const { handleSubmit, setFieldValue, setFieldError, resetField, values } =
+        useForm({
+            validationSchema: toTypedSchema(Schema),
+            initialValues: {
+                image: undefined as FileList | undefined,
+            },
+        });
 
     const fileURL = useState<Map<string, string>>(
         () => new Map<string, string>(),
@@ -73,9 +74,34 @@
         setFieldValue("image", fileList);
     }
 
+    function removeImage(fileName: string) {
+        fileURL.value.delete(fileName);
+
+        if (!values.image) return;
+
+        const filteredFiles = Array.from(values.image as FileList).filter(
+            (file) => file?.name !== fileName,
+        );
+
+        if (filteredFiles.length === 0) {
+            resetField("image");
+            return;
+        }
+
+        const dt = new DataTransfer();
+        filteredFiles.forEach((file) => {
+            if (file) dt.items.add(file);
+        });
+        setFieldValue("image", dt.files);
+    }
+
     const onSubmit = handleSubmit((values) => {
         console.log(values);
         open.value = false;
+    });
+
+    onBeforeUnmount(() => {
+        fileURL.value.clear();
     });
 </script>
 
@@ -113,7 +139,7 @@
             <div class="space-y-4">
                 <Label>{{ $t("models.images.create.preview.label") }}</Label>
 
-                <div v-if="fileURL.size">
+                <div v-if="fileURL.size" class="space-y-4">
                     <Carousel
                         v-slot="{
                             canScrollNext,
@@ -124,22 +150,41 @@
                     >
                         <CarouselContent>
                             <CarouselItem
-                                v-for="[
-                                    fileName,
-                                    previewURL,
-                                ] in fileURL.entries()"
+                                v-for="[fileName, previewURL] in fileURL"
                                 :key="fileName"
+                                class="relative group space-y-2"
                             >
-                                <NuxtImg
-                                    :src="previewURL"
-                                    class="w-full h-full object-cover rounded-md"
-                                />
+                                <div
+                                    class="text-sm font-medium text-right line-clamp-1"
+                                >
+                                    {{ fileName }}
+                                </div>
+
+                                <div class="relative group">
+                                    <div
+                                        class="aspect-video rounded-lg overflow-hidden bg-gray-100"
+                                    >
+                                        <NuxtImg
+                                            :src="previewURL"
+                                            class="w-full h-full object-cover"
+                                        />
+                                    </div>
+
+                                    <Button
+                                        variant="destructive"
+                                        size="icon"
+                                        class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                                        @click="removeImage(fileName)"
+                                    >
+                                        <X />
+                                    </Button>
+                                </div>
                             </CarouselItem>
                         </CarouselContent>
-                        <div class="flex justify-between mt-2">
-                            <Button variant="destructive" size="icon">
-                                <X />
-                            </Button>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="text-sm font-medium">
+                                {{ fileURL.size }} elements
+                            </div>
 
                             <div class="space-x-2">
                                 <Button
@@ -158,6 +203,32 @@
                             </div>
                         </div>
                     </Carousel>
+
+                    <Separator />
+
+                    <ScrollArea class="w-full h-32 pr-4">
+                        <div class="space-y-2">
+                            <template
+                                v-for="[fileName] in fileURL"
+                                :key="fileName"
+                            >
+                                <div class="flex items-center justify-between">
+                                    <div
+                                        class="line-clamp-1 text-sm font-medium"
+                                    >
+                                        {{ fileName }}
+                                    </div>
+                                    <Button
+                                        variant="destructive"
+                                        size="icon"
+                                        @click="removeImage(fileName)"
+                                    >
+                                        <X />
+                                    </Button>
+                                </div>
+                            </template>
+                        </div>
+                    </ScrollArea>
                 </div>
 
                 <Card
