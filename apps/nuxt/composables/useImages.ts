@@ -2,7 +2,7 @@ import type { InternalApi } from "nitropack";
 
 type Meta = InternalApi["/api/images"]["get"]["meta"];
 
-export default async function (pageSize: number = 10) {
+export default function (pageSize: number = 10) {
     const images = useState<Models.Image[]>("images", () => []);
     const meta = useState<Meta | null>(() => null);
 
@@ -45,9 +45,17 @@ export default async function (pageSize: number = 10) {
             .catch((error) => console.error(error));
     }
 
+    function refresh() {
+        if (!meta.value) return;
+        loadPage(meta.value.page);
+    }
+
     return {
         loadPage,
+        refresh,
         hasNext,
         hasPrevious,
+        images,
+        meta,
     };
 }

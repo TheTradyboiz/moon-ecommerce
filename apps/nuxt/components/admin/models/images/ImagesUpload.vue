@@ -116,6 +116,10 @@
                 );
 
                 open.value = false;
+
+                nextTick(() => {
+                    useImages().refresh();
+                });
             })
             .catch((error: H3Error) => {
                 const { ErrorCode } = ServerResponseCodes;
