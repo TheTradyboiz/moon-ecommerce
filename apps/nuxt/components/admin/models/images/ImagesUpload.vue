@@ -2,6 +2,8 @@
     import { z } from "zod";
     import { useForm } from "vee-validate";
     import { X, Upload, StepBack, StepForward } from "lucide-vue-next";
+    import { ServerResponseCodes } from "~/types/server-response-codes";
+    import type { H3Error } from "h3";
 
     const { open } = useModal();
     const { t } = useI18n();
@@ -96,8 +98,56 @@
     }
 
     const onSubmit = handleSubmit((values) => {
-        console.log(values);
-        open.value = false;
+        const formData = new FormData();
+
+        Array.from(values.image).forEach((file) =>
+            formData.append("image", file),
+        );
+
+        $fetch("/api/images", {
+            method: "POST",
+            body: formData,
+        })
+            .then((response) => {
+                if (response.code !== "image-saved") return;
+
+                toast.success(
+                    t("models.images.create.success.image_saved.title"),
+                );
+
+                open.value = false;
+            })
+            .catch((error: H3Error) => {
+                const { ErrorCode } = ServerResponseCodes;
+
+                switch (error.statusMessage) {
+                    case ErrorCode.NoFormDataReceived: {
+                        toast.error(
+                            t("models.images.create.errors.no_form_data"),
+                            { position: "top-left" },
+                        );
+                        break;
+                    }
+
+                    case ErrorCode.InvalidData: {
+                        toast.error(
+                            t("models.images.create.errors.invalid_data"),
+                            { position: "top-left" },
+                        );
+                        break;
+                    }
+
+                    case ErrorCode.InsertError: {
+                        toast.error(
+                            t("models.images.create.errors.insert_error"),
+                        );
+                        break;
+                    }
+
+                    default:
+                        console.log(error);
+                }
+            });
     });
 
     onBeforeUnmount(() => {

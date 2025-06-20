@@ -1,3 +1,4 @@
+import type { User } from "nuxt-auth-utils";
 import sharp from "sharp";
 
 type SuccessCode = "image-saved";
@@ -6,7 +7,7 @@ export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode> => {
         const session = await getUserSession(event);
 
-        if (!session)
+        if (!session || (session.user as User | undefined)?.role !== "admin")
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
@@ -20,33 +21,38 @@ export default defineWrappedResponseHandler(
                 statusMessage: "no_form_data_received",
             });
 
-        const imageField = form.find((field) => field.name === "image");
+        const imageFields = form.filter(
+            (field) =>
+                field.name === "image" &&
+                field.data &&
+                field.type?.startsWith("image/"),
+        );
 
-        if (!imageField || !imageField.data)
+        if (!imageFields.length)
             throw createError({
                 statusCode: 400,
                 statusMessage: "invalid_data",
             });
 
-        if (!imageField.type?.startsWith("image/"))
-            throw createError({
-                statusCode: 400,
-                statusMessage: "invalid_data",
-            });
+        const processedImages = await Promise.all(
+            imageFields.map((field) =>
+                sharp(field.data)
+                    .resize({
+                        width: 900,
+                        height: 1600,
+                        fit: "inside",
+                    })
+                    .jpeg({ quality: 80, progressive: true })
+                    .toBuffer(),
+            ),
+        );
 
-        const processedImage = await sharp(imageField.data)
-            .resize({ width: 900, height: 1600, fit: "inside" })
-            .jpeg({ quality: 80 })
-            .toBuffer();
-
-        const [image] = await useDrizzle()
+        const images = await useDrizzle()
             .insert(tables.images)
-            .values({
-                image: processedImage,
-            })
+            .values(processedImages.map((img) => ({ image: img })))
             .returning();
 
-        if (!image)
+        if (!images.length)
             throw createError({
                 statusCode: 500,
                 statusMessage: "insert_error",

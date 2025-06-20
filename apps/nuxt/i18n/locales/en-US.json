@@ -131,6 +131,16 @@
                         "label": "Image",
                         "valid": "Must be a valid Image"
                     }
+                },
+                "errors": {
+                    "no_form_data": "No data was received",
+                    "invalid_data": "The data received has an invalid format",
+                    "insert_error": "Could save the images"
+                },
+                "success": {
+                    "image_saved": {
+                        "title": "Images were saved succesfully"
+                    }
                 }
             }
         }

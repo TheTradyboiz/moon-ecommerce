@@ -131,6 +131,16 @@
                         "label": "Imagen",
                         "valid": "Debe ser una imagen valida"
                     }
+                },
+                "errors": {
+                    "no_form_data": "No se recivio la informacion",
+                    "invalid_data": "La informacion recivida no tiene el formato esperado",
+                    "insert_error": "No se pudo guardar las imagenes"
+                },
+                "success": {
+                    "image_saved": {
+                        "title": "Imagenes guardadas correctamente"
+                    }
                 }
             }
         }
