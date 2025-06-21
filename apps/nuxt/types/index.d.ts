@@ -1,3 +1,4 @@
+import type { Emitter } from "mitt";
 import "vue-router";
 
 declare module "vue-router" {
@@ -45,6 +46,8 @@ declare module "#app" {
                 cb: (data: Socket.toClientEventDataMap[TargetEvent]) => void,
             ) => void;
         };
+
+        $eventBus: Emitter<EventBus.Events>;
     }
 
     interface PageMeta {
@@ -92,6 +95,8 @@ declare module "vue" {
                 cb: (data: Socket.toClientEventDataMap[TargetEvent]) => void,
             ) => void;
         };
+
+        $eventBus: Emitter<EventBus.Events>;
     }
 }
 

@@ -9,6 +9,7 @@ import {
     timestamp,
     integer,
     jsonb,
+    boolean,
     primaryKey,
 } from "drizzle-orm/pg-core";
 import {
@@ -98,6 +99,7 @@ export const productImages = pgTable(
                 onUpdate: "cascade",
                 onDelete: "restrict",
             }),
+        isPrimary: boolean("is_primary").notNull().default(true),
     },
     (table) => [primaryKey({ columns: [table.productId, table.imageId] })],
 );

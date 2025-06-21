@@ -2,8 +2,10 @@
     import { Plus } from "lucide-vue-next";
     import { MasonryInfiniteGrid } from "@egjs/vue3-infinitegrid";
 
+    const { $eventBus } = useNuxtApp();
+
     const { loadComponent, open } = useModal();
-    const { images, meta, loadPage, hasNext } = useImages();
+    const { images, meta, loadPage, hasNext, refresh } = useImages();
 
     const container = templateRef("container");
     const sentinel = templateRef("sentinel");
@@ -67,11 +69,45 @@
             },
             { immediate: true },
         );
+
+        $eventBus.on("images:deleted", ({ id }) => {
+            images.value = images.value.filter((image) => image.id !== id);
+
+            if (meta.value) {
+                meta.value = {
+                    ...meta.value,
+                    total: meta.value.total - 1,
+                };
+            }
+
+            nextTick(() => {
+                if (!masonryGrid.value) return;
+                masonryGrid.value.renderItems();
+            });
+
+            refresh()?.catch(() => {
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            });
+        });
+
+        $eventBus.on("images:refresh", () => {
+            refresh()?.then(() => {
+                nextTick(() => {
+                    if (!masonryGrid.value) return;
+                    masonryGrid.value.renderItems();
+                });
+            });
+        });
     });
 
     onBeforeUnmount(() => {
         stop();
         stopResize();
+
+        $eventBus.off("images:deleted");
+        $eventBus.off("images:refresh");
     });
 </script>
 
@@ -83,7 +119,7 @@
             </p>
             <Button
                 @click="
-                    () => {
+                    {
                         loadComponent({
                             loader: () =>
                                 import(
@@ -114,6 +150,7 @@
                     class="w-full"
                     :gap="6"
                     @request-append="loadNextPage"
+                    @request-prepend="() => {}"
                     @change-scroll="() => {}"
                     @render-complete="() => {}"
                 >
@@ -121,6 +158,21 @@
                         v-for="item in images"
                         :key="item.id"
                         class="break-inside-avoid"
+                        @click="
+                            {
+                                loadComponent({
+                                    loader: () =>
+                                        import(
+                                            '~/components/admin/models/images/ImagesManageModal.vue'
+                                        ),
+                                    props: {
+                                        image: item,
+                                    },
+                                });
+
+                                open = true;
+                            }
+                        "
                     >
                         <NuxtImg
                             :src="item.image"

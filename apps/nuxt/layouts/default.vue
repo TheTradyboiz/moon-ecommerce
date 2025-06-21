@@ -88,6 +88,17 @@
         <div v-if="isMobile">
             <main class="flex flex-col flex-1 w-full">
                 <section class="flex-1 overflow-auto p-4 lg:p-6">
+                    <Dialog
+                        v-if="modal.currentComponent && modal.open"
+                        v-model:open="modal.open.value"
+                    >
+                        <component
+                            :is="modal.currentComponent.value.value"
+                            v-if="modal.currentComponent.value?.value"
+                            v-bind="modal.componentProps.value"
+                        />
+                    </Dialog>
+
                     <slot />
                 </section>
             </main>
@@ -199,6 +210,7 @@
                             <component
                                 :is="modal.currentComponent.value.value"
                                 v-if="modal.currentComponent.value?.value"
+                                v-bind="modal.componentProps.value"
                             />
                         </Sheet>
 

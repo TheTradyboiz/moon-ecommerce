@@ -19,14 +19,6 @@ const QuerySchema = z.object({
 
 export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode, Schema> => {
-        const requestIP = getClientIP(event);
-
-        if (await isRateLimited(requestIP, "images:get"))
-            throw createError({
-                statusCode: 429,
-                statusMessage: "too_many_requests",
-            });
-
         const query = getQuery(event);
         const { page, pageSize } = QuerySchema.parse(query);
 

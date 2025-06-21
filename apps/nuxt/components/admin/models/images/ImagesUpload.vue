@@ -5,6 +5,8 @@
     import { ServerResponseCodes } from "~/types/server-response-codes";
     import type { H3Error } from "h3";
 
+    const { $eventBus } = useNuxtApp();
+
     const { open } = useModal();
     const { t } = useI18n();
 
@@ -118,7 +120,7 @@
                 open.value = false;
 
                 nextTick(() => {
-                    useImages().refresh();
+                    $eventBus.emit("images:refresh");
                 });
             })
             .catch((error: H3Error) => {

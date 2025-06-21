@@ -1,0 +1,56 @@
+<script setup lang="ts">
+    import { X, Trash } from "lucide-vue-next";
+
+    interface Props {
+        image: Models.Image;
+    }
+
+    defineProps<Props>();
+
+    const { $eventBus } = useNuxtApp();
+
+    function deleteImage(id: Models.Image["id"]) {
+        $fetch("/api/images", {
+            method: "DELETE",
+            query: {
+                id,
+            },
+        })
+            .then((response) => {
+                if (response.code !== "image-deleted") return;
+
+                $eventBus.emit("images:deleted", { id });
+            })
+            .catch((error) => console.error(error));
+    }
+</script>
+
+<template>
+    <DialogContent>
+        <DialogHeader>
+            <DialogDescription>
+                Image created at: {{ image.createdAt.toLocaleString() }}
+            </DialogDescription>
+        </DialogHeader>
+
+        <NuxtImg :src="image.image" class="w-full rounded-lg" />
+
+        <div class="flex space-x-2">
+            <DialogClose as-child>
+                <Button class="grow flex items-center">
+                    <X class="size-4" />
+                    <span>Cancel</span>
+                </Button>
+            </DialogClose>
+
+            <Button
+                variant="destructive"
+                class="grow flex items-center"
+                @click="deleteImage(image.id)"
+            >
+                <Trash class="size-4" />
+                <span>Delete</span>
+            </Button>
+        </div>
+    </DialogContent>
+</template>

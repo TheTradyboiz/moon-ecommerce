@@ -4,6 +4,7 @@ declare global {
 
         interface Args {
             loader: ComponentLoader;
+            props?: Record<string, unknown>;
         }
     }
 }

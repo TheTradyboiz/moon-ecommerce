@@ -17,7 +17,7 @@ export default function (pageSize: number = 10) {
     });
 
     function loadPage(page: number) {
-        $fetch("/api/images", {
+        return $fetch("/api/images", {
             method: "GET",
             query: { page, pageSize },
         })
@@ -47,7 +47,7 @@ export default function (pageSize: number = 10) {
 
     function refresh() {
         if (!meta.value) return;
-        loadPage(meta.value.page);
+        return loadPage(meta.value.page);
     }
 
     return {

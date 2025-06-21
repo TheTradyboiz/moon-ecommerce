@@ -20,6 +20,7 @@ export default function () {
     );
 
     const open = useState("modal:open", () => false);
+    const componentProps = useState<Record<string, unknown>>();
 
     function nextIndex() {
         if (!modalComponents.value) return;
@@ -28,7 +29,7 @@ export default function () {
             (currentComponentIndex.value + 1) % MODAL_STORAGE_LENGTH;
     }
 
-    function loadComponent({ loader }: Modal.Args) {
+    function loadComponent({ loader, props = {} }: Modal.Args) {
         const component = defineAsyncComponent({
             loader,
             delay: 0,
@@ -40,11 +41,14 @@ export default function () {
         nextTick(() => {
             modalComponents.value[currentComponentIndex.value] =
                 shallowRef<Component>(markRaw(component));
+
+            componentProps.value = props;
         });
     }
 
     return {
         modalComponents,
+        componentProps,
         currentComponent,
         currentComponentIndex,
         loadComponent,

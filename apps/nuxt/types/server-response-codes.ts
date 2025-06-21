@@ -11,6 +11,8 @@ export const ServerResponseCodes = {
         NoFormDataReceived: "no_form_data_received",
         InvalidData: "invalid_data",
         InsertError: "insert_error",
+        ObjectNotFound: "object_not_found",
+        ImageInUse: "image_in_use"
     },
     MiddlewareRouteError: {
         NotEnoughPermissions: "not_enough_permissions",
