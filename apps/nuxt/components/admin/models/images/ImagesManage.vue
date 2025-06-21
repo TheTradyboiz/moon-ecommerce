@@ -115,7 +115,7 @@
     <div ref="container">
         <div class="mb-6 flex items-center justify-between">
             <p class="text-muted-foreground">
-                Gestiona y visualiza tu colección de imágenes
+                {{ $t("models.images.create.slogan") }}
             </p>
             <Button
                 @click="
@@ -132,15 +132,17 @@
                 "
             >
                 <Plus class="w-4 h-4 mr-2" />
-                Añadir Imagen
+                {{ $t("models.images.create.buttons.add") }}
             </Button>
         </div>
 
         <div class="space-y-4">
             <div class="flex w-full justify-between items-center">
-                <h2 class="text-2xl font-semibold">Mis Imágenes</h2>
+                <h2 class="text-2xl font-semibold">
+                    {{ $t("models.images.view.my_images") }}
+                </h2>
                 <p class="text-sm text-muted-foreground">
-                    {{ meta?.total }} Imagenes
+                    {{ $t("models.images.view.count", { count: meta?.total }) }}
                 </p>
             </div>
 

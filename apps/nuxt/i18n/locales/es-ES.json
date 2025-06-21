@@ -122,6 +122,7 @@
         "images": {
             "create": {
                 "label": "Cargar Imagen",
+                "slogan": "Gestiona y visualiza tu coleccion de imagenes",
                 "preview": {
                     "label": "Vista Previa",
                     "select": "Selecciona una imagen para previsualizarla"
@@ -141,7 +142,14 @@
                     "image_saved": {
                         "title": "Imagenes guardadas correctamente"
                     }
+                },
+                "buttons": {
+                    "add": "Añadir Imagen"
                 }
+            },
+            "view": {
+                "my_images": "Mis Imagenes",
+                "count": "{count} Imagen(es)"
             }
         }
     },

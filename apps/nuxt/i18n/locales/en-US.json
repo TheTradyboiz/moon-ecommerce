@@ -122,6 +122,7 @@
         "images": {
             "create": {
                 "label": "Upload new Image",
+                "slogan": "Manage and visualize your image collection",
                 "preview": {
                     "label": "Preview",
                     "select": "Select an Image to pre-visualize it"
@@ -141,7 +142,14 @@
                     "image_saved": {
                         "title": "Images were saved succesfully"
                     }
+                },
+                "buttons": {
+                    "add": "Add an Image"
                 }
+            },
+            "view": {
+                "my_images": "My Images",
+                "count": "{count} Image(s)"
             }
         }
     },
