@@ -8,6 +8,8 @@
     defineProps<Props>();
 
     const { $eventBus } = useNuxtApp();
+    const { t } = useI18n();
+    const { open } = useModal();
 
     function deleteImage(id: Models.Image["id"]) {
         $fetch("/api/images", {
@@ -20,6 +22,10 @@
                 if (response.code !== "image-deleted") return;
 
                 $eventBus.emit("images:deleted", { id });
+
+                toast.success(t("models.images.delete.success.image_deleted"));
+
+                open.value = false;
             })
             .catch((error) => console.error(error));
     }

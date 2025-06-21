@@ -150,6 +150,11 @@
             "view": {
                 "my_images": "My Images",
                 "count": "{count} Image(s)"
+            },
+            "delete": {
+                "success": {
+                    "image_deleted": "Image was deleted succesfully"
+                }
             }
         }
     },

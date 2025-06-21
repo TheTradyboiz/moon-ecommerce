@@ -150,6 +150,11 @@
             "view": {
                 "my_images": "Mis Imagenes",
                 "count": "{count} Imagen(es)"
+            },
+            "delete": {
+                "success": {
+                    "image_deleted": "La Imagen ha sido borrada correctamente"
+                }
             }
         }
     },
