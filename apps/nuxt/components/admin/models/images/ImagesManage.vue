@@ -142,7 +142,11 @@
                     {{ $t("models.images.view.my_images") }}
                 </h2>
                 <p class="text-sm text-muted-foreground">
-                    {{ $t("models.images.view.count", { count: meta?.total }) }}
+                    {{
+                        $t("models.images.view.count", {
+                            count: meta?.total || 0,
+                        })
+                    }}
                 </p>
             </div>
 
@@ -184,8 +188,11 @@
                 </MasonryInfiniteGrid>
             </ClientOnly>
 
-            <!-- Sentinel -->
-            <div ref="sentinel" class="h-px mt-96 bg-gray-950/5" />
+            <div
+                v-if="meta?.total"
+                ref="sentinel"
+                class="h-px mt-96 bg-gray-950/5"
+            />
         </div>
     </div>
 </template>
