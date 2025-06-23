@@ -19,6 +19,8 @@ tasks:
     prepare:
         command: npx nuxi prepare
         toolchain: node
+        options:
+            cache: false
 
     drizzle-push:
         command: npx drizzle-kit push

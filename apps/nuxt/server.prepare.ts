@@ -1,8 +1,9 @@
 import { defineNuxtPrepareHandler } from "nuxt-prepare/config";
 import { createError } from "h3";
+import { seed } from "./utils/seed";
 import { z } from "zod";
 
-export default defineNuxtPrepareHandler(() => {
+export default defineNuxtPrepareHandler(async () => {
     const EnvSchema = z.object({
         DATABASE_URL: z.string(),
         BASE_URL: z.string().url(),
@@ -10,6 +11,7 @@ export default defineNuxtPrepareHandler(() => {
         NUXT_SESSION_PASSWORD: z.string().min(1),
         GMAIL_USER: z.string().min(1),
         GMAIL_APP_PASSWORD: z.string().min(1),
+        ENABLE_MOCK_DATA: z.coerce.boolean().optional().default(false),
     });
 
     const result = EnvSchema.safeParse(process.env);
@@ -24,6 +26,8 @@ export default defineNuxtPrepareHandler(() => {
                     .join("\n")}
             `,
         });
+
+    if (result.data.ENABLE_MOCK_DATA) await seed();
 
     return {};
 });
