@@ -106,7 +106,7 @@
             formData.append("image", file),
         );
 
-        $fetch("/api/images", {
+        $fetch("/api/data/images", {
             method: "POST",
             body: formData,
         })

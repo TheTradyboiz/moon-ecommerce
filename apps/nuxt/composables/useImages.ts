@@ -1,6 +1,6 @@
 import type { InternalApi } from "nitropack";
 
-type Meta = InternalApi["/api/images"]["get"]["meta"];
+type Meta = InternalApi["/api/data/images"]["get"]["meta"];
 
 export default function (pageSize: number = 10) {
     const images = useState<Models.Image[]>("images", () => []);
@@ -17,7 +17,7 @@ export default function (pageSize: number = 10) {
     });
 
     function loadPage(page: number) {
-        return $fetch("/api/images", {
+        return $fetch("/api/data/images", {
             method: "GET",
             query: { page, pageSize },
         })

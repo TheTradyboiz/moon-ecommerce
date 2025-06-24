@@ -12,7 +12,7 @@
     const { open } = useModal();
 
     function deleteImage(id: Models.Image["id"]) {
-        $fetch("/api/images", {
+        $fetch("/api/data/images", {
             method: "DELETE",
             query: {
                 id,
