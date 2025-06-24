@@ -1,3 +1,13 @@
+/**
+ * ! README
+ *
+ * This file is kinda long but,
+ * any of these contents will be used outside of here, so, it don't see any
+ * problem just keeping all here
+ *
+ *
+ */
+
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import {
     count,
@@ -8,6 +18,10 @@ import { consola } from "consola";
 import * as schema from "../server/database/index";
 
 type ProductInsert = InferInsertModel<typeof schema.products>;
+type ProductCategoryInsert = InferInsertModel<typeof schema.productCategories>;
+type CollectionProductInsert = InferInsertModel<
+    typeof schema.collectionsProducts
+>;
 
 type Connection = NodePgDatabase<typeof schema> & { $client: string };
 type Result<T> =
@@ -18,6 +32,130 @@ const Locales = {
     en: "en-US",
     es: "es-ES",
 } as const;
+
+interface Options {
+    minPerSource: number;
+    maxPerSource: number;
+    minPerTarget: number;
+    totalConnections: number;
+    allowDuplicates: boolean;
+}
+
+interface Args<
+    Source extends Record<string, unknown>,
+    Target extends Record<string, unknown>,
+    SourceKey extends keyof Source,
+    TargetKey extends keyof Target,
+> {
+    sourceItems: Source[];
+    targetItems: Target[];
+    sourceKey: SourceKey;
+    targetKey: TargetKey;
+    options: Partial<Options>;
+}
+
+const getRandomCount = (min: number, max: number) =>
+    Math.floor(Math.random() * (max - min + 1)) + min;
+
+const getRandomElement = <T>(array: T[]): T =>
+    array[Math.floor(Math.random() * array.length)];
+
+export function createRandomMix<
+    Source extends Record<string, unknown>,
+    Target extends Record<string, unknown>,
+    SourceKey extends keyof Source,
+    TargetKey extends keyof Target,
+>({
+    sourceItems,
+    targetItems,
+    sourceKey,
+    targetKey,
+    options,
+}: Args<Source, Target, SourceKey, TargetKey>) {
+    const {
+        minPerSource = 1,
+        maxPerSource = 3,
+        minPerTarget = 1,
+        allowDuplicates = false,
+    } = options;
+
+    const connections = new Map<Source[SourceKey], Set<Target[TargetKey]>>();
+    const reversedConnections = new Map<
+        Target[TargetKey],
+        Set<Source[SourceKey]>
+    >();
+
+    sourceItems.forEach((item) => connections.set(item[sourceKey], new Set()));
+    targetItems.forEach((item) =>
+        reversedConnections.set(item[targetKey], new Set()),
+    );
+
+    sourceItems.forEach((sourceItem) => {
+        const sourceId = sourceItem[sourceKey];
+        const targetCount = getRandomCount(minPerSource, maxPerSource);
+        const availableTargets = [...targetItems];
+
+        for (let i = 0; i < targetCount && availableTargets.length > 0; i++) {
+            const randomIndex = Math.floor(
+                Math.random() * availableTargets.length,
+            );
+            const targetItem = availableTargets[randomIndex];
+            const targetId = targetItem[targetKey];
+
+            connections.get(sourceId)?.add(targetId);
+            reversedConnections.get(targetId)?.add(sourceId);
+
+            if (!allowDuplicates) availableTargets.splice(randomIndex, 1);
+        }
+    });
+
+    targetItems.forEach((targetItem) => {
+        const targetId = targetItem[targetKey];
+        const currentConnections = reversedConnections.get(targetId)?.size || 0;
+
+        if (currentConnections < minPerTarget) {
+            const needed = minPerTarget - currentConnections;
+            const availableSources = sourceItems.filter(
+                (s) => !reversedConnections.get(targetId)?.has(s[sourceKey]),
+            );
+
+            for (let i = 0; i < needed && availableSources.length > 0; i++) {
+                const sourceItem = getRandomElement(availableSources);
+                const sourceId = sourceItem[sourceKey];
+
+                connections.get(sourceId)?.add(targetId);
+                reversedConnections.get(targetId)?.add(sourceId);
+
+                const index = availableSources.indexOf(sourceItem);
+                availableSources.splice(index, 1);
+            }
+        }
+    });
+
+    const relationshipObjects: Array<{
+        [K in SourceKey | TargetKey]: Source[SourceKey] | Target[TargetKey];
+    }> = [];
+
+    connections.forEach((targetIds, sourceId) => {
+        targetIds.forEach((targetId) => {
+            relationshipObjects.push({
+                [sourceKey]: sourceId,
+                [targetKey]: targetId,
+            } as never);
+        });
+    });
+
+    return {
+        relationships: relationshipObjects,
+        bySource: connections,
+        byTarget: reversedConnections,
+        stats: {
+            totalConnections: relationshipObjects.length,
+            avgPerSource: relationshipObjects.length / sourceItems.length,
+            avgPerTarget: relationshipObjects.length / targetItems.length,
+        },
+    };
+}
 
 const LENGTH_COLLECTIONS = 10;
 const LENGTH_PRODUCTS = 1000;
@@ -267,4 +405,75 @@ export async function seed() {
     consola.success("Categories inserted");
 
     await safeAsync(() => InsertCategoriesTranslations(db, categories.data));
+
+    const collectionsProducts = createRandomMix({
+        sourceItems: products.data,
+        targetItems: collections.data,
+        sourceKey: "id",
+        targetKey: "id",
+        options: {
+            minPerSource: 0,
+            maxPerSource: 5,
+            minPerTarget: 10,
+        },
+    });
+
+    await safeAsync(() => db.delete(schema.collectionsProducts));
+
+    await safeAsync(() =>
+        db.transaction((tx) => {
+            return Promise.all(
+                collectionsProducts.bySource
+                    .entries()
+                    .filter(([_, collectionsId]) => collectionsId.size > 0)
+                    .map(([productId, collectionsId]) =>
+                        tx.insert(schema.collectionsProducts).values(
+                            Array.from(
+                                collectionsId,
+                            ).map<CollectionProductInsert>((collectionId) => ({
+                                productId,
+                                collectionId,
+                            })),
+                        ),
+                    ),
+            )
+                .then(() => consola.success("CollectionsProducts inserted"))
+                .catch((error) => consola.error(error));
+        }),
+    );
+
+    const productsCategories = createRandomMix({
+        sourceItems: products.data,
+        targetItems: categories.data,
+        sourceKey: "id",
+        targetKey: "id",
+        options: {
+            minPerSource: 1,
+            maxPerSource: 3,
+            minPerTarget: 5,
+        },
+    });
+
+    await safeAsync(() => db.delete(schema.productCategories));
+
+    await safeAsync(() =>
+        db.transaction((tx) => {
+            return Promise.all(
+                productsCategories.bySource
+                    .entries()
+                    .map(([productId, categoriesId]) =>
+                        tx.insert(schema.productCategories).values(
+                            Array.from(categoriesId).map<ProductCategoryInsert>(
+                                (categoryId) => ({
+                                    productId,
+                                    categoryId,
+                                }),
+                            ),
+                        ),
+                    ),
+            )
+                .then(() => consola.success("ProductCategories inserted"))
+                .catch((error) => consola.error(error));
+        }),
+    );
 }
