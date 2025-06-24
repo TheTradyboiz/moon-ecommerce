@@ -7,7 +7,7 @@ interface Schema {
         id: number;
         status: "active" | "inactive" | "soon";
         createdAt: Date;
-        productCount: number;
+        productCount: string | number;
         translations: {
             locale: string;
             name: string;
@@ -49,7 +49,11 @@ export default defineWrappedResponseHandler(
                 })),
             }))
             .sort((a, b) => b.productCount - a.productCount)
-            .slice(0, limit);
+            .slice(0, limit)
+            .map((collection) => ({
+                ...collection,
+                productCount: formatCount(collection.productCount, "round"),
+            }));
 
         return {
             code: "collections-sent",
