@@ -135,7 +135,7 @@
                 </Sidebar>
                 <main class="flex flex-col flex-1 w-full">
                     <header
-                        class="flex items-center justify-between border-b p-4 lg:px-6 h-16"
+                        class="flex items-center justify-between border-b p-4 lg:px-6 h-16 bg-white/80 dark:bg-gray-950/80 sticky top-0 z-50 backdrop-blur-lg"
                     >
                         <div class="flex items-center space-x-2">
                             <SidebarTrigger>

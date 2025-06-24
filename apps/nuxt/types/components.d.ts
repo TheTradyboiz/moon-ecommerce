@@ -103,6 +103,16 @@ declare global {
                 component: string;
             }
         }
+
+        namespace Home {
+            interface Feature {
+                icon: FunctionalComponent<LucideProps>;
+                title: string;
+                description: string;
+                bg: string;
+                iconColor: string;
+            }
+        }
     }
 }
 

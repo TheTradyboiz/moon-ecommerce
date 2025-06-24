@@ -23,8 +23,6 @@
         <LazyHomeFeatures hydrate-never />
         <Separator />
         <HomePopularCollections />
-        <Separator />
-        <HomeStats />
         <HomeSuscribe />
         <HomeFooter />
     </div>
