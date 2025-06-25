@@ -31,16 +31,7 @@ export default defineWrappedResponseHandler(
                 .offset((page - 1) * pageSize),
         ]);
 
-        const processedImages = images.map((image) => {
-            const base64Image = `data:image/jpeg;base64,${image.image.toString(
-                "base64",
-            )}`;
-
-            return {
-                ...image,
-                image: base64Image as Branded.Base64,
-            };
-        });
+        const processedImages = images.map(processImage);
 
         return {
             code: "images-sent",

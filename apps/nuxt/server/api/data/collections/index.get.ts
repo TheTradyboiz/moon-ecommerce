@@ -8,14 +8,11 @@ interface Schema {
         activeUntil: Date | null;
         translations: {
             name: string;
-            id: number;
             description: string | null;
             locale: string;
-            collectionId: number;
         }[];
         banners: {
-            collectionId: number;
-            imageId: number;
+            image: Models.Image | undefined;
             isPrimary: boolean;
         }[];
     }[];
@@ -31,9 +28,66 @@ export default defineWrappedResponseHandler(
             orderBy: asc(tables.collections.id),
         });
 
+        const imagesIds = Array.from(
+            new Set(
+                collections.flatMap((collection) =>
+                    collection.banners.map((banner) => banner.imageId),
+                ),
+            ),
+        );
+
+        const images = await useDrizzle()
+            .select()
+            .from(tables.images)
+            .where(inArray(tables.images.id, imagesIds));
+
+        const data = collections
+            .map((collection) => ({
+                ...collection,
+                banners: collection.banners.map((banner) => {
+                    const image = images.find(
+                        (img) => img.id === banner.imageId,
+                    );
+
+                    return {
+                        ...banner,
+                        image,
+                    };
+                }),
+            }))
+            .map((collection) => ({
+                id: collection.id,
+                status: collection.status,
+                createdAt: collection.createdAt,
+                activeUntil: collection.activeUntil,
+                translations: collection.translations.map((translation) => ({
+                    name: translation.name,
+                    description: translation.description,
+                    locale: translation.locale,
+                })),
+                banners: collection.banners.map((banner) => ({
+                    image: banner.image,
+                    isPrimary: banner.isPrimary,
+                })),
+            }))
+            .map((collection) => ({
+                ...collection,
+                banners: collection.banners.map((banner) => {
+                    if (!banner.image)
+                        return { image: undefined, isPrimary: false };
+
+                    const processedImage = processImage(banner.image);
+
+                    return {
+                        ...banner,
+                        image: processedImage,
+                    };
+                }),
+            }));
+
         return {
             code: "collections-sent",
-            data: collections,
+            data,
         };
     },
 );

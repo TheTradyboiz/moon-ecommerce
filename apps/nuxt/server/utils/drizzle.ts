@@ -10,4 +10,4 @@ export function useDrizzle() {
 
 export const tables = schema;
 
-export { sql, eq, and, or, asc, desc, count, gte } from "drizzle-orm";
+export { sql, eq, and, or, asc, desc, count, gte, inArray } from "drizzle-orm";
