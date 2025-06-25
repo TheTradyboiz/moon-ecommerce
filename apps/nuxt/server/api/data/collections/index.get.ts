@@ -6,6 +6,7 @@ interface Schema {
         status: "active" | "inactive" | "soon";
         createdAt: Date;
         activeUntil: Date | null;
+        productCount: number;
         translations: {
             name: string;
             description: string | null;
@@ -24,8 +25,13 @@ export default defineWrappedResponseHandler(
             with: {
                 translations: true,
                 banners: true,
+                products: {
+                    columns: {
+                        productId: true,
+                    },
+                },
             },
-            orderBy: asc(tables.collections.id),
+            orderBy: desc(tables.collections.createdAt),
         });
 
         const imagesIds = Array.from(
@@ -60,6 +66,7 @@ export default defineWrappedResponseHandler(
                 status: collection.status,
                 createdAt: collection.createdAt,
                 activeUntil: collection.activeUntil,
+                productCount: collection.products.length,
                 translations: collection.translations.map((translation) => ({
                     name: translation.name,
                     description: translation.description,

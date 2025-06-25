@@ -1,4 +1,3 @@
-
 export default function () {
     const { locale } = useI18n();
 

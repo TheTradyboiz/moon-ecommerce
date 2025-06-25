@@ -26,21 +26,27 @@
                                 {{ t("title_highlight") }}
                             </span>
                         </h1>
-                        <p class="text-xl text-gray-600 dark:text-gray-200/80 max-w-lg">
+                        <p
+                            class="text-xl text-gray-600 dark:text-gray-200/80 max-w-lg"
+                        >
                             {{ t("description") }}
                         </p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <Button 
+                        <Button
                             size="lg"
                             class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
                         >
                             {{ t("explore_products") }}
                             <ArrowRight class="ml-2 h-4 w-4" />
                         </Button>
-                        <Button variant="outline" size="lg">
-                            {{ t("view_collections") }}
+                        <Button variant="outline" size="lg" as-child>
+                            <NuxtLink
+                                :to="$localeRoute({ path: '/collections' })"
+                            >
+                                {{ t("view_collections") }}
+                            </NuxtLink>
                         </Button>
                     </div>
                 </div>

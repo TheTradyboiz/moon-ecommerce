@@ -8,7 +8,7 @@
 
 <template>
     <template v-if="item.to">
-        <NuxtLink :to="$localePath({ path: item.to })">
+        <NuxtLink :to="$localeRoute({ path: item.to })">
             <component :is="item.icon" class="mr-2 h-4 w-4" />
             <span>{{ $t(item.label) }}</span>
         </NuxtLink>

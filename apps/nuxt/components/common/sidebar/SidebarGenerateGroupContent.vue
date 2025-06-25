@@ -20,7 +20,7 @@
                         )
                     "
                 >
-                    <NuxtLink :to="$localePath({ path: item.to })">
+                    <NuxtLink :to="$localeRoute({ path: item.to })">
                         <component :is="item.icon" />
                         <span>{{
                             $t(
