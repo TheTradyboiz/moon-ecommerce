@@ -7,6 +7,7 @@ import {
     varchar,
     integer,
     text,
+    boolean,
     primaryKey,
 } from "drizzle-orm/pg-core";
 import { products, images } from "./index";
@@ -111,6 +112,7 @@ export const collectionsBanners = pgTable(
                 onUpdate: "cascade",
                 onDelete: "restrict",
             }),
+        isPrimary: boolean("is_primary").notNull().default(false),
     },
     (table) => [primaryKey({ columns: [table.collectionId, table.imageId] })],
 );

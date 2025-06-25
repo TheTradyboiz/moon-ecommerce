@@ -1,6 +1,4 @@
 <script setup lang="ts">
-    import { ChevronDown } from "lucide-vue-next";
-
     interface Props {
         items: Components.SidebarGenerate.SidebarContent[];
     }
@@ -47,22 +45,23 @@
                 </SidebarGroupContent>
             </SidebarGroup>
         </template>
+
+        <!-- TODO: Finish this -->
         <template v-else>
-            <Collapsible default-open class="group/collapsible">
-                <SidebarGroup>
-                    <SidebarGroupLabel as-child>
-                        <CollapsibleTrigger>
-                            {{ $t(group.groupName || "") }}
-                            <ChevronDown
-                                class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180"
-                            />
+            <SidebarMenu>
+                <Collapsible default-ppen class="group/collapsible">
+                    <SidebarMenuItem>
+                        <CollapsibleTrigger as-child>
+                            <SidebarMenuButton />
                         </CollapsibleTrigger>
-                    </SidebarGroupLabel>
-                    <CollapsibleContent>
-                        <SidebarGenerateGroupContent :items="group.items" />
-                    </CollapsibleContent>
-                </SidebarGroup>
-            </Collapsible>
+                        <CollapsibleContent>
+                            <SidebarMenuSub>
+                                <SidebarMenuSubItem />
+                            </SidebarMenuSub>
+                        </CollapsibleContent>
+                    </SidebarMenuItem>
+                </Collapsible>
+            </SidebarMenu>
         </template>
     </template>
 </template>

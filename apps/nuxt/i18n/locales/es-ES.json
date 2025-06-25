@@ -13,6 +13,9 @@
             "login": {
                 "title": "Iniciar Sesion"
             }
+        },
+        "collections": {
+            "title": "Collecciones"
         }
     },
     "components": {

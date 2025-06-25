@@ -99,7 +99,7 @@ export const productImages = pgTable(
                 onUpdate: "cascade",
                 onDelete: "restrict",
             }),
-        isPrimary: boolean("is_primary").notNull().default(true),
+        isPrimary: boolean("is_primary").notNull().default(false),
     },
     (table) => [primaryKey({ columns: [table.productId, table.imageId] })],
 );

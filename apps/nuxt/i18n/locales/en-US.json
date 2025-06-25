@@ -13,6 +13,9 @@
             "login": {
                 "title": "Login"
             }
+        },
+        "collections": {
+            "title": "Collections"
         }
     },
     "components": {

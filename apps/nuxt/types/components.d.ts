@@ -1,5 +1,5 @@
 import type { LucideProps } from "lucide-vue-next";
-import type { FunctionalComponent } from "vue";
+import type { FunctionalComponent, VNode } from "vue";
 
 declare global {
     namespace Components {
@@ -24,7 +24,7 @@ declare global {
         namespace SidebarGenerate {
             type BaseSidebarItem = {
                 label: string;
-                icon: FunctionalComponent<LucideProps>;
+                icon: FunctionalComponent<LucideProps> | VNode;
                 tooltip: string;
                 hidden?: boolean;
             };

@@ -8,6 +8,7 @@
         UserPlus,
         LogIn,
         LogOut,
+        Archive,
     } from "lucide-vue-next";
     import type { User as UserType } from "nuxt-auth-utils";
 
@@ -24,6 +25,15 @@
                 items: [
                     {
                         type: "link",
+                        to: "/admin",
+                        label: "pages.admin.title",
+                        tooltip: "pages.admin.title",
+                        icon: UserCog,
+                        hidden:
+                            (user.value as UserType | null)?.role !== "admin",
+                    },
+                    {
+                        type: "link",
                         to: "/",
                         label: "pages.home.title",
                         tooltip: "pages.home.title",
@@ -31,12 +41,10 @@
                     },
                     {
                         type: "link",
-                        to: "/admin",
-                        label: "pages.admin.title",
-                        tooltip: "pages.admin.title",
-                        icon: UserCog,
-                        hidden:
-                            (user.value as UserType | null)?.role !== "admin",
+                        to: "/collections",
+                        label: "pages.collections.title",
+                        tooltip: "pages.collections.title",
+                        icon: Archive,
                     },
                 ],
             },
@@ -105,7 +113,7 @@
         </div>
         <div v-else>
             <SidebarProvider>
-                <Sidebar collapsible="icon">
+                <Sidebar collapsible="icon" variant="floating" side="left">
                     <SidebarContent>
                         <SidebarGenerate :items="sidebarItems" />
                     </SidebarContent>
