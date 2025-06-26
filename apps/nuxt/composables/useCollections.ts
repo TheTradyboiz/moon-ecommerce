@@ -1,3 +1,5 @@
+const FEATURED_COLLECTIONS_COUNT = 2;
+
 export default function () {
     const { locale } = useI18n();
 
@@ -25,9 +27,23 @@ export default function () {
             .filter((collection) => collection !== undefined);
     });
 
+    const featuredCollections = computed(() => {
+        if (!localizedData.value) return;
+
+        return localizedData.value.slice(0, FEATURED_COLLECTIONS_COUNT);
+    });
+
+    const restCollections = computed(() => {
+        if (!localizedData.value) return;
+
+        return localizedData.value.slice(FEATURED_COLLECTIONS_COUNT);
+    });
+
     return {
         data,
         refresh,
         localizedData,
+        featuredCollections,
+        restCollections,
     };
 }

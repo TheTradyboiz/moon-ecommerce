@@ -22,6 +22,9 @@ type ProductCategoryInsert = InferInsertModel<typeof schema.productCategories>;
 type CollectionProductInsert = InferInsertModel<
     typeof schema.collectionsProducts
 >;
+type CollectionBannerInsert = InferInsertModel<
+    typeof schema.collectionsBanners
+>;
 
 type Connection = NodePgDatabase<typeof schema> & { $client: string };
 type Result<T> =
@@ -473,6 +476,49 @@ export async function seed() {
                     ),
             )
                 .then(() => consola.success("ProductCategories inserted"))
+                .catch((error) => consola.error(error));
+        }),
+    );
+
+    const images = await safeAsync(() => db.select().from(schema.images));
+
+    if (images.status !== "success") {
+        consola.error("Could not retrieve images");
+        return;
+    }
+
+    const collectionsImages = createRandomMix({
+        sourceItems: collections.data,
+        targetItems: images.data,
+        sourceKey: "id",
+        targetKey: "id",
+        options: {
+            minPerSource: 1,
+            maxPerSource: 5,
+            minPerTarget: 5,
+        },
+    });
+
+    await safeAsync(() => db.delete(schema.collectionsBanners));
+
+    await safeAsync(() =>
+        db.transaction((tx) => {
+            return Promise.all(
+                collectionsImages.bySource
+                    .entries()
+                    .map(([collectionId, imageIds]) =>
+                        tx.insert(schema.collectionsBanners).values(
+                            Array.from(imageIds).map<CollectionBannerInsert>(
+                                (imageId) => ({
+                                    collectionId,
+                                    imageId,
+                                    isPrimary: false,
+                                }),
+                            ),
+                        ),
+                    ),
+            )
+                .then(() => consola.success("CollectionBanners inserted"))
                 .catch((error) => consola.error(error));
         }),
     );

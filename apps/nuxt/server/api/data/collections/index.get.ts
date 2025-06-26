@@ -2,6 +2,32 @@ type SuccessCode = "collections-sent";
 
 interface Schema {
     data: {
+        mainImage:
+            | {
+                  image: {
+                      id: number;
+                      createdAt: Date;
+                      image: Branded.Base64;
+                  };
+                  isPrimary: boolean;
+              }
+            | undefined;
+        images: {
+            image: {
+                id: number;
+                createdAt: Date;
+                image: Branded.Base64;
+            };
+            isPrimary: boolean;
+        }[];
+        banners: {
+            image: {
+                id: number;
+                createdAt: Date;
+                image: Branded.Base64;
+            };
+            isPrimary: boolean;
+        }[];
         id: number;
         status: "active" | "inactive" | "soon";
         createdAt: Date;
@@ -11,10 +37,6 @@ interface Schema {
             name: string;
             description: string | null;
             locale: string;
-        }[];
-        banners: {
-            image: Models.Image | undefined;
-            isPrimary: boolean;
         }[];
     }[];
 }
@@ -90,6 +112,21 @@ export default defineWrappedResponseHandler(
                         image: processedImage,
                     };
                 }),
+            }))
+            .map((collection) => ({
+                ...collection,
+                banners: collection.banners.filter(
+                    (banner) => banner.image !== undefined,
+                ),
+            }))
+            .map((collection) => ({
+                ...collection,
+                mainImage: collection.banners.find(
+                    (banner) => banner.isPrimary,
+                ),
+                images: collection.banners.filter(
+                    (banner) => !banner.isPrimary,
+                ),
             }));
 
         return {
