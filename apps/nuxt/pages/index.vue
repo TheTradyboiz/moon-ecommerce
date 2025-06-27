@@ -18,12 +18,12 @@
 
 <template>
     <div>
-        <HomeHero />
+        <LazyHomeHero hydrate-on-interaction />
         <Separator />
         <LazyHomeFeatures hydrate-never />
         <Separator />
         <HomePopularCollections />
-        <HomeSuscribe />
-        <HomeFooter />
+        <LazyHomeSuscribe hydrate-on-interaction />
+        <LazyHomeFooter hydrate-on-interaction />
     </div>
 </template>
