@@ -31,7 +31,9 @@ export default defineWrappedResponseHandler(
                 .offset((page - 1) * pageSize),
         ]);
 
-        const processedImages = images.map(processImage);
+        const processedImages = await Promise.all(
+            images.map(async (image) => processImage(image)),
+        );
 
         return {
             code: "images-sent",

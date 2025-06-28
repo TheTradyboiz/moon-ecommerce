@@ -7,35 +7,25 @@ interface Schema {
     data: {
         mainImage:
             | {
-                  image: {
-                      id: number;
-                      createdAt: Date;
-                      image: Branded.Base64;
-                  };
-                  isPrimary: boolean;
+                  id: number;
+                  createdAt: Date;
+                  image: Branded.Base64;
               }
             | undefined;
-        images: {
-            image: {
-                id: number;
-                createdAt: Date;
-                image: Branded.Base64;
-            };
-            isPrimary: boolean;
-        }[];
+        imageCount: number;
         id: number;
-        status: "active" | "soon" | "in-stock" | "out-stock";
         createdAt: Date;
-        fullPrice: string;
-        discount: string;
-        currency: string;
-        quantityInInventory: number;
+        status: "active" | "soon" | "in-stock" | "out-stock";
         translations: {
             name: string;
             description: string | null;
             specs: unknown;
             locale: string;
         }[];
+        fullPrice: string;
+        discount: string;
+        currency: string;
+        quantityInInventory: number;
     }[];
 }
 
@@ -101,64 +91,69 @@ export default defineWrappedResponseHandler(
             .from(tables.images)
             .where(inArray(tables.images.id, imageIds));
 
-        const data = products
-            .map((product) => ({
-                ...product,
-                images: product.images.map((_image) => {
-                    const image = images.find(
-                        (img) => img.id === _image.imageId,
+        const data = await Promise.all(
+            products
+                .map((product) => ({
+                    ...product,
+                    images: product.images.map((_image) => {
+                        const image = images.find(
+                            (img) => img.id === _image.imageId,
+                        );
+
+                        return {
+                            ..._image,
+                            image,
+                        };
+                    }),
+                }))
+                .map((product) => ({
+                    id: product.id,
+                    status: product.status,
+                    createdAt: product.createdAt,
+                    fullPrice: product.fullPrice,
+                    discount: product.discount,
+                    currency: product.currency,
+                    quantityInInventory: product.quantityInInventory,
+                    translations: product.translations.map((translation) => ({
+                        name: translation.name,
+                        description: translation.description,
+                        specs: translation.specs,
+                        locale: translation.locale,
+                    })),
+                    images: product.images.map((image) => ({
+                        image: image.image,
+                        isPrimary: image.isPrimary,
+                    })),
+                }))
+                .map(async (product) => {
+                    const filteredImages = product.images.filter(
+                        (
+                            image,
+                        ): image is typeof image & {
+                            image: NonNullable<typeof image.image>;
+                        } => image.image !== undefined,
                     );
 
-                    return {
-                        ..._image,
-                        image,
-                    };
-                }),
-            }))
-            .map((product) => ({
-                id: product.id,
-                status: product.status,
-                createdAt: product.createdAt,
-                fullPrice: product.fullPrice,
-                discount: product.discount,
-                currency: product.currency,
-                quantityInInventory: product.quantityInInventory,
-                translations: product.translations.map((translation) => ({
-                    name: translation.name,
-                    description: translation.description,
-                    specs: translation.specs,
-                    locale: translation.locale,
-                })),
-                images: product.images.map((image) => ({
-                    image: image.image,
-                    isPrimary: image.isPrimary,
-                })),
-            }))
-            .map((product) => ({
-                ...product,
-                images: product.images.map((image) => {
-                    if (!image.image)
-                        return { image: undefined, isPrimary: false };
-
-                    const processedImage = processImage(image.image);
+                    const primaryImage =
+                        filteredImages.find((image) => image.isPrimary) ||
+                        filteredImages.sort(
+                            (a, b) =>
+                                new Date(b.image.createdAt).getTime() -
+                                new Date(a.image.createdAt).getTime(),
+                        )[0];
 
                     return {
-                        ...image,
-                        image: processedImage,
+                        ...removeKey(product, "images"),
+                        mainImage: primaryImage
+                            ? await processImage(
+                                  primaryImage.image,
+                                  "thumbnail",
+                              )
+                            : undefined,
+                        imageCount: filteredImages.length,
                     };
                 }),
-            }))
-            .map((product) => ({
-                ...product,
-                images: product.images.filter(
-                    (image) => image.image !== undefined,
-                ),
-            }))
-            .map((product) => ({
-                ...product,
-                mainImage: product.images.find((image) => image.isPrimary),
-                images: product.images.filter((image) => !image.isPrimary),
-            }));
+        );
 
         return {
             code: "products-sent",

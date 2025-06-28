@@ -80,7 +80,7 @@ export default defineWrappedResponseHandler(
             .from(tables.images)
             .where(inArray(tables.images.id, imagesIds));
 
-        const collection = pipe(
+        const baseCollection = pipe(
             rawCollection,
             (data) => ({
                 ...data,
@@ -111,20 +111,24 @@ export default defineWrappedResponseHandler(
                     isPrimary: banner.isPrimary,
                 })),
             }),
-            (data) => ({
-                ...data,
-                banners: data.banners.map((banner) => {
-                    if (!banner.image)
-                        return { image: undefined, isPrimary: false };
+        );
 
-                    const processedImage = processImage(banner.image);
+        const processedBanners = await Promise.all(
+            baseCollection.banners.map(async (banner) => {
+                if (!banner.image)
+                    return { image: undefined, isPrimary: false };
 
-                    return {
-                        ...banner,
-                        image: processedImage,
-                    };
-                }),
+                const processedImage = await processImage(banner.image);
+                return { ...banner, image: processedImage };
             }),
+        );
+
+        const collection = pipe(
+            {
+                ...baseCollection,
+                banners: processedBanners,
+            },
+
             (data) => ({
                 ...data,
                 banners: data.banners.filter(

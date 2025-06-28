@@ -69,65 +69,89 @@ export default defineWrappedResponseHandler(
             .from(tables.images)
             .where(inArray(tables.images.id, imagesIds));
 
-        const data = collections
-            .map((collection) => ({
-                ...collection,
-                banners: collection.banners.map((banner) => {
-                    const image = images.find(
-                        (img) => img.id === banner.imageId,
+        const data = await Promise.all(
+            collections
+                .map((collection) => ({
+                    ...collection,
+                    banners: collection.banners.map((banner) => {
+                        const image = images.find(
+                            (img) => img.id === banner.imageId,
+                        );
+
+                        return {
+                            ...banner,
+                            image,
+                        };
+                    }),
+                }))
+                .map((collection) => ({
+                    id: collection.id,
+                    status: collection.status,
+                    createdAt: collection.createdAt,
+                    activeUntil: collection.activeUntil,
+                    productCount: collection.products.length,
+                    translations: collection.translations.map(
+                        (translation) => ({
+                            name: translation.name,
+                            description: translation.description,
+                            locale: translation.locale,
+                        }),
+                    ),
+                    banners: collection.banners.map((banner) => ({
+                        image: banner.image,
+                        isPrimary: banner.isPrimary,
+                    })),
+                }))
+                .map(async (collection) => {
+                    const processedBanners: {
+                        image: Models.Image | undefined;
+                        isPrimary: boolean;
+                    }[] = await Promise.all(
+                        collection.banners.map(async (banner) => {
+                            if (!banner.image)
+                                return { image: undefined, isPrimary: false };
+
+                            const processedImage = await processImage(
+                                banner.image,
+                                "hero",
+                            );
+
+                            return { ...banner, image: processedImage };
+                        }),
+                    );
+
+                    return { ...collection, banners: processedBanners };
+                })
+                .map(async (promise) => {
+                    const collection = await promise;
+
+                    const filteredBanners = collection.banners.filter(
+                        (
+                            banner,
+                        ): banner is typeof banner & {
+                            image: NonNullable<typeof banner.image>;
+                        } => banner.image !== undefined,
                     );
 
                     return {
-                        ...banner,
-                        image,
+                        ...collection,
+                        banners: filteredBanners,
                     };
-                }),
-            }))
-            .map((collection) => ({
-                id: collection.id,
-                status: collection.status,
-                createdAt: collection.createdAt,
-                activeUntil: collection.activeUntil,
-                productCount: collection.products.length,
-                translations: collection.translations.map((translation) => ({
-                    name: translation.name,
-                    description: translation.description,
-                    locale: translation.locale,
-                })),
-                banners: collection.banners.map((banner) => ({
-                    image: banner.image,
-                    isPrimary: banner.isPrimary,
-                })),
-            }))
-            .map((collection) => ({
-                ...collection,
-                banners: collection.banners.map((banner) => {
-                    if (!banner.image)
-                        return { image: undefined, isPrimary: false };
-
-                    const processedImage = processImage(banner.image);
+                })
+                .map(async (promise) => {
+                    const collection = await promise;
 
                     return {
-                        ...banner,
-                        image: processedImage,
+                        ...collection,
+                        mainImage: collection.banners.find(
+                            (banner) => banner.isPrimary,
+                        ),
+                        images: collection.banners.filter(
+                            (banner) => !banner.isPrimary,
+                        ),
                     };
                 }),
-            }))
-            .map((collection) => ({
-                ...collection,
-                banners: collection.banners.filter(
-                    (banner) => banner.image !== undefined,
-                ),
-            }))
-            .map((collection) => ({
-                ...collection,
-                mainImage: collection.banners.find(
-                    (banner) => banner.isPrimary,
-                ),
-                images: collection.banners.filter(
-                    (banner) => !banner.isPrimary,
-                ),
-            }));
+        );
 
         return {
             code: "collections-sent",
