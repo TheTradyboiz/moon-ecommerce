@@ -16,6 +16,8 @@
 
     const { breadcrumbs } = useBreadcrumb();
     const { user, clear } = useUserSession();
+
+    const socketId = useSocketId();
     const modal = useModal();
 
     const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
@@ -89,6 +91,10 @@
             ],
         ],
     );
+
+    onMounted(() => {
+        socketId.init();
+    });
 </script>
 
 <template>

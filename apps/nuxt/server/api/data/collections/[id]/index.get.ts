@@ -1,3 +1,10 @@
+/**
+ * 
+ * TODO
+ * 
+ * Are you forgetting about product-tags :D?
+ */
+
 import { z } from "zod";
 import { pipe } from "effect";
 

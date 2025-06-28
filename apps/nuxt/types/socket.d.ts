@@ -1,11 +1,22 @@
+import type { InferSelectModel } from "drizzle-orm";
+
 declare global {
     namespace Socket {
+        type WSPeer = NonNullable<
+            Parameters<typeof defineWebSocketHandler>[0]["open"]
+        > extends (peer: infer P) => unknown
+            ? P
+            : never;
+
         type RoomName = "active-users" | (string & {});
 
         type toClient = { event: "get-active-users"; data: { count: number } };
         type toClientEvent = toClient["event"];
 
-        type toServer = { event: "message"; data: { foo: string } };
+        type toServer = {
+            event: "user-logged";
+            data: { userId: InferSelectModel<typeof tables.users>["id"] };
+        };
         type toServerEvent = toServer["event"];
 
         type toClientEventDataMap = {
