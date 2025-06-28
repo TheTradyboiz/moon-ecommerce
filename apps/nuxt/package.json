@@ -17,6 +17,7 @@
         "clsx": "^2.1.1",
         "crossws": "^0.4.1",
         "drizzle-orm": "^0.44.2",
+        "effect": "^3.16.10",
         "embla-carousel-vue": "^8.6.0",
         "lucide-vue-next": "^0.513.0",
         "mitt": "^3.0.1",

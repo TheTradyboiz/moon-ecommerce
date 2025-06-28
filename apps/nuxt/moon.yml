@@ -13,8 +13,6 @@ tasks:
         command: npx nuxi dev
         toolchain: node
         local: true
-        deps:
-            - "~:drizzle-studio"
 
     prepare:
         command: npx nuxi prepare
