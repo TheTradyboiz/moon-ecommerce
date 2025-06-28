@@ -4,7 +4,39 @@ import { pipe } from "effect";
 type SuccesscCode = "products-sent";
 
 interface Schema {
-    data: unknown;
+    data: {
+        mainImage:
+            | {
+                  image: {
+                      id: number;
+                      createdAt: Date;
+                      image: Branded.Base64;
+                  };
+                  isPrimary: boolean;
+              }
+            | undefined;
+        images: {
+            image: {
+                id: number;
+                createdAt: Date;
+                image: Branded.Base64;
+            };
+            isPrimary: boolean;
+        }[];
+        id: number;
+        status: "active" | "soon" | "in-stock" | "out-stock";
+        createdAt: Date;
+        fullPrice: string;
+        discount: string;
+        currency: string;
+        quantityInInventory: number;
+        translations: {
+            name: string;
+            description: string | null;
+            specs: unknown;
+            locale: string;
+        }[];
+    }[];
 }
 
 const Parameters = z.object({

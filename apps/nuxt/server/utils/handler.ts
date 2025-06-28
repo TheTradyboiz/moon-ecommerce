@@ -1,4 +1,5 @@
 import { H3Error, type EventHandler, type EventHandlerRequest } from "h3";
+import { z } from "zod";
 
 export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
     handler: EventHandler<T, D>,
@@ -9,6 +10,12 @@ export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
 
             return response;
         } catch (error) {
+            if (error instanceof z.ZodError)
+                throw createError({
+                    statusCode: 400,
+                    statusMessage: "invalid_data",
+                });
+
             if (error instanceof H3Error) throw createError(error);
 
             throw createError({

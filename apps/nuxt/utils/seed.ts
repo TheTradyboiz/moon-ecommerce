@@ -25,6 +25,7 @@ type CollectionProductInsert = InferInsertModel<
 type CollectionBannerInsert = InferInsertModel<
     typeof schema.collectionsBanners
 >;
+type ProductImageInsert = InferInsertModel<typeof schema.productImages>;
 
 type Connection = NodePgDatabase<typeof schema> & { $client: string };
 type Result<T> =
@@ -519,6 +520,40 @@ export async function seed() {
                     ),
             )
                 .then(() => consola.success("CollectionBanners inserted"))
+                .catch((error) => consola.error(error));
+        }),
+    );
+
+    const productImages = createRandomMix({
+        sourceItems: products.data,
+        targetItems: images.data,
+        sourceKey: "id",
+        targetKey: "id",
+        options: {
+            minPerSource: 1,
+            maxPerSource: 5,
+            minPerTarget: 5,
+        },
+    });
+
+    await safeAsync(() => db.delete(schema.productImages));
+
+    await safeAsync(() =>
+        db.transaction((tx) => {
+            return Promise.all(
+                productImages.bySource
+                    .entries()
+                    .map(([productId, imageIds]) =>
+                        tx
+                            .insert(schema.productImages)
+                            .values(
+                                Array.from(imageIds).map<ProductImageInsert>(
+                                    (imageId) => ({ productId, imageId }),
+                                ),
+                            ),
+                    ),
+            )
+                .then(() => consola.success("ProductImages inserted"))
                 .catch((error) => consola.error(error));
         }),
     );
