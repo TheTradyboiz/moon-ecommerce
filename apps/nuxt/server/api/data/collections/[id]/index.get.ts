@@ -1,45 +1,9 @@
-/**
- * 
- * TODO
- * 
- * Are you forgetting about product-tags :D?
- */
-
 import { z } from "zod";
-import { pipe } from "effect";
 
 type SuccessCode = "collection-sent";
 
 interface Schema {
     data: {
-        mainImage:
-            | {
-                  image: {
-                      id: number;
-                      createdAt: Date;
-                      image: Branded.Base64;
-                  };
-                  isPrimary: boolean;
-              }
-            | undefined;
-        images:
-            | {
-                  image: {
-                      id: number;
-                      createdAt: Date;
-                      image: Branded.Base64;
-                  };
-                  isPrimary: boolean;
-              }
-            | undefined;
-        banners: {
-            image: {
-                id: number;
-                createdAt: Date;
-                image: Branded.Base64;
-            };
-            isPrimary: boolean;
-        }[];
         id: number;
         status: "active" | "inactive" | "soon";
         createdAt: Date;
@@ -50,6 +14,8 @@ interface Schema {
             description: string | null;
             locale: string;
         }[];
+        mainImage: { image: Models.Image; isPrimary: boolean } | undefined;
+        images: { image: Models.Image; isPrimary: boolean }[];
     };
 }
 
@@ -87,71 +53,47 @@ export default defineWrappedResponseHandler(
             .from(tables.images)
             .where(inArray(tables.images.id, imagesIds));
 
-        const baseCollection = pipe(
-            rawCollection,
-            (data) => ({
-                ...data,
-                banners: data.banners.map((banner) => {
-                    const image = images.find(
-                        (img) => img.id === banner.imageId,
-                    );
-
-                    return {
-                        ...banner,
-                        image,
-                    };
-                }),
-            }),
-            (data) => ({
-                id: data.id,
-                status: data.status,
-                createdAt: data.createdAt,
-                activeUntil: data.activeUntil,
-                productCount: data.products.length,
-                translations: data.translations.map((translation) => ({
-                    name: translation.name,
-                    description: translation.description,
-                    locale: translation.locale,
-                })),
-                banners: data.banners.map((banner) => ({
-                    image: banner.image,
-                    isPrimary: banner.isPrimary,
-                })),
-            }),
-        );
+        const imagesMap = new Map(images.map((image) => [image.id, image]));
 
         const processedBanners = await Promise.all(
-            baseCollection.banners.map(async (banner) => {
-                if (!banner.image)
-                    return { image: undefined, isPrimary: false };
+            rawCollection.banners.map(async (banner) => {
+                const image = imagesMap.get(banner.imageId);
+                if (!image) return null;
 
-                const processedImage = await processImage(banner.image);
-                return { ...banner, image: processedImage };
+                const processedImage = await processImage(image);
+                return {
+                    image: processedImage,
+                    isPrimary: banner.isPrimary,
+                };
             }),
         );
 
-        const collection = pipe(
-            {
-                ...baseCollection,
-                banners: processedBanners,
-            },
-
-            (data) => ({
-                ...data,
-                banners: data.banners.filter(
-                    (banner) => banner.image !== undefined,
-                ),
-            }),
-            (data) => ({
-                ...data,
-                mainImage: data.banners.find((banner) => banner.isPrimary),
-                images: data.banners.find((banner) => !banner.isPrimary),
-            }),
+        const validBanners = processedBanners.filter(
+            (banner): banner is NonNullable<typeof banner> => banner !== null,
         );
 
         return {
             code: "collection-sent",
-            data: collection,
+            data: {
+                id: rawCollection.id,
+                status: rawCollection.status,
+                createdAt: rawCollection.createdAt,
+                activeUntil: rawCollection.activeUntil,
+                productCount: rawCollection.products.length,
+                translations: rawCollection.translations.map((translation) => ({
+                    name: translation.name,
+                    description: translation.description,
+                    locale: translation.locale,
+                })),
+                mainImage: validBanners.find((banner) => banner.isPrimary),
+                images: validBanners
+                    .filter((banner) => !banner.isPrimary)
+                    .sort(
+                        (a, b) =>
+                            new Date(b.image.createdAt).getTime() -
+                            new Date(a.image.createdAt).getTime(),
+                    ),
+            },
         };
     },
 );

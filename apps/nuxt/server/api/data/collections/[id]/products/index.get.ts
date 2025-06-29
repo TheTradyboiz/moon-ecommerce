@@ -14,8 +14,8 @@ interface Schema {
             | undefined;
         imageCount: number;
         id: number;
-        createdAt: Date;
         status: "active" | "soon" | "in-stock" | "out-stock";
+        createdAt: Date;
         translations: {
             name: string;
             description: string | null;
@@ -26,6 +26,15 @@ interface Schema {
         discount: string;
         currency: string;
         quantityInInventory: number;
+        categories: {
+            translations: {
+                name: string;
+                description: string | null;
+                locale: string;
+            }[];
+            id: number;
+            createdAt: Date;
+        }[];
     }[];
 }
 
@@ -74,6 +83,7 @@ export default defineWrappedResponseHandler(
             with: {
                 translations: true,
                 images: true,
+                categories: { columns: { categoryId: true } },
             },
             where: inArray(tables.products.id, productIds),
         });
@@ -86,27 +96,70 @@ export default defineWrappedResponseHandler(
             ),
         );
 
-        const images = await useDrizzle()
-            .select()
-            .from(tables.images)
-            .where(inArray(tables.images.id, imageIds));
+        const categoryIds = Array.from(
+            new Set(
+                products.flatMap((product) =>
+                    product.categories.map((category) => category.categoryId),
+                ),
+            ),
+        );
+
+        const [images, categories] = await Promise.all([
+            useDrizzle()
+                .select()
+                .from(tables.images)
+                .where(inArray(tables.images.id, imageIds)),
+
+            useDrizzle().query.categories.findMany({
+                with: {
+                    translations: true,
+                },
+                where: inArray(tables.categories.id, categoryIds),
+            }),
+        ]);
+
+        const imagesMap = new Map(images.map((img) => [img.id, img]));
+        const categoriesMap = new Map(
+            categories.map((category) => [category.id, category]),
+        );
 
         const data = await Promise.all(
-            products
-                .map((product) => ({
-                    ...product,
-                    images: product.images.map((_image) => {
-                        const image = images.find(
-                            (img) => img.id === _image.imageId,
-                        );
+            products.map(async (product) => {
+                const processedImages = product.images
+                    .map((img) => {
+                        const image = imagesMap.get(img.imageId);
+                        return image ? { ...img, image } : null;
+                    })
+                    .filter(
+                        (img): img is NonNullable<typeof img> => img !== null,
+                    );
 
-                        return {
-                            ..._image,
-                            image,
-                        };
-                    }),
-                }))
-                .map((product) => ({
+                const processedCategories = product.categories
+                    .map((category) => categoriesMap.get(category.categoryId))
+                    .filter(
+                        (category): category is NonNullable<typeof category> =>
+                            category !== undefined,
+                    )
+                    .map((category) => ({
+                        ...category,
+                        translations: category.translations.map(
+                            (translation) => ({
+                                name: translation.name,
+                                description: translation.description,
+                                locale: translation.locale,
+                            }),
+                        ),
+                    }));
+
+                const primaryImage =
+                    processedImages.find((image) => image.isPrimary) ||
+                    processedImages.sort(
+                        (a, b) =>
+                            new Date(b.image.createdAt).getTime() -
+                            new Date(a.image.createdAt).getTime(),
+                    )[0];
+
+                return {
                     id: product.id,
                     status: product.status,
                     createdAt: product.createdAt,
@@ -120,39 +173,13 @@ export default defineWrappedResponseHandler(
                         specs: translation.specs,
                         locale: translation.locale,
                     })),
-                    images: product.images.map((image) => ({
-                        image: image.image,
-                        isPrimary: image.isPrimary,
-                    })),
-                }))
-                .map(async (product) => {
-                    const filteredImages = product.images.filter(
-                        (
-                            image,
-                        ): image is typeof image & {
-                            image: NonNullable<typeof image.image>;
-                        } => image.image !== undefined,
-                    );
-
-                    const primaryImage =
-                        filteredImages.find((image) => image.isPrimary) ||
-                        filteredImages.sort(
-                            (a, b) =>
-                                new Date(b.image.createdAt).getTime() -
-                                new Date(a.image.createdAt).getTime(),
-                        )[0];
-
-                    return {
-                        ...removeKey(product, "images"),
-                        mainImage: primaryImage
-                            ? await processImage(
-                                  primaryImage.image,
-                                  "thumbnail",
-                              )
-                            : undefined,
-                        imageCount: filteredImages.length,
-                    };
-                }),
+                    categories: processedCategories,
+                    mainImage: primaryImage
+                        ? await processImage(primaryImage.image, "thumbnail")
+                        : undefined,
+                    imageCount: processedImages.length,
+                };
+            }),
         );
 
         return {

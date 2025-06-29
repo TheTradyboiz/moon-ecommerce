@@ -126,6 +126,7 @@ export const categories = pgTable("categories", {
 
 export const categoriesRelations = relations(categories, ({ many }) => ({
     products: many(productCategories),
+    translations: many(categoriesTranslations),
 }));
 
 // ! --------------------------------------------------------------------------------------------|>
