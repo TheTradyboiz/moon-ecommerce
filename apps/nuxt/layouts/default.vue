@@ -16,6 +16,7 @@
 
     const { breadcrumbs } = useBreadcrumb();
     const { user, clear } = useUserSession();
+    const { safeT } = useSafeTranslation();
 
     const socketId = useSocketId();
     const modal = useModal();
@@ -176,7 +177,7 @@
                                                 <BreadcrumbPage
                                                     class="cursor-default"
                                                 >
-                                                    {{ $t(item.label) }}
+                                                    {{ safeT(item.label) }}
                                                 </BreadcrumbPage>
                                             </template>
 
@@ -186,7 +187,7 @@
                                                 <BreadcrumbLink
                                                     :href="item.href"
                                                 >
-                                                    {{ $t(item.label) }}
+                                                    {{ safeT(item.label) }}
                                                 </BreadcrumbLink>
                                             </template>
 

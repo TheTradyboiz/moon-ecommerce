@@ -1,17 +1,4 @@
-export default async function (id: Models.Collection["id"]) {
-    const { $localeRoute } = useNuxtApp();
-
-    await $fetch("/api/data/collections/exists", {
-        method: "GET",
-        query: {
-            id,
-        },
-        async onResponseError() {
-            await navigateTo($localeRoute({ path: "/" }));
-            return;
-        },
-    });
-
+export default function (id: Models.Collection["id"]) {
     const { locale } = useI18n();
 
     const { data } = useFetch(`/api/data/collections/${id}`, {

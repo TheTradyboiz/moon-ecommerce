@@ -1,16 +1,47 @@
-// composables/useBreadcrumb.ts
 import type { WatchStopHandle } from "vue";
 
 const MAX_ITEMS = 3;
 
 export default function () {
-    const breadcrumbs = useState<Components.Breadcrumb.GeneratedItem[]>(
-        () => [],
-    );
+    const generatedBreadcrumbs = useState<
+        Components.Breadcrumb.GeneratedItem[]
+    >(() => []);
+
+    const routeBreadcrumbs = useState<
+        (Components.Breadcrumb.PageMeta & { href: string })[]
+    >(() => []);
+
     const watcher = useState<WatchStopHandle>();
 
     const router = useRouter();
     const route = useRoute();
+
+    function generateBreadcrumbs(
+        items: (Components.Breadcrumb.PageMeta & { href: string })[],
+    ) {
+        const generatedItems = items.map((element, index, array) => {
+            const nextItem = array[index + 1];
+
+            if (!nextItem) return { ...element };
+
+            return {
+                label: element.label,
+                href: element.href,
+                type: nextItem.parent?.type || element.type,
+            };
+        }) as Components.Breadcrumb.GeneratedItem[];
+
+        if (generatedItems.length > MAX_ITEMS) {
+            generatedBreadcrumbs.value = [
+                generatedItems[0],
+                { type: "ellipsis" },
+                ...generatedItems.slice(-MAX_ITEMS + 1),
+            ];
+            return;
+        }
+
+        generatedBreadcrumbs.value = generatedItems;
+    }
 
     function updateBreadcrumbs() {
         const routes = router.getRoutes();
@@ -51,29 +82,16 @@ export default function () {
                     parent: breadcrumb.parent,
                 };
             })
-            .filter((item): item is NonNullable<typeof item> => item !== null)
-            .map((element, index, array) => {
-                const nextItem = array[index + 1];
+            .filter((item): item is NonNullable<typeof item> => item !== null);
 
-                if (!nextItem) return { ...element };
+        routeBreadcrumbs.value = items;
+        generateBreadcrumbs(items);
+    }
 
-                return {
-                    label: element.label,
-                    href: element.href,
-                    type: nextItem.parent?.type || element.type,
-                };
-            }) satisfies Components.Breadcrumb.GeneratedItem[];
-
-        if (items.length > MAX_ITEMS) {
-            breadcrumbs.value = [
-                items[0],
-                { type: "ellipsis" },
-                ...items.slice(-MAX_ITEMS + 1),
-            ];
-            return;
-        }
-
-        breadcrumbs.value = items;
+    function push(
+        ...items: (Components.Breadcrumb.PageMeta & { href: string })[]
+    ) {
+        generateBreadcrumbs([...routeBreadcrumbs.value, ...items]);
     }
 
     onMounted(() => {
@@ -91,6 +109,7 @@ export default function () {
     });
 
     return {
-        breadcrumbs,
+        breadcrumbs: readonly(generatedBreadcrumbs),
+        push,
     };
 }
