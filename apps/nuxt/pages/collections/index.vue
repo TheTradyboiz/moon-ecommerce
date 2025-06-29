@@ -15,7 +15,7 @@
     <div>
         <LazyCollectionsHero hydrate-never />
         <CollectionsFeaturedSection />
-        <CollectionsRestSection />
+        <LazyCollectionsRestSection hydrate-on-visble />
         <LazyCollectionsCTA hydrate-on-interaction class="mt-4" />
     </div>
 </template>

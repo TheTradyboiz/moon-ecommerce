@@ -3,17 +3,7 @@ import "vue-router";
 
 declare module "vue-router" {
     interface RouteMeta {
-        breadcrumb: {
-            label: string | (() => string);
-            type: Exclude<Components.Breadcrumb.GeneratedItemType, "ellipsis">;
-            visible?: boolean;
-            parent?: {
-                type: Exclude<
-                    Components.Breadcrumb.GeneratedItemType,
-                    "ellipsis"
-                >;
-            };
-        };
+        breadcrumb: Components.Breadcrumb.PageMeta;
     }
 }
 
@@ -52,17 +42,7 @@ declare module "#app" {
 
     interface PageMeta {
         title: string;
-        breadcrumb: {
-            label: string | (() => string);
-            type: Exclude<Components.Breadcrumb.GeneratedItemType, "ellipsis">;
-            visible?: boolean;
-            parent?: {
-                type: Exclude<
-                    Components.Breadcrumb.GeneratedItemType,
-                    "ellipsis"
-                >;
-            };
-        };
+        breadcrumb: Components.Breadcrumb.PageMeta;
     }
 }
 

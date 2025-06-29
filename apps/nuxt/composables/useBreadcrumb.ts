@@ -22,11 +22,21 @@ export default function () {
 
         const items = paths
             .map((path) => {
-                const matchedRoute = routes.find((r) => r.path === path);
+                const matchedRoute =
+                    routes.find((r) => r.path === path) ||
+                    routes.find((r) => {
+                        const pattern = r.path
+                            .replace(/:\w+\(\)/g, "[^/]+")
+                            .replace(/:\w+/g, "[^/]+")
+                            .replace(/\*/g, ".*");
 
-                if (!matchedRoute) return;
-                if (!matchedRoute.meta.breadcrumb) return;
-                if (matchedRoute.meta.breadcrumb.visible === false) return;
+                        const regex = new RegExp(`^${pattern}$`);
+                        return regex.test(path);
+                    });
+
+                if (!matchedRoute) return null;
+                if (!matchedRoute.meta.breadcrumb) return null;
+                if (matchedRoute.meta.breadcrumb.visible === false) return null;
 
                 const breadcrumb = matchedRoute.meta.breadcrumb;
                 const label =

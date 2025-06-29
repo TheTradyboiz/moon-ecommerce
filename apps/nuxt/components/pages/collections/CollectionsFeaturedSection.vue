@@ -1,4 +1,10 @@
 <script setup lang="ts">
+    /**
+     * TODO
+     * This still requires some work
+     * 
+     */
+
     import { ChevronsRight, ChevronsLeft, ArrowRight } from "lucide-vue-next";
 
     const { featuredCollections } = useCollections();
@@ -20,25 +26,40 @@
                         :class="{ 'lg:order-2': index % 2 === 1 }"
                     >
                         <CarouselContent>
-                            <CarouselItem v-if="collection.mainImage">
-                                <NuxtImg
-                                    :src="collection.mainImage.image.image"
-                                    class="w-full object-contain"
-                                />
-                            </CarouselItem>
                             <CarouselItem
-                                v-for="{ image } in collection.images"
-                                :key="image.id"
-                                class="rounded-t-lg"
+                                v-if="collection.mainImage"
+                                class="h-full"
                             >
-                                <NuxtImg
-                                    :src="image.image"
-                                    class="w-full h-full object-cover rounded-t-lg sm:rounded-t-none sm:rounded-l-lg sm:rounded-r-none"
+                                <div
+                                    class="w-full h-full overflow-hidden rounded-t-lg sm:rounded-t-none sm:rounded-l-lg sm:rounded-r-none"
                                     :class="{
                                         'lg:rounded-l-none lg:rounded-r-lg':
                                             index % 2 === 1,
                                     }"
-                                />
+                                >
+                                    <NuxtImg
+                                        :src="collection.mainImage.image.image"
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
+                            </CarouselItem>
+                            <CarouselItem
+                                v-for="{ image } in collection.images"
+                                :key="image.id"
+                                class="h-full"
+                            >
+                                <div
+                                    class="w-full h-full overflow-hidden rounded-t-lg sm:rounded-t-none sm:rounded-l-lg sm:rounded-r-none"
+                                    :class="{
+                                        'lg:rounded-l-none lg:rounded-r-lg':
+                                            index % 2 === 1,
+                                    }"
+                                >
+                                    <NuxtImg
+                                        :src="image.image"
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
                             </CarouselItem>
                         </CarouselContent>
 

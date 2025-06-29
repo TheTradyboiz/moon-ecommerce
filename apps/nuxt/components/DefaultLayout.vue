@@ -1,8 +1,10 @@
 <script setup>
     const route = useRoute();
-    const { t } = useI18n();
     const head = useLocaleHead();
-    const title = computed(() => t(route.meta.title));
+
+    const { safeT } = useSafeTranslation();
+
+    const title = computed(() => safeT(route.meta.title, "fallback"));
 </script>
 
 <template>

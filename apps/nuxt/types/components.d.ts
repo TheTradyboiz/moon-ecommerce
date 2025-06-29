@@ -83,6 +83,21 @@ declare global {
 
             type GeneratedItemType =
                 Components.Breadcrumb.GeneratedItem["type"];
+
+            interface PageMeta {
+                label: string | (() => string);
+                type: Exclude<
+                    Components.Breadcrumb.GeneratedItemType,
+                    "ellipsis"
+                >;
+                visible?: boolean;
+                parent?: {
+                    type: Exclude<
+                        Components.Breadcrumb.GeneratedItemType,
+                        "ellipsis"
+                    >;
+                };
+            }
         }
 
         type ColorModeOption = {

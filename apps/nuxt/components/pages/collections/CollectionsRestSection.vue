@@ -37,20 +37,26 @@
                                 >{{ collection.productCount }} productos</span
                             >
                         </div>
-                        <h3 className="font-bold text-xl mb-2">
+                        <h3 class="font-bold text-xl mb-2">
                             {{ collection.translations.name }}
                         </h3>
-                        <p className="text-sm opacity-90 line-clamp-2">
+                        <p class="text-sm opacity-90 line-clamp-2">
                             {{ collection.translations.description }}
                         </p>
 
-                        <div className="flex items-center justify-between mt-4">
+                        <div class="flex items-center justify-between mt-4">
                             <Button
                                 size="sm"
                                 class="bg-white/20 hover:bg-white/30 text-white border-0 opacity-0 group-hover:opacity-100 transition-opacity"
                                 as-child
                             >
-                                <NuxtLink>
+                                <NuxtLink
+                                    :to="
+                                        $localeRoute({
+                                            path: `/collections/${collection.id}`,
+                                        })
+                                    "
+                                >
                                     Ver más
                                     <ArrowRight class="ml-1 h-3 w-3" />
                                 </NuxtLink>

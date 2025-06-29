@@ -113,7 +113,6 @@ export default defineWrappedResponseHandler(
 
                             const processedImage = await processImage(
                                 banner.image,
-                                "hero",
                             );
 
                             return { ...banner, image: processedImage };

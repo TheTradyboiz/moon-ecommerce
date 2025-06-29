@@ -26,6 +26,8 @@ declare global {
                 image: Branded.Base64;
             }
         >;
+
+        type Collection = InferSelectModel<typeof tables.collections>;
     }
 }
 
