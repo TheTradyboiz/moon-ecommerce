@@ -4,5 +4,11 @@ export async function UserLoggedHandler<T extends Socket.WSPeer>(
 ) {
     await useDrizzle()
         .insert(tables.socketUsers)
-        .values({ socketId: peer.id, userId: data.userId });
+        .values({ socketId: peer.id, userId: data.userId })
+        .onConflictDoUpdate({
+            target: [tables.socketUsers.socketId, tables.socketUsers.userId],
+            set: {
+                connectedAt: new Date(),
+            },
+        });
 }

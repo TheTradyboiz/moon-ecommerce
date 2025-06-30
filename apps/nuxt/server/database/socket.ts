@@ -26,6 +26,11 @@ export const socketUsers = pgTable(
     (table) => [
         primaryKey({ columns: [table.socketId, table.userId] }),
         index("socket_users_user_id_idx").on(table.userId),
+        index("socket_users_socket_id_idx").on(table.socketId),
+        index("socket_users_user_connected_idx").on(
+            table.userId,
+            table.socketId,
+        ),
     ],
 );
 
