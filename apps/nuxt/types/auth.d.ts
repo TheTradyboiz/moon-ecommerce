@@ -9,6 +9,7 @@ declare module "nuxt-auth-utils" {
         id: InferSelectModel<typeof tables.users>["id"];
         email: string;
         role: UserRole;
+        name: string;
     }
 
     interface UserSession {

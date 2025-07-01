@@ -15,7 +15,7 @@
     const isMobile = useMediaQuery("(max-width: 768px)");
 
     const { breadcrumbs } = useBreadcrumb();
-    const { user, clear } = useUserSession();
+    const { user, clear, loggedIn } = useUserSession();
     const { safeT } = useSafeTranslation();
 
     const socketId = useSocketId();
@@ -86,7 +86,7 @@
                 {
                     label: "auth.misc.logout",
                     icon: LogOut,
-                    disabled: !user.value,
+                    disabled: !loggedIn.value,
                     action: () => clear(),
                 },
             ],
@@ -135,12 +135,23 @@
                                     }"
                                 >
                                     <template #trigger>
-                                        <SidebarMenuButton>
-                                            <User />
-                                            <span>{{
-                                                $t("user.display")
-                                            }}</span>
-                                            <ChevronsUpDown class="ml-auto" />
+                                        <SidebarMenuButton
+                                            class="h-12"
+                                            :as-child="loggedIn"
+                                        >
+                                            <template v-if="!loggedIn">
+                                                <User />
+                                                <span>{{
+                                                    $t("user.display")
+                                                }}</span>
+                                                <ChevronsUpDown
+                                                    class="ml-auto"
+                                                />
+                                            </template>
+
+                                            <template v-else>
+                                                <LazySidebarUserProfile />
+                                            </template>
                                         </SidebarMenuButton>
                                     </template>
                                 </GenericDropdownMenuRoot>

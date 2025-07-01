@@ -45,6 +45,7 @@ export default defineWrappedResponseHandler(
                 id: user.id,
                 email: user.email,
                 role: user.role,
+                name: user.firstName,
             },
             loggedInAt: Date.now(),
         } satisfies UserSession);

@@ -5,6 +5,7 @@ declare global {
 
     namespace Branded {
         type Base64 = Brand<string, "Base64">;
+        type Email = Brand<string, "email">;
     }
 }
 
