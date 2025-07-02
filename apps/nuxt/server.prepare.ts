@@ -12,7 +12,11 @@ export default defineNuxtPrepareHandler(async () => {
         NUXT_SESSION_PASSWORD: z.string().min(1),
         GMAIL_USER: z.string().min(1),
         GMAIL_APP_PASSWORD: z.string().min(1),
-        ENABLE_MOCK_DATA: z.coerce.boolean().optional().default(false),
+        ENABLE_MOCK_DATA: z
+            .enum(["0", "1"])
+            .transform((value) => value === "1")
+            .optional()
+            .default("0"),
     });
 
     const result = EnvSchema.safeParse(process.env);
