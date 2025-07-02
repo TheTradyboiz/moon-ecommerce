@@ -23,6 +23,7 @@
         "load-page": [page: number];
     }>();
 
+    const contentContainer = useTemplateRef("content:container");
     const route = useRoute();
     const router = useRouter();
 
@@ -33,6 +34,8 @@
 
     const currentPage = ref(initialPage);
     const loading = ref(false);
+    const contentHeigth = ref<number | null>(null);
+    const scrollPosition = ref(0);
 
     const pageSize = computed(() => toValue(props.meta.pageSize));
     const totalPages = computed(() => toValue(props.meta.totalPages));
@@ -113,13 +116,23 @@
         }
 
         query.set(props.queryParam, page.toString());
-        router.replace({ path: route.path, query: Object.fromEntries(query) });
+        router.replace({
+            path: route.path,
+            query: Object.fromEntries(query),
+        });
     }
 
     async function changePage(newPage: number) {
         if (newPage === currentPage.value || loading.value) return;
         if (newPage < 1 || (totalPages.value && newPage > totalPages.value))
             return;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        scrollPosition.value = window.scrollY;
+
+        if (contentContainer.value)
+            contentHeigth.value = contentContainer.value.offsetHeight;
 
         loading.value = true;
         currentPage.value = newPage;
@@ -129,10 +142,36 @@
         try {
             await props.onLoadPage(newPage);
             emit("load-page", newPage);
+
+            setTimeout(() => {
+                contentHeigth.value = null;
+
+                if (!contentContainer.value) return;
+
+                const containerTop =
+                    contentContainer.value.getBoundingClientRect().top +
+                    window.scrollY;
+
+                if (
+                    containerTop < window.scrollY ||
+                    containerTop > window.scrollY + window.innerHeight
+                ) {
+                    contentContainer.value.scrollIntoView({
+                        behavior: "smooth",
+                        block: "nearest",
+                    });
+                }
+            }, 500);
         } finally {
             loading.value = false;
         }
     }
+
+    useResizeObserver(contentContainer, (entries) => {
+        const entry = entries[0];
+
+        if (entry && !loading.value) contentHeigth.value = null;
+    });
 
     onMounted(async () => {
         loading.value = true;
@@ -161,7 +200,10 @@
 
 <template>
     <section>
-        <div class="relative transition-all duration-300">
+        <div
+            ref="content:container"
+            class="relative transition-all duration-300"
+        >
             <div v-if="loading" class="py-4 flex justify-center">
                 <div
                     class="animate-spin h-5 w-5 border-2 border-primary rounded-full border-t-transparent"
@@ -178,13 +220,6 @@
                         v-bind="{ ...item, $item: item, $index: __index }"
                     />
                 </template>
-
-                <div
-                    v-if="itemsToRender.length === 0"
-                    class="py-12 text-center text-gray-500"
-                >
-                    No se encontraron resultados
-                </div>
             </div>
         </div>
 
