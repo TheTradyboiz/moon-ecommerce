@@ -15,7 +15,7 @@
     const isMobile = useMediaQuery("(max-width: 768px)");
 
     const { breadcrumbs } = useBreadcrumb();
-    const { user, clear, loggedIn } = useUserSession();
+    const { user, loggedIn, clear, fetch } = useUserSession();
     const { safeT } = useSafeTranslation();
 
     const socketId = useSocketId();
@@ -87,7 +87,10 @@
                     label: "auth.misc.logout",
                     icon: LogOut,
                     disabled: !loggedIn.value,
-                    action: () => clear(),
+                    action: () => {
+                        clear();
+                        fetch();
+                    },
                 },
             ],
         ],
@@ -136,7 +139,7 @@
                                 >
                                     <template #trigger>
                                         <SidebarMenuButton
-                                            class="h-12"
+                                            :class="{ 'h-12': loggedIn }"
                                             :as-child="loggedIn"
                                         >
                                             <template v-if="!loggedIn">
