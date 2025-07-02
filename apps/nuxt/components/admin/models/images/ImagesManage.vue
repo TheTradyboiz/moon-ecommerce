@@ -172,7 +172,7 @@
                                             '~/components/admin/models/images/ImagesManageModal.vue'
                                         ),
                                     props: {
-                                        image: item,
+                                        image: item
                                     },
                                 });
 

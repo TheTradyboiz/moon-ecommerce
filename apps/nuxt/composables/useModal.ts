@@ -20,7 +20,7 @@ export default function () {
     );
 
     const open = useState("modal:open", () => false);
-    const componentProps = useState<Record<string, unknown>>();
+    const componentProps = useState<unknown>();
 
     function nextIndex() {
         if (!modalComponents.value) return;
@@ -29,7 +29,7 @@ export default function () {
             (currentComponentIndex.value + 1) % MODAL_STORAGE_LENGTH;
     }
 
-    function loadComponent({ loader, props = {} }: Modal.Args) {
+    function loadComponent<C extends Component>({ loader, props }: Modal.Args<C>) {
         const component = defineAsyncComponent({
             loader,
             delay: 0,
