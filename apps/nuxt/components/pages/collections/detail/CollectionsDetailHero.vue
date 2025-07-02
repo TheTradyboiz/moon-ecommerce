@@ -6,13 +6,8 @@
 
     const id = injection.get("collection:id");
 
-    const {
-        data: collection,
-        localizedData,
-        mainImage,
-        images,
-    } = useCollection(id);
-    
+    const { collection, localizedData, mainImage, images } = useCollection(id);
+
     const modal = useModal();
 </script>
 
@@ -50,6 +45,7 @@
             </div>
 
             <Button
+                v-if="images"
                 variant="outline"
                 class="absolute top-4 right-4 cursor-pointer"
                 @click="
@@ -71,7 +67,7 @@
                 <ZoomIn class="mr-2 h-4 w-4" />
                 {{
                     t("button.see_gallery", {
-                        count: collection.data.productCount,
+                        count: images.length,
                     })
                 }}
             </Button>

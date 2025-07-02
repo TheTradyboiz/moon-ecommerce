@@ -1,14 +1,26 @@
-export default function (id: Models.Collection["id"]) {
+import type { InternalApi } from "nitropack";
+
+type ProductMeta =
+    InternalApi["/api/data/collections/:id/products"]["get"]["meta"];
+
+type Product = ArrayType<
+    InternalApi["/api/data/collections/:id/products"]["get"]["data"]
+>;
+
+export default function (id: Models.Collection["id"], pageSize: number = 10) {
     const { locale } = useI18n();
 
-    const { data } = useFetch(`/api/data/collections/${id}`, {
+    const productMeta = useState<ProductMeta | null>(() => null);
+    const products = useState<Product[]>(() => []);
+
+    const { data: collection } = useFetch(`/api/data/collections/${id}`, {
         method: "get",
     });
 
     const localizedData = computed(() => {
-        if (!data.value) return;
+        if (!collection.value) return;
 
-        const translation = data.value.data.translations.find(
+        const translation = collection.value.data.translations.find(
             (t) => t.locale === locale.value,
         );
 
@@ -18,12 +30,13 @@ export default function (id: Models.Collection["id"]) {
     });
 
     const allImages = computed<Models.Image[] | undefined>(() => {
-        if (!data.value) return;
+        if (!collection.value) return;
 
         const imageList: Models.Image[] = [];
 
-        if (data.value.data.mainImage?.image) {
-            const { id, image, createdAt } = data.value.data.mainImage.image;
+        if (collection.value.data.mainImage?.image) {
+            const { id, image, createdAt } =
+                collection.value.data.mainImage.image;
 
             imageList.push({
                 id,
@@ -33,7 +46,7 @@ export default function (id: Models.Collection["id"]) {
         }
 
         imageList.push(
-            ...data.value.data.images
+            ...collection.value.data.images
                 .map((d) => d.image)
                 .map((image) => ({
                     id: image.id,
@@ -53,10 +66,34 @@ export default function (id: Models.Collection["id"]) {
         return allImages.value.slice(1);
     });
 
+    function loadPage(page: number) {
+        $fetch(`/api/data/collections/${id}/products`, {
+            query: { page, pageSize },
+        })
+            .then((response) => {
+                if (response.code !== "products-sent") return;
+
+                const allProducts = [...products.value, ...response.data];
+
+                const uniqueProducts = Array.from(
+                    new Map(
+                        allProducts.map((product) => [product.id, product]),
+                    ).values(),
+                );
+
+                products.value = uniqueProducts;
+                productMeta.value = response.meta;
+            })
+            .catch((error) => console.error(error));
+    }
+
     return {
-        data,
+        collection,
         localizedData,
         mainImage,
         images,
+        loadPage,
+        productMeta,
+        products,
     };
 }

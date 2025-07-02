@@ -36,6 +36,12 @@ interface Schema {
             createdAt: Date;
         }[];
     }[];
+    meta: {
+        totalPages: number;
+        total: number;
+        page: number;
+        pageSize: number;
+    };
 }
 
 const Parameters = z.object({
@@ -104,7 +110,12 @@ export default defineWrappedResponseHandler(
             ),
         );
 
-        const [images, categories] = await Promise.all([
+        const [[totalResult], images, categories] = await Promise.all([
+            useDrizzle()
+                .select({ count: count() })
+                .from(tables.collectionsProducts)
+                .where(eq(tables.collectionsProducts.collectionId, id)),
+
             useDrizzle()
                 .select()
                 .from(tables.images)
@@ -184,6 +195,12 @@ export default defineWrappedResponseHandler(
 
         return {
             code: "products-sent",
+            meta: {
+                page,
+                pageSize,
+                total: totalResult.count,
+                totalPages: Math.ceil(totalResult.count / pageSize),
+            },
             data,
         };
     },
