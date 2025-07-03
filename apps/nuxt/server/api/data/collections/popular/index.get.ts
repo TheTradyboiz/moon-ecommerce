@@ -3,7 +3,9 @@ import { z } from "zod";
 type SuccessCode = "collections-sent";
 
 interface Schema {
-    data: Prettify<Models.Collection & { productCount: string | number }>[];
+    data: Prettify<
+        Models.Collection.Base & { productCount: string | number }
+    >[];
 }
 
 const QuerySchema = z.object({

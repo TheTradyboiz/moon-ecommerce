@@ -5,7 +5,7 @@ type SuccesscCode = "products-sent";
 
 interface Schema {
     data: Prettify<
-        Models.Product & {
+        Models.Product.Base & {
             mainImage: Models.Image;
             imageCount: number;
         }
@@ -115,7 +115,7 @@ export default defineWrappedResponseHandler(
                         (img): img is NonNullable<typeof img> => img !== null,
                     );
 
-                const processedCategories: Models.Category[] =
+                const processedCategories: Models.Category.Base[] =
                     product.categories
                         .map((category) =>
                             categoriesMap.get(category.categoryId),

@@ -35,59 +35,70 @@ declare global {
             }
         >;
 
-        type CollectionTranslation = Pick<
-            InferSelectModel<typeof tables.collectionsTranslations>,
-            "name" | "description" | "locale"
-        >;
-        type Collection = InferSelectModel<typeof tables.collections> & {
-            translations: Models.CollectionTranslation[];
-            rating: Models.Rating;
-        };
-
-        type CategoryTranslation = Pick<
-            InferSelectModel<typeof tables.categoriesTranslations>,
-            "name" | "description" | "locale"
-        >;
-
-        type Category = Prettify<
-            InferSelectModel<typeof tables.categories> & {
-                translations: Models.CategoryTranslation[];
-            }
-        >;
-
-        type LCategory = Prettify<
-            InferSelectModel<typeof tables.categories> & {
-                translations: Models.CategoryTranslation;
-            }
-        >;
-
         type Rating = {
             average: number;
             count: number;
         };
 
-        type ProductTranslation = Pick<
-            InferSelectModel<typeof tables.productsTranslations>,
-            "name" | "description" | "locale" | "specs"
-        >;
-        type Product = Prettify<
-            InferSelectModel<typeof tables.products> & {
-                categories: Models.Category[];
-                rating: Models.Rating;
-                translations: Models.ProductTranslation[];
-            }
-        >;
-        type LCategoryProduct = Prettify<
-            ChangeProperties<
-                InferSelectModel<typeof tables.products> & {
-                    categories: Models.LCategory[];
+        namespace Collection {
+            type Translation = Pick<
+                InferSelectModel<typeof tables.collectionsTranslations>,
+                "name" | "description" | "locale"
+            >;
+
+            type Base = Prettify<
+                InferSelectModel<typeof tables.collections> & {
+                    translations: Models.Collection.Translation[];
                     rating: Models.Rating;
-                    translations: Models.ProductTranslation;
-                    mainImage: Models.Image;
-                },
-                { fullPrice: currency; discount: currency }
-            >
-        >;
+                }
+            >;
+
+            type LocalizedCollectionProduct = Prettify<
+                ChangeProperties<
+                    InferSelectModel<typeof tables.products> & {
+                        categories: Models.Category.Localized[];
+                        rating: Models.Rating;
+                        translations: Models.Product.Translation;
+                        mainImage: Models.Image;
+                    },
+                    { fullPrice: currency; discount: currency }
+                >
+            >;
+        }
+
+        namespace Category {
+            type Translation = Pick<
+                InferSelectModel<typeof tables.categoriesTranslations>,
+                "name" | "description" | "locale"
+            >;
+
+            type Base = Prettify<
+                InferSelectModel<typeof tables.categories> & {
+                    translations: Models.Category.Translation[];
+                }
+            >;
+
+            type Localized = Prettify<
+                InferSelectModel<typeof tables.categories> & {
+                    translations: Models.Category.Translation;
+                }
+            >;
+        }
+
+        namespace Product {
+            type Translation = Pick<
+                InferSelectModel<typeof tables.productsTranslations>,
+                "name" | "description" | "locale" | "specs"
+            >;
+
+            type Base = Prettify<
+                InferSelectModel<typeof tables.products> & {
+                    categories: Models.Category.Base[];
+                    rating: Models.Rating;
+                    translations: Models.Product.Translation[];
+                }
+            >;
+        }
     }
 }
 

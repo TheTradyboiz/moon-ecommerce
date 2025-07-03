@@ -8,7 +8,10 @@ type ProductResponse = ArrayType<
     InternalApi["/api/data/collections/:id/products"]["get"]["data"]
 >;
 
-export default function (id: Models.Collection["id"], pageSize: number = 10) {
+export default function (
+    id: Models.Collection.Base["id"],
+    pageSize: number = 10,
+) {
     const { locale } = useI18n();
 
     const productMeta = useState<ProductMeta | null>(() => null);
@@ -67,50 +70,57 @@ export default function (id: Models.Collection["id"], pageSize: number = 10) {
         return allImages.value.slice(1);
     });
 
-    const localizedProducts = computed<Models.LCategoryProduct[] | undefined>(() => {
+    const localizedProducts = computed<
+        Models.Collection.LocalizedCollectionProduct[] | undefined
+    >(() => {
         if (!products.value.length) return;
 
         return products.value
-            .map<Models.LCategoryProduct | undefined>((product) => {
-                const translations: Models.ProductTranslation | undefined =
-                    product.translations.find((t) => t.locale === locale.value);
-
-                if (!translations) return;
-
-                const categories: Models.LCategory[] = product.categories
-                    .map((category) => {
-                        const translation = category.translations.find(
+            .map<Models.Collection.LocalizedCollectionProduct | undefined>(
+                (product) => {
+                    const translations: Models.Product.Translation | undefined =
+                        product.translations.find(
                             (t) => t.locale === locale.value,
                         );
 
-                        if (!translation) return;
+                    if (!translations) return;
 
-                        return {
-                            ...category,
-                            createdAt: new Date(category.createdAt),
-                            translations: {
-                                name: translation.name,
-                                description: translation.description,
-                                locale: translation.locale,
-                            },
-                        };
-                    })
-                    .filter((item) => item !== undefined);
+                    const categories: Models.Category.Localized[] =
+                        product.categories
+                            .map((category) => {
+                                const translation = category.translations.find(
+                                    (t) => t.locale === locale.value,
+                                );
 
-                return {
-                    ...product,
-                    categories,
-                    translations,
-                    mainImage: {
-                        ...product.mainImage,
-                        createdAt: new Date(product.mainImage.createdAt),
-                    },
-                    fullPrice: currency(product.fullPrice),
-                    discount: currency(product.discount),
-                    createdAt: new Date(product.createdAt),
-                    updatedAt: new Date(product.updatedAt),
-                }
-            })
+                                if (!translation) return;
+
+                                return {
+                                    ...category,
+                                    createdAt: new Date(category.createdAt),
+                                    translations: {
+                                        name: translation.name,
+                                        description: translation.description,
+                                        locale: translation.locale,
+                                    },
+                                };
+                            })
+                            .filter((item) => item !== undefined);
+
+                    return {
+                        ...product,
+                        categories,
+                        translations,
+                        mainImage: {
+                            ...product.mainImage,
+                            createdAt: new Date(product.mainImage.createdAt),
+                        },
+                        fullPrice: currency(product.fullPrice),
+                        discount: currency(product.discount),
+                        createdAt: new Date(product.createdAt),
+                        updatedAt: new Date(product.updatedAt),
+                    };
+                },
+            )
             .filter((p) => p !== undefined);
     });
 

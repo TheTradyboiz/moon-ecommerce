@@ -4,7 +4,7 @@ type SuccessCode = "collections-sent";
 
 interface Schema {
     data: Prettify<
-        Models.Collection & {
+        Models.Collection.Base & {
             mainImage: { image: Models.Image; isPrimary: boolean } | undefined;
             images: { image: Models.Image }[];
         }
