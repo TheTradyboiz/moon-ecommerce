@@ -10,7 +10,7 @@ import {
     boolean,
     primaryKey,
 } from "drizzle-orm/pg-core";
-import { products, images } from "./index";
+import { products, images, collectionsRatings } from "./index";
 
 // ! --------------------------------------------------------------------------------------------|>
 
@@ -33,6 +33,7 @@ export const collectionsRelations = relations(collections, ({ many }) => ({
     translations: many(collectionsTranslations),
     products: many(collectionsProducts),
     banners: many(collectionsBanners),
+    ratings: many(collectionsRatings),
 }));
 
 // ! --------------------------------------------------------------------------------------------|>

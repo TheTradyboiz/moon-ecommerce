@@ -13,6 +13,10 @@ interface Schema {
             name: string;
             description: string | null;
         }[];
+        rating: {
+            average: number;
+            count: number;
+        };
     }[];
 }
 
@@ -31,6 +35,7 @@ export default defineWrappedResponseHandler(
                 products: {
                     columns: { productId: true },
                 },
+                ratings: { columns: { value: true } },
             },
             where: eq(tables.collections.status, "active"),
             limit: limit * 2,
@@ -47,8 +52,31 @@ export default defineWrappedResponseHandler(
                     name: t.name,
                     description: t.description,
                 })),
+                rating: {
+                    average: calculateAverage(
+                        collection.ratings.map((rating) => rating.value),
+                        1,
+                        0,
+                    ),
+                    count: collection.ratings.length,
+                },
             }))
-            .sort((a, b) => b.productCount - a.productCount)
+            .sort((a, b) => {
+                const PRODUCT_WEIGHT = 0.4;
+                const RATING_WEIGHT = 0.6;
+
+                const normalizedRatingA = a.rating.average * 20;
+                const normalizedRatingB = b.rating.average * 20;
+
+                const scoreA =
+                    a.productCount * PRODUCT_WEIGHT +
+                    normalizedRatingA * RATING_WEIGHT;
+                const scoreB =
+                    b.productCount * PRODUCT_WEIGHT +
+                    normalizedRatingB * RATING_WEIGHT;
+
+                return scoreB - scoreA;
+            })
             .slice(0, limit)
             .map((collection) => ({
                 ...collection,

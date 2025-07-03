@@ -1,7 +1,18 @@
+import { pipe } from "effect";
+
 type SuccessCode = "collections-sent";
 
 interface Schema {
     data: {
+        id: number;
+        status: "active" | "inactive" | "soon";
+        createdAt: Date;
+        activeUntil: Date | null;
+        productCount: number;
+        rating: {
+            average: number;
+            count: number;
+        };
         mainImage:
             | {
                   image: {
@@ -18,21 +29,7 @@ interface Schema {
                 createdAt: Date;
                 image: Branded.Base64;
             };
-            isPrimary: boolean;
         }[];
-        banners: {
-            image: {
-                id: number;
-                createdAt: Date;
-                image: Branded.Base64;
-            };
-            isPrimary: boolean;
-        }[];
-        id: number;
-        status: "active" | "inactive" | "soon";
-        createdAt: Date;
-        activeUntil: Date | null;
-        productCount: number;
         translations: {
             name: string;
             description: string | null;
@@ -52,6 +49,7 @@ export default defineWrappedResponseHandler(
                         productId: true,
                     },
                 },
+                ratings: { columns: { value: true } },
             },
             orderBy: desc(tables.collections.createdAt),
         });
@@ -69,87 +67,74 @@ export default defineWrappedResponseHandler(
             .from(tables.images)
             .where(inArray(tables.images.id, imagesIds));
 
+        const imagesMap = new Map(images.map((img) => [img.id, img]));
+
         const data = await Promise.all(
-            collections
-                .map((collection) => ({
-                    ...collection,
-                    banners: collection.banners.map((banner) => {
-                        const image = images.find(
-                            (img) => img.id === banner.imageId,
-                        );
+            collections.map(async (collection) => {
+                const images = collection.banners
+                    .map((banner) => {
+                        const image = imagesMap.get(banner.imageId);
+                        return image ? { ...banner, image } : null;
+                    })
+                    .filter((img) => img !== null);
+
+                const processedImages = await Promise.all(
+                    images.map(async (image) => {
+                        if (!image.image) return null;
+
+                        const processedImage = await processImage(image.image);
+
+                        return { ...image, image: processedImage };
+                    }),
+                );
+
+                const filteredImages = processedImages.filter(
+                    (banner) => banner !== null,
+                );
+
+                const translations = collection.translations.map(
+                    (translation) => ({
+                        name: translation.name,
+                        description: translation.description,
+                        locale: translation.locale,
+                    }),
+                );
+
+                const mainImage = pipe(
+                    filteredImages.find((image) => image.isPrimary),
+                    (image) => {
+                        if (!image) return undefined;
 
                         return {
-                            ...banner,
-                            image,
+                            image: image.image,
+                            isPrimary: image.isPrimary,
                         };
-                    }),
-                }))
-                .map((collection) => ({
+                    },
+                );
+
+                const restImages = filteredImages
+                    .filter((image) => !image.isPrimary)
+                    .map((image) => ({ image: image.image }));
+
+                return {
                     id: collection.id,
                     status: collection.status,
                     createdAt: collection.createdAt,
                     activeUntil: collection.activeUntil,
                     productCount: collection.products.length,
-                    translations: collection.translations.map(
-                        (translation) => ({
-                            name: translation.name,
-                            description: translation.description,
-                            locale: translation.locale,
-                        }),
-                    ),
-                    banners: collection.banners.map((banner) => ({
-                        image: banner.image,
-                        isPrimary: banner.isPrimary,
-                    })),
-                }))
-                .map(async (collection) => {
-                    const processedBanners: {
-                        image: Models.Image | undefined;
-                        isPrimary: boolean;
-                    }[] = await Promise.all(
-                        collection.banners.map(async (banner) => {
-                            if (!banner.image)
-                                return { image: undefined, isPrimary: false };
-
-                            const processedImage = await processImage(
-                                banner.image,
-                            );
-
-                            return { ...banner, image: processedImage };
-                        }),
-                    );
-
-                    return { ...collection, banners: processedBanners };
-                })
-                .map(async (promise) => {
-                    const collection = await promise;
-
-                    const filteredBanners = collection.banners.filter(
-                        (
-                            banner,
-                        ): banner is typeof banner & {
-                            image: NonNullable<typeof banner.image>;
-                        } => banner.image !== undefined,
-                    );
-
-                    return {
-                        ...collection,
-                        banners: filteredBanners,
-                    };
-                })
-                .map(async (promise) => {
-                    const collection = await promise;
-
-                    return {
-                        ...collection,
-                        mainImage: collection.banners.find(
-                            (banner) => banner.isPrimary,
+                    rating: {
+                        average: calculateAverage(
+                            collection.ratings.map((rating) => rating.value),
+                            1,
+                            0,
                         ),
-                        images: collection.banners.filter(
-                            (banner) => !banner.isPrimary,
-                        ),
-                    };
-                }),
+                        count: collection.ratings.length,
+                    },
+                    mainImage: mainImage,
+                    images: restImages,
+                    translations,
+                };
+            }),
         );
 
         return {

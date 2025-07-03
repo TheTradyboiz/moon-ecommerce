@@ -17,6 +17,7 @@ import {
     images,
     shoppingBagProducts,
     ordersProducts,
+    productsRatings,
 } from "./index";
 
 export const productStatus = pgEnum("product_status", [
@@ -54,6 +55,7 @@ export const productsRelations = relations(products, ({ many }) => ({
     categories: many(productCategories),
     shoppingBag: many(shoppingBagProducts),
     orders: many(ordersProducts),
+    ratings: many(productsRatings),
 }));
 
 // ! --------------------------------------------------------------------------------------------|>

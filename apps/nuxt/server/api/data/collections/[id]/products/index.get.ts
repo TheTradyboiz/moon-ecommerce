@@ -35,6 +35,10 @@ interface Schema {
             id: number;
             createdAt: Date;
         }[];
+        rating: {
+            average: number;
+            count: number;
+        };
     }[];
     meta: {
         totalPages: number;
@@ -90,6 +94,7 @@ export default defineWrappedResponseHandler(
                 translations: true,
                 images: true,
                 categories: { columns: { categoryId: true } },
+                ratings: { columns: { value: true } },
             },
             where: inArray(tables.products.id, productIds),
         });
@@ -189,6 +194,14 @@ export default defineWrappedResponseHandler(
                         ? await processImage(primaryImage.image, "card")
                         : undefined,
                     imageCount: processedImages.length,
+                    rating: {
+                        average: calculateAverage(
+                            product.ratings.map((rating) => rating.value),
+                            1,
+                            0,
+                        ),
+                        count: product.ratings.length,
+                    },
                 };
             }),
         );

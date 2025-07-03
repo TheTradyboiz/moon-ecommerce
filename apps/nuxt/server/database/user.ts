@@ -10,7 +10,13 @@ import {
     uniqueIndex,
     pgEnum,
 } from "drizzle-orm/pg-core";
-import { shoppingBag, orders, socketUsers } from "./index";
+import {
+    shoppingBag,
+    orders,
+    socketUsers,
+    collectionsRatings,
+    productsRatings,
+} from "./index";
 
 export const userRole = pgEnum("user_role", ["user", "admin"]);
 
@@ -36,6 +42,8 @@ export const usersRelations = relations(users, ({ many, one }) => ({
     shoppingBag: one(shoppingBag),
     orders: many(orders),
     socket: many(socketUsers),
+    collectionsRatings: many(collectionsRatings),
+    productsRatings: many(productsRatings),
 }));
 
 export const userAddresses = pgTable(

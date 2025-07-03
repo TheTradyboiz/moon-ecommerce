@@ -16,6 +16,10 @@ interface Schema {
         }[];
         mainImage: { image: Models.Image; isPrimary: boolean } | undefined;
         images: { image: Models.Image; isPrimary: boolean }[];
+        rating: {
+            average: number;
+            count: number;
+        };
     };
 }
 
@@ -34,6 +38,7 @@ export default defineWrappedResponseHandler(
                 translations: true,
                 banners: true,
                 products: { columns: { productId: true } },
+                ratings: { columns: { value: true } },
             },
             where: eq(tables.collections.id, id),
         });
@@ -60,7 +65,7 @@ export default defineWrappedResponseHandler(
                 const image = imagesMap.get(banner.imageId);
                 if (!image) return null;
 
-                const processedImage = await processImage(image, 'hero');
+                const processedImage = await processImage(image, "hero");
                 return {
                     image: processedImage,
                     isPrimary: banner.isPrimary,
@@ -93,6 +98,14 @@ export default defineWrappedResponseHandler(
                             new Date(b.image.createdAt).getTime() -
                             new Date(a.image.createdAt).getTime(),
                     ),
+                rating: {
+                    average: calculateAverage(
+                        rawCollection.ratings.map((rating) => rating.value),
+                        1,
+                        0,
+                    ),
+                    count: rawCollection.ratings.length,
+                },
             },
         };
     },

@@ -26,6 +26,10 @@ type CollectionBannerInsert = InferInsertModel<
     typeof schema.collectionsBanners
 >;
 type ProductImageInsert = InferInsertModel<typeof schema.productImages>;
+type CollectionRatingInsert = InferInsertModel<
+    typeof schema.collectionsRatings
+>;
+type ProductRatingInsert = InferInsertModel<typeof schema.productsRatings>;
 
 type Connection = NodePgDatabase<typeof schema> & { $client: string };
 type Result<T> =
@@ -557,4 +561,47 @@ export async function seed() {
                 .catch((error) => consola.error(error));
         }),
     );
+
+    const users = await safeAsync(() => db.select().from(schema.users));
+
+    if (users.status !== "success") {
+        consola.error("Could not retrieve users");
+        return;
+    }
+
+    await safeAsync(() =>
+        Promise.all([
+            db.delete(schema.collectionsRatings),
+            db.delete(schema.productsRatings),
+        ]),
+    );
+
+    await safeAsync(() =>
+        db.transaction((tx) => {
+            return Promise.all([
+                ...users.data.map((user) =>
+                    tx.insert(schema.collectionsRatings).values(
+                        collections.data.map<CollectionRatingInsert>(
+                            (collection) => ({
+                                collectionId: collection.id,
+                                userId: user.id,
+                                value: getRandomCount(1, 5),
+                            }),
+                        ),
+                    ),
+                ),
+                ...users.data.map((user) =>
+                    tx.insert(schema.productsRatings).values(
+                        products.data.map<ProductRatingInsert>((product) => ({
+                            productId: product.id,
+                            userId: user.id,
+                            value: getRandomCount(1, 5),
+                        })),
+                    ),
+                ),
+            ]);
+        }),
+    );
+
+    consola.success("Ratings inserted");
 }
