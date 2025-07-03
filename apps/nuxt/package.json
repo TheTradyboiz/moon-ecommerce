@@ -22,7 +22,7 @@
         "embla-carousel-vue": "^8.6.0",
         "lucide-vue-next": "^0.513.0",
         "mitt": "^3.0.1",
-        "nodemailer": "^7.0.3",
+        "nodemailer": "^7.0.4",
         "nuxt": "^3.17.4",
         "nuxt-auth-utils": "^0.5.20",
         "nuxt-prepare": "^2.3.1",
