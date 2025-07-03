@@ -3,12 +3,7 @@ import { z } from "zod";
 type SuccessCode = "images-sent";
 
 interface Schema {
-    meta: {
-        totalPages: number;
-        total: number;
-        page: number;
-        pageSize: number;
-    };
+    meta: Models.PaginationMeta;
     data: Models.Image[];
 }
 

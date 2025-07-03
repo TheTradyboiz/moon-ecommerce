@@ -3,21 +3,7 @@ import { z } from "zod";
 type SuccessCode = "collections-sent";
 
 interface Schema {
-    data: {
-        id: number;
-        status: "active" | "inactive" | "soon";
-        createdAt: Date;
-        productCount: string | number;
-        translations: {
-            locale: string;
-            name: string;
-            description: string | null;
-        }[];
-        rating: {
-            average: number;
-            count: number;
-        };
-    }[];
+    data: Prettify<Models.Collection & { productCount: string | number }>[];
 }
 
 const QuerySchema = z.object({
@@ -46,6 +32,7 @@ export default defineWrappedResponseHandler(
                 id: collection.id,
                 status: collection.status,
                 createdAt: collection.createdAt,
+                activeUntil: collection.activeUntil,
                 productCount: collection.products.length,
                 translations: collection.translations.map((t) => ({
                     locale: t.locale,

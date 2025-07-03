@@ -3,39 +3,12 @@ import { pipe } from "effect";
 type SuccessCode = "collections-sent";
 
 interface Schema {
-    data: {
-        id: number;
-        status: "active" | "inactive" | "soon";
-        createdAt: Date;
-        activeUntil: Date | null;
-        productCount: number;
-        rating: {
-            average: number;
-            count: number;
-        };
-        mainImage:
-            | {
-                  image: {
-                      id: number;
-                      createdAt: Date;
-                      image: Branded.Base64;
-                  };
-                  isPrimary: boolean;
-              }
-            | undefined;
-        images: {
-            image: {
-                id: number;
-                createdAt: Date;
-                image: Branded.Base64;
-            };
-        }[];
-        translations: {
-            name: string;
-            description: string | null;
-            locale: string;
-        }[];
-    }[];
+    data: Prettify<
+        Models.Collection & {
+            mainImage: { image: Models.Image; isPrimary: boolean } | undefined;
+            images: { image: Models.Image }[];
+        }
+    >[];
 }
 
 export default defineWrappedResponseHandler(

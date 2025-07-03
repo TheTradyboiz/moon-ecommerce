@@ -10,12 +10,7 @@ interface Schema {
             imageCount: number;
         }
     >[];
-    meta: {
-        totalPages: number;
-        total: number;
-        page: number;
-        pageSize: number;
-    };
+    meta: Models.PaginationMeta;
 }
 
 const Parameters = z.object({

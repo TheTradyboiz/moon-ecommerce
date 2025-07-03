@@ -22,27 +22,42 @@ declare global {
     }
 
     namespace Models {
+        type PaginationMeta = {
+            totalPages: number;
+            total: number;
+            page: number;
+            pageSize: number;
+        };
+
         type Image = Prettify<
             Omit<InferSelectModel<typeof tables.images>, "image"> & {
                 image: Branded.Base64;
             }
         >;
 
-        type Collection = InferSelectModel<typeof tables.collections>;
+        type CollectionTranslation = Pick<
+            InferSelectModel<typeof tables.collectionsTranslations>,
+            "name" | "description" | "locale"
+        >;
+        type Collection = InferSelectModel<typeof tables.collections> & {
+            translations: Models.CollectionTranslation[];
+            rating: Models.Rating;
+        };
 
         type CategoryTranslation = Pick<
             InferSelectModel<typeof tables.categoriesTranslations>,
             "name" | "description" | "locale"
         >;
+
         type Category = Prettify<
             InferSelectModel<typeof tables.categories> & {
-                translations: CategoryTranslation[];
+                translations: Models.CategoryTranslation[];
             }
         >;
 
         type LCategory = Prettify<
             InferSelectModel<typeof tables.categories> & {
-                translations: CategoryTranslation;
+                translations: Models.CategoryTranslation;
             }
         >;
 
@@ -57,17 +72,17 @@ declare global {
         >;
         type Product = Prettify<
             InferSelectModel<typeof tables.products> & {
-                categories: Category[];
-                rating: Rating;
-                translations: ProductTranslation[];
+                categories: Models.Category[];
+                rating: Models.Rating;
+                translations: Models.ProductTranslation[];
             }
         >;
         type LCategoryProduct = Prettify<
             ChangeProperties<
                 InferSelectModel<typeof tables.products> & {
-                    categories: LCategory[];
-                    rating: Rating;
-                    translations: ProductTranslation;
+                    categories: Models.LCategory[];
+                    rating: Models.Rating;
+                    translations: Models.ProductTranslation;
                     mainImage: Models.Image;
                 },
                 { fullPrice: currency; discount: currency }

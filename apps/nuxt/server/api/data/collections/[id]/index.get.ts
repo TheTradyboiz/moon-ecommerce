@@ -3,24 +3,13 @@ import { z } from "zod";
 type SuccessCode = "collection-sent";
 
 interface Schema {
-    data: {
-        id: number;
-        status: "active" | "inactive" | "soon";
-        createdAt: Date;
-        activeUntil: Date | null;
-        productCount: number;
-        translations: {
-            name: string;
-            description: string | null;
-            locale: string;
-        }[];
-        mainImage: { image: Models.Image; isPrimary: boolean } | undefined;
-        images: { image: Models.Image; isPrimary: boolean }[];
-        rating: {
-            average: number;
-            count: number;
-        };
-    };
+    data: Prettify<
+        Models.Collection & {
+            productCount: number;
+            mainImage: { image: Models.Image; isPrimary: boolean } | undefined;
+            images: { image: Models.Image }[];
+        }
+    >;
 }
 
 const Parameters = z.object({
