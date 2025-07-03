@@ -4,7 +4,7 @@ import currency from "currency.js";
 type ProductMeta =
     InternalApi["/api/data/collections/:id/products"]["get"]["meta"];
 
-type Product = ArrayType<
+type ProductResponse = ArrayType<
     InternalApi["/api/data/collections/:id/products"]["get"]["data"]
 >;
 
@@ -12,7 +12,7 @@ export default function (id: Models.Collection["id"], pageSize: number = 10) {
     const { locale } = useI18n();
 
     const productMeta = useState<ProductMeta | null>(() => null);
-    const products = useState<Product[]>(() => []);
+    const products = useState<ProductResponse[]>(() => []);
 
     const { data: collection } = useFetch(`/api/data/collections/${id}`, {
         method: "get",
@@ -67,18 +67,17 @@ export default function (id: Models.Collection["id"], pageSize: number = 10) {
         return allImages.value.slice(1);
     });
 
-    const localizedProducts = computed(() => {
+    const localizedProducts = computed<Models.LCategoryProduct[] | undefined>(() => {
         if (!products.value.length) return;
 
         return products.value
-            .map((product) => {
-                const translations = product.translations.find(
-                    (t) => t.locale === locale.value,
-                );
+            .map<Models.LCategoryProduct | undefined>((product) => {
+                const translations: Models.ProductTranslation | undefined =
+                    product.translations.find((t) => t.locale === locale.value);
 
                 if (!translations) return;
 
-                const categories = product.categories
+                const categories: Models.LCategory[] = product.categories
                     .map((category) => {
                         const translation = category.translations.find(
                             (t) => t.locale === locale.value,
@@ -88,6 +87,7 @@ export default function (id: Models.Collection["id"], pageSize: number = 10) {
 
                         return {
                             ...category,
+                            createdAt: new Date(category.createdAt),
                             translations: {
                                 name: translation.name,
                                 description: translation.description,
@@ -100,14 +100,16 @@ export default function (id: Models.Collection["id"], pageSize: number = 10) {
                 return {
                     ...product,
                     categories,
+                    translations,
+                    mainImage: {
+                        ...product.mainImage,
+                        createdAt: new Date(product.mainImage.createdAt),
+                    },
                     fullPrice: currency(product.fullPrice),
                     discount: currency(product.discount),
-                    translations: {
-                        name: translations.name,
-                        description: translations.name,
-                        locale: translations.locale,
-                    },
-                };
+                    createdAt: new Date(product.createdAt),
+                    updatedAt: new Date(product.updatedAt),
+                }
             })
             .filter((p) => p !== undefined);
     });

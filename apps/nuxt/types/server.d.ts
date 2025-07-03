@@ -1,5 +1,6 @@
 import type { ServerResponseCodes } from "~/types/server-response-codes";
 import type { InferSelectModel } from "drizzle-orm";
+import type currency from "currency.js";
 
 declare global {
     namespace ServerResponse {
@@ -28,6 +29,50 @@ declare global {
         >;
 
         type Collection = InferSelectModel<typeof tables.collections>;
+
+        type CategoryTranslation = Pick<
+            InferSelectModel<typeof tables.categoriesTranslations>,
+            "name" | "description" | "locale"
+        >;
+        type Category = Prettify<
+            InferSelectModel<typeof tables.categories> & {
+                translations: CategoryTranslation[];
+            }
+        >;
+
+        type LCategory = Prettify<
+            InferSelectModel<typeof tables.categories> & {
+                translations: CategoryTranslation;
+            }
+        >;
+
+        type Rating = {
+            average: number;
+            count: number;
+        };
+
+        type ProductTranslation = Pick<
+            InferSelectModel<typeof tables.productsTranslations>,
+            "name" | "description" | "locale" | "specs"
+        >;
+        type Product = Prettify<
+            InferSelectModel<typeof tables.products> & {
+                categories: Category[];
+                rating: Rating;
+                translations: ProductTranslation[];
+            }
+        >;
+        type LCategoryProduct = Prettify<
+            ChangeProperties<
+                InferSelectModel<typeof tables.products> & {
+                    categories: LCategory[];
+                    rating: Rating;
+                    translations: ProductTranslation;
+                    mainImage: Models.Image;
+                },
+                { fullPrice: currency; discount: currency }
+            >
+        >;
     }
 }
 

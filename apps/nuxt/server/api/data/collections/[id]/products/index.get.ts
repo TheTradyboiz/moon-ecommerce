@@ -4,42 +4,12 @@ import { pipe } from "effect";
 type SuccesscCode = "products-sent";
 
 interface Schema {
-    data: {
-        mainImage:
-            | {
-                  id: number;
-                  createdAt: Date;
-                  image: Branded.Base64;
-              }
-            | undefined;
-        imageCount: number;
-        id: number;
-        status: "active" | "soon" | "in-stock" | "out-stock";
-        createdAt: Date;
-        translations: {
-            name: string;
-            description: string | null;
-            specs: unknown;
-            locale: string;
-        }[];
-        fullPrice: string;
-        discount: string;
-        currency: string;
-        quantityInInventory: number;
-        categories: {
-            translations: {
-                name: string;
-                description: string | null;
-                locale: string;
-            }[];
-            id: number;
-            createdAt: Date;
-        }[];
-        rating: {
-            average: number;
-            count: number;
-        };
-    }[];
+    data: Prettify<
+        Models.Product & {
+            mainImage: Models.Image;
+            imageCount: number;
+        }
+    >[];
     meta: {
         totalPages: number;
         total: number;
@@ -150,22 +120,27 @@ export default defineWrappedResponseHandler(
                         (img): img is NonNullable<typeof img> => img !== null,
                     );
 
-                const processedCategories = product.categories
-                    .map((category) => categoriesMap.get(category.categoryId))
-                    .filter(
-                        (category): category is NonNullable<typeof category> =>
-                            category !== undefined,
-                    )
-                    .map((category) => ({
-                        ...category,
-                        translations: category.translations.map(
-                            (translation) => ({
-                                name: translation.name,
-                                description: translation.description,
-                                locale: translation.locale,
-                            }),
-                        ),
-                    }));
+                const processedCategories: Models.Category[] =
+                    product.categories
+                        .map((category) =>
+                            categoriesMap.get(category.categoryId),
+                        )
+                        .filter(
+                            (
+                                category,
+                            ): category is NonNullable<typeof category> =>
+                                category !== undefined,
+                        )
+                        .map((category) => ({
+                            ...category,
+                            translations: category.translations.map(
+                                (translation) => ({
+                                    name: translation.name,
+                                    description: translation.description,
+                                    locale: translation.locale,
+                                }),
+                            ),
+                        }));
 
                 const primaryImage =
                     processedImages.find((image) => image.isPrimary) ||
@@ -178,7 +153,9 @@ export default defineWrappedResponseHandler(
                 return {
                     id: product.id,
                     status: product.status,
+                    sku: product.sku,
                     createdAt: product.createdAt,
+                    updatedAt: product.updatedAt,
                     fullPrice: product.fullPrice,
                     discount: product.discount,
                     currency: product.currency,
@@ -190,9 +167,7 @@ export default defineWrappedResponseHandler(
                         locale: translation.locale,
                     })),
                     categories: processedCategories,
-                    mainImage: primaryImage
-                        ? await processImage(primaryImage.image, "card")
-                        : undefined,
+                    mainImage: await processImage(primaryImage.image, "card"),
                     imageCount: processedImages.length,
                     rating: {
                         average: calculateAverage(
@@ -202,7 +177,7 @@ export default defineWrappedResponseHandler(
                         ),
                         count: product.ratings.length,
                     },
-                };
+                } satisfies ArrayType<Schema["data"]>;
             }),
         );
 

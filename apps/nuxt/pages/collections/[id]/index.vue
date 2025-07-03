@@ -108,7 +108,7 @@
                         >
                             <div class="relative overflow-hidden">
                                 <NuxtImg
-                                    :src="$item.mainImage?.image"
+                                    :src="$item.mainImage.image"
                                     width="400"
                                     height="400"
                                     class="w-full h-64 object-cover rounded-t-lg"
@@ -123,6 +123,12 @@
                                 >
                                     {{ $item.translations.name }}
                                 </h3>
+
+                                <StarRatings
+                                    :average="$item.rating.average"
+                                    :count="$item.rating.count"
+                                />
+
                                 <div
                                     className="flex items-center justify-between"
                                 >

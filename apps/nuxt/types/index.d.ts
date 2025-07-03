@@ -103,6 +103,17 @@ declare global {
     type OnlyFirst<F, S> = F & { [Key in keyof Omit<S, keyof F>]?: never };
 
     type ArrayType<T> = T extends (infer U)[] ? U : never;
+
+    type ChangePropertyType<T extends object, K extends keyof T, NewType> = {
+        [P in keyof T]: P extends K ? NewType : T[P];
+    };
+
+    type ChangeProperties<
+        T extends object,
+        PropTypeMap extends { [K in keyof T]?: unknown },
+    > = {
+        [P in keyof T]: P extends keyof PropTypeMap ? PropTypeMap[P] : T[P];
+    };
 }
 
 export {};
