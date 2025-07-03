@@ -1,4 +1,5 @@
 import type { InternalApi } from "nitropack";
+import currency from "currency.js";
 
 type ProductMeta =
     InternalApi["/api/data/collections/:id/products"]["get"]["meta"];
@@ -66,6 +67,51 @@ export default function (id: Models.Collection["id"], pageSize: number = 10) {
         return allImages.value.slice(1);
     });
 
+    const localizedProducts = computed(() => {
+        if (!products.value.length) return;
+
+        return products.value
+            .map((product) => {
+                const translations = product.translations.find(
+                    (t) => t.locale === locale.value,
+                );
+
+                if (!translations) return;
+
+                const categories = product.categories
+                    .map((category) => {
+                        const translation = category.translations.find(
+                            (t) => t.locale === locale.value,
+                        );
+
+                        if (!translation) return;
+
+                        return {
+                            ...category,
+                            translations: {
+                                name: translation.name,
+                                description: translation.description,
+                                locale: translation.locale,
+                            },
+                        };
+                    })
+                    .filter((item) => item !== undefined);
+
+                return {
+                    ...product,
+                    categories,
+                    fullPrice: currency(product.fullPrice),
+                    discount: currency(product.discount),
+                    translations: {
+                        name: translations.name,
+                        description: translations.name,
+                        locale: translations.locale,
+                    },
+                };
+            })
+            .filter((p) => p !== undefined);
+    });
+
     function loadPage(page: number) {
         $fetch(`/api/data/collections/${id}/products`, {
             query: { page, pageSize },
@@ -95,5 +141,6 @@ export default function (id: Models.Collection["id"], pageSize: number = 10) {
         loadPage,
         productMeta,
         products,
+        localizedProducts,
     };
 }

@@ -186,7 +186,7 @@ export default defineWrappedResponseHandler(
                     })),
                     categories: processedCategories,
                     mainImage: primaryImage
-                        ? await processImage(primaryImage.image, "thumbnail")
+                        ? await processImage(primaryImage.image, "card")
                         : undefined,
                     imageCount: processedImages.length,
                 };

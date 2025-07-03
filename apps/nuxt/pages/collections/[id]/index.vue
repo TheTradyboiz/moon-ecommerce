@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Share2 } from "lucide-vue-next";
+    import { Share2, ShoppingBag } from "lucide-vue-next";
     import { z } from "zod";
 
     const { $localeRoute } = useNuxtApp();
@@ -18,8 +18,13 @@
         },
     });
 
-    const { collection, localizedData, products, productMeta, loadPage } =
-        useCollection(id);
+    const {
+        collection,
+        localizedData,
+        localizedProducts,
+        productMeta,
+        loadPage,
+    } = useCollection(id, 12);
     const breadcrumbs = useBreadcrumb();
     const injection = useInjectionKeys();
 
@@ -61,7 +66,7 @@
         <CollectionsDetailHero />
 
         <ClientOnly>
-            <section class="py-8 bg-white border-y">
+            <section class="py-8 border-y">
                 <div class="container px-4">
                     <div
                         class="flex flex-col md:flex-row justify-end items-center space-y-4 md:space-y-0"
@@ -77,20 +82,92 @@
             </section>
         </ClientOnly>
 
-        <PaginationRoot
-            :items="products"
-            index="id"
-            :meta="{
-                pageSize: productMeta?.pageSize,
-                totalPages: productMeta?.totalPages,
-            }"
-            @load-page="loadPage"
-        >
-            <template #item="{ id: productId }">
-                <div>
-                    {{ productId }}
+        <section class="py-16">
+            <div class="px-4">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-center mb-8 space-y-4 md:space-y-0"
+                >
+                    <h2 class="text-2xl font-bold">
+                        Productos de la Colección
+                    </h2>
                 </div>
-            </template>
-        </PaginationRoot>
+
+                <PaginationRoot
+                    :items="localizedProducts"
+                    index="id"
+                    :meta="{
+                        pageSize: productMeta?.pageSize,
+                        totalPages: productMeta?.totalPages,
+                    }"
+                    class="flex flex-wrap gap-6"
+                    @load-page="loadPage"
+                >
+                    <template #item="{ $item }">
+                        <Card
+                            class="grow pt-0 group cursor-pointer border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                        >
+                            <div class="relative overflow-hidden">
+                                <NuxtImg
+                                    :src="$item.mainImage?.image"
+                                    width="400"
+                                    height="400"
+                                    class="w-full h-64 object-cover rounded-t-lg"
+                                />
+
+                                <!-- TAGS HERE -->
+                            </div>
+
+                            <CardContent class="p-4">
+                                <h3
+                                    class="font-semibold mb-2 group-hover:text-purple-600 transition-colors"
+                                >
+                                    {{ $item.translations.name }}
+                                </h3>
+                                <div
+                                    className="flex items-center justify-between"
+                                >
+                                    <div
+                                        className="flex items-center space-x-2"
+                                    >
+                                        <template
+                                            v-if="$item.discount.value !== 0"
+                                        >
+                                            <span class="font-bold text-lg">
+                                                {{
+                                                    $item.fullPrice
+                                                        .multiply(
+                                                            1 -
+                                                                $item.discount
+                                                                    .value,
+                                                        )
+                                                        .format()
+                                                }}
+                                            </span>
+                                            <span
+                                                class="text-sm text-gray-500 line-through"
+                                            >
+                                                {{ $item.fullPrice.format() }}
+                                            </span>
+                                        </template>
+
+                                        <template v-else>
+                                            <span class="font-semibold text-lg">
+                                                {{ $item.fullPrice.format() }}
+                                            </span>
+                                        </template>
+                                    </div>
+                                    <Button
+                                        size="sm"
+                                        class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                                    >
+                                        <ShoppingBag class="h-3 w-3" />
+                                    </Button>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </template>
+                </PaginationRoot>
+            </div>
+        </section>
     </div>
 </template>

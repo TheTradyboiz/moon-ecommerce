@@ -2,7 +2,7 @@
     const MAX_VISIBLE = 5;
 
     interface Props {
-        items: T[];
+        items: T[] | undefined;
         index: keyof T;
         meta: {
             pageSize: MaybeRefOrGetter<number | undefined>;
@@ -23,6 +23,10 @@
         "load-page": [page: number];
     }>();
 
+    defineOptions({
+        inheritAttrs: false,
+    });
+
     const contentContainer = useTemplateRef("content:container");
     const route = useRoute();
     const router = useRouter();
@@ -41,6 +45,8 @@
     const totalPages = computed(() => toValue(props.meta.totalPages));
 
     const itemsToRender = computed(() => {
+        if (!props.items) return;
+
         return props.items.slice(
             (currentPage.value - 1) * (pageSize.value || 10),
             (currentPage.value - 1) * (pageSize.value || 10) +
@@ -199,10 +205,10 @@
 </script>
 
 <template>
-    <section>
+    <section class="w-full">
         <div
             ref="content:container"
-            class="relative transition-all duration-300"
+            class="relative transition-all duration-300 w-full"
         >
             <div v-if="loading" class="py-4 flex justify-center">
                 <div
@@ -210,7 +216,7 @@
                 />
             </div>
 
-            <div :class="{ 'opacity-50': loading }">
+            <div v-if="itemsToRender" v-bind="$attrs" class="w-full">
                 <template
                     v-for="(item, __index) in itemsToRender"
                     :key="item[index]"
@@ -223,7 +229,11 @@
             </div>
         </div>
 
-        <Pagination :items-per-page="pageSize || 10" class="mt-6">
+        <Pagination
+            v-if="totalPages && totalPages > 1"
+            :items-per-page="pageSize || 10"
+            class="mt-6"
+        >
             <PaginationContent>
                 <PaginationPrevious
                     :disabled="!hasPrevious || loading"
