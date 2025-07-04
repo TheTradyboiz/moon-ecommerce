@@ -65,22 +65,20 @@
 
         <CollectionsDetailHero />
 
-        <ClientOnly>
-            <section class="py-8 border-y">
-                <div class="container px-4">
-                    <div
-                        class="flex flex-col md:flex-row justify-end items-center space-y-4 md:space-y-0"
-                    >
-                        <div class="flex items-center space-x-2">
-                            <Button variant="outline" @click="handleShare">
-                                <Share2 class="mr-2 h-4 w-4" />
-                                Compartir
-                            </Button>
-                        </div>
+        <section class="py-8 border-y">
+            <div class="container px-4">
+                <div
+                    class="flex flex-col md:flex-row justify-end items-center space-y-4 md:space-y-0"
+                >
+                    <div class="flex items-center space-x-2">
+                        <Button variant="outline" @click="handleShare">
+                            <Share2 class="mr-2 h-4 w-4" />
+                            Compartir
+                        </Button>
                     </div>
                 </div>
-            </section>
-        </ClientOnly>
+            </div>
+        </section>
 
         <section class="py-16">
             <div class="px-4">

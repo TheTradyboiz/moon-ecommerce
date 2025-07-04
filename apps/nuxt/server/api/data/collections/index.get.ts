@@ -7,6 +7,7 @@ interface Schema {
         Models.Collection.Base & {
             mainImage: { image: Models.Image; isPrimary: boolean } | undefined;
             images: { image: Models.Image }[];
+            productCount: number;
         }
     >[];
 }

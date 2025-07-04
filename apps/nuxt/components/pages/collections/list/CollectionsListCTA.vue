@@ -1,5 +1,7 @@
 <script setup lang="ts">
     import { ShoppingBag } from "lucide-vue-next";
+
+    const { t } = useI18n({ useScope: "local" });
 </script>
 
 <template>
@@ -9,12 +11,10 @@
         <div class="container mx-auto px-4 text-center">
             <div class="max-w-3xl mx-auto space-y-6">
                 <h2 class="text-3xl md:text-4xl font-bold text-white">
-                    ¿No encuentras lo que buscas?
+                    {{ t("title") }}
                 </h2>
                 <p class="text-purple-100 text-lg">
-                    Nuestro equipo de curadores está constantemente creando
-                    nuevas colecciones. Suscríbete para ser el primero en
-                    descubrir las próximas experiencias únicas.
+                    {{ t("description") }}
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
                     <Button
@@ -24,7 +24,7 @@
                     >
                         <NuxtLink>
                             <ShoppingBag class="mr-2 h-4 w-4" />
-                            Explorar Todos los Productos
+                            {{ t("button.explore_all_products") }}
                         </NuxtLink>
                     </Button>
                 </div>
@@ -32,3 +32,17 @@
         </div>
     </section>
 </template>
+
+<i18n lang="yaml">
+es-ES:
+    title: "¿No encuentras lo que buscas?"
+    description: "Nuestro equipo de curadores está constantemente creando nuevas colecciones. Suscríbete para ser el primero en descubrir las próximas experiencias únicas."
+    button:
+        explore_all_products: "Explorar Todos los Productos"
+
+en-US:
+    title: "Can't find what you're looking for?"
+    description: "Our team of curators is constantly creating new collections. Subscribe to be the first to discover upcoming unique experiences."
+    button:
+        explore_all_products: "Explore All Products"
+</i18n>

@@ -4,7 +4,7 @@ const componentRegistry = Object.fromEntries(
         const name = path.split("/").pop()?.replace(".vue", "") || "";
         return [name, loader];
     }),
-) as Record<string, Modal.ComponentLoader>;
+) as Record<string, () => Promise<{ default: Component }>>;
 
 export class TabsManager {
     #tabs: Ref<Components.TabManager.TabDefinition[]>;

@@ -1,4 +1,10 @@
 <script setup lang="ts">
+    /**
+     * TODO
+     * Add loading state
+     *
+     */
+
     import { Plus } from "lucide-vue-next";
     import { MasonryInfiniteGrid } from "@egjs/vue3-infinitegrid";
 
@@ -172,7 +178,7 @@
                                             '~/components/admin/models/images/ImagesManageModal.vue'
                                         ),
                                     props: {
-                                        image: item
+                                        image: item,
                                     },
                                 });
 
