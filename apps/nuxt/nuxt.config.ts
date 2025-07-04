@@ -73,6 +73,9 @@ export default defineNuxtConfig({
         experimental: {
             websocket: true,
         },
+        $production: {
+            baseURL: process.env.BASE_URL,
+        },
     },
     runtimeConfig: {
         gmailUser: process.env.GMAIL_USER,

@@ -24,6 +24,8 @@ ENV NODE_ENV=production
 
 RUN yarn add dotenv
 
+EXPOSE 3000
+
 CMD [ "node", "-r", "dotenv/config", ".output/server/index.mjs" ]
 
 
