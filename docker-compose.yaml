@@ -1,0 +1,53 @@
+services:
+    db:
+        image: postgres:latest
+        restart: always
+        environment:
+            POSTGRES_DB: postgres
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+        volumes:
+            - db_data:/var/lib/postgresql/data
+        ports:
+            - "5000:5432"
+        networks:
+            - db_network
+
+    # + Reason: drizzle-kit studio seems to be a better
+    # +     alternative than just using a whole image
+
+    # pgadmin:
+    #     image: elestio/pgadmin
+    #     restart: always
+    #     environment:
+    #         PGADMIN_DEFAULT_EMAIL: admin@email.com
+    #         PGADMIN_DEFAULT_PASSWORD: root
+    #         PGADMIN_LISTEN_PORT: 8080
+    #     depends_on:
+    #         - db
+    #     volumes:
+    #         - pgadmin_servers:/pgadmin4/servers.json
+    #     ports:
+    #         - "8080:8080"
+    #     networks:
+    #         - db_network
+
+    nuxt:
+        build:
+            context: ./apps/nuxt
+            dockerfile: Dockerfile
+        depends_on:
+            - db
+        ports:
+            - "3000:3000"
+            - "4983:4983"
+        networks:
+            - db_network
+
+volumes:
+    db_data:
+    # pgadmin_servers:
+
+networks:
+    db_network:
+        driver: bridge
