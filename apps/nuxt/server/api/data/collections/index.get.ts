@@ -16,19 +16,7 @@ interface Schema {
 
 export default defineWrappedResponseHandler(
     async (): ServerResponse.Async<SuccessCode, Schema> => {
-        const collections = await useDrizzle().query.collections.findMany({
-            with: {
-                translations: true,
-                banners: true,
-                products: {
-                    columns: {
-                        productId: true,
-                    },
-                },
-                ratings: { columns: { value: true } },
-            },
-            orderBy: desc(tables.collections.createdAt),
-        });
+        const collections = await Collections.getAll();
 
         const imagesIds = Array.from(
             new Set(
@@ -38,10 +26,7 @@ export default defineWrappedResponseHandler(
             ),
         );
 
-        const images = await useDrizzle()
-            .select()
-            .from(tables.images)
-            .where(inArray(tables.images.id, imagesIds));
+        const images = await Images.getInArray(imagesIds);
 
         const imagesMap = new Map(images.map((img) => [img.id, img]));
 

@@ -17,17 +17,7 @@ export default defineWrappedResponseHandler(
         const query = getQuery(event);
         const { count: limit } = QuerySchema.parse(query);
 
-        const collections = await useDrizzle().query.collections.findMany({
-            with: {
-                translations: true,
-                products: {
-                    columns: { productId: true },
-                },
-                ratings: { columns: { value: true } },
-            },
-            where: eq(tables.collections.status, "active"),
-            limit: limit * 2,
-        });
+        const collections = await Collections.getPopulars({ limit: limit * 2 });
 
         const data = collections
             .map((collection) => ({

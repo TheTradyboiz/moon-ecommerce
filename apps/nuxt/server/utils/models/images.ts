@@ -9,6 +9,13 @@ export const Images = {
             .limit(1);
     },
 
+    getInArray(ids: Models.Image.Select["id"][]) {
+        return useDrizzle()
+            .select()
+            .from(tables.images)
+            .where(inArray(tables.images.id, ids));
+    },
+
     getCount() {
         return useDrizzle().select({ count: count() }).from(tables.images);
     },

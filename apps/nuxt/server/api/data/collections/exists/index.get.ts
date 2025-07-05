@@ -15,11 +15,7 @@ export default defineWrappedResponseHandler(
         const query = getQuery(event);
         const { id } = QuerySchema.parse(query);
 
-        const [collection] = await useDrizzle()
-            .select()
-            .from(tables.collections)
-            .where(eq(tables.collections.id, id))
-            .limit(1);
+        const [collection] = await Collections.exists({ id });
 
         if (!collection)
             throw createError({

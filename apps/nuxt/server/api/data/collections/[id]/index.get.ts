@@ -24,15 +24,7 @@ export default defineWrappedResponseHandler(
 
         const { id } = Parameters.parse(params);
 
-        const rawCollection = await useDrizzle().query.collections.findFirst({
-            with: {
-                translations: true,
-                banners: true,
-                products: { columns: { productId: true } },
-                ratings: { columns: { value: true } },
-            },
-            where: eq(tables.collections.id, id),
-        });
+        const rawCollection = await Collections.get({ id });
 
         if (!rawCollection)
             throw createError({
@@ -44,10 +36,7 @@ export default defineWrappedResponseHandler(
             new Set(rawCollection.banners.map((banner) => banner.imageId)),
         );
 
-        const images = await useDrizzle()
-            .select()
-            .from(tables.images)
-            .where(inArray(tables.images.id, imagesIds));
+        const images = await Images.getInArray(imagesIds);
 
         const imagesMap = new Map(images.map((image) => [image.id, image]));
 
