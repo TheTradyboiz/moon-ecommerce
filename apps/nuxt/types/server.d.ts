@@ -1,5 +1,5 @@
 import type { ServerResponseCodes } from "~/types/server-response-codes";
-import type { InferSelectModel } from "drizzle-orm";
+import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
 import type currency from "currency.js";
 
 declare global {
@@ -98,6 +98,10 @@ declare global {
                     translations: Models.Product.Translation[];
                 }
             >;
+        }
+
+        namespace ShoppingBag {
+            type Insert = InferInsertModel<typeof tables.shoppingBag>;
         }
     }
 }

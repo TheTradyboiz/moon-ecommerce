@@ -40,6 +40,8 @@ export default defineWrappedResponseHandler(
                 statusMessage: "incorrect_password_error",
             });
 
+        await ShoppingBag.getOrCreate({ userId: user.id });
+
         await setUserSession(event, {
             user: {
                 id: user.id,

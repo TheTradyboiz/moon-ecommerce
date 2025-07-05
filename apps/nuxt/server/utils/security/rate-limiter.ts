@@ -1,6 +1,6 @@
 import { RateLimiterMemory } from "rate-limiter-flexible";
 
-type RateLimiterAction = "register" | "login" | "email:sent";
+type RateLimiterAction = "register" | "login" | "email:sent" | "healthcheck";
 
 interface RateLimitConfig {
     points: number;
@@ -13,6 +13,7 @@ const rateLimitConfigs: Record<RateLimiterAction, RateLimitConfig> = {
     register: { points: 5, duration: 60 * 60 },
     login: { points: 10, duration: 60 * 15 },
     "email:sent": { points: 10, duration: 60 * 60 },
+    healthcheck: { points: 5, duration: 60 * 60 },
 } as const;
 
 const limiters: Record<RateLimiterAction, RateLimiterMemory> =

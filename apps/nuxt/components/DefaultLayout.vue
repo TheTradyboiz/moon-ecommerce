@@ -4,7 +4,7 @@
 
     const { safeT } = useSafeTranslation();
 
-    const title = computed(() => safeT(route.meta.title, "fallback"));
+    const title = computed(() => safeT(route.meta.title));
 </script>
 
 <template>
