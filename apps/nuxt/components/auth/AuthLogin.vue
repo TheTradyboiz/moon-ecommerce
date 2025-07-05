@@ -1,12 +1,10 @@
 <script setup lang="ts">
-    // TODO: i18n
-
     import { ServerResponseCodes } from "~/types/server-response-codes";
     import { useForm } from "vee-validate";
     import type { H3Error } from "h3";
 
     const { t } = useI18n();
-    const { open } = useModal();
+    const modal = useModal();
 
     const { fetch } = useUserSession();
 
@@ -27,7 +25,7 @@
             .then((response) => {
                 if (response.code === "user-logged") {
                     toast.success("User logged");
-                    open.value = false;
+                    modal.open.value = false;
                     fetch();
                 }
             })
@@ -80,11 +78,13 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="email">
                 <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{{
+                        $t("auth.register.fields.email.label")
+                    }}</FormLabel>
                     <FormControl>
                         <Input
                             type="email"
-                            placeholder="JohnDoe@example.com"
+                            placeholder="JohnDoe@****.com"
                             autocomplete="email"
                             v-bind="componentField"
                         />
@@ -97,7 +97,9 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="password">
                 <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>{{
+                        $t("auth.register.fields.password.label")
+                    }}</FormLabel>
                     <FormControl>
                         <Input
                             type="password"

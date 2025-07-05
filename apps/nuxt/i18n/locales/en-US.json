@@ -131,6 +131,12 @@
                 }
             }
         },
+        "login": {
+            "slogan": {
+                "title": "Login Information",
+                "description": "Follow the steps to access your account"
+            }
+        },
         "misc": {
             "logout": "Logout"
         }
@@ -171,6 +177,18 @@
             "delete": {
                 "success": {
                     "image_deleted": "Image was deleted succesfully"
+                }
+            }
+        },
+        "shopping_bag": {
+            "add_product": {
+                "added": {
+                    "title": "Product added to the cart",
+                    "description": "The product has been successfully added"
+                },
+                "updated": {
+                    "title": "Quantity updated",
+                    "description": "The quantity of the product in the cart has been modified"
                 }
             }
         }

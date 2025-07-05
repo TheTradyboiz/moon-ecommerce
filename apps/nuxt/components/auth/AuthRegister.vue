@@ -157,7 +157,7 @@
                     <FormControl>
                         <Input
                             type="text"
-                            placeholder="johndoe@example.com"
+                            placeholder="johndoe@****.com"
                             autocomplete="email"
                             v-bind="componentField"
                         />

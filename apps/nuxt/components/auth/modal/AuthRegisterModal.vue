@@ -1,11 +1,3 @@
-<script setup lang="ts">
-    const emit = defineEmits(["ready"]);
-
-    onMounted(() => {
-        emit("ready");
-    });
-</script>
-
 <template>
     <SheetContent>
         <SheetHeader>

@@ -1,9 +1,14 @@
 <script setup lang="ts">
     import { Minus, Plus } from "lucide-vue-next";
+    // import { ServerResponseCodes } from "~/types/server-response-codes";
+    import type { H3Error } from "h3";
 
     interface Props {
         product: Models.Product.LocalizedCardProduct;
     }
+
+    const { t } = useI18n();
+    const { $eventBus } = useNuxtApp();
 
     const props = defineProps<Props>();
 
@@ -16,7 +21,7 @@
             .multiply(quantity.value);
     });
 
-    const loading = ref(false);
+    const { loading } = useLoading();
 
     function increment() {
         quantity.value++;
@@ -29,6 +34,55 @@
 
     function addToCart() {
         loading.value = true;
+
+        $fetch("/api/data/shopping-bag/add-product", {
+            method: "POST",
+            body: {
+                productId: props.product.id,
+                quantity: quantity.value,
+            },
+        })
+            .then((response) => {
+                // TODO: handle both cases
+
+                if (response.code === "product-added") {
+                    toast.success(
+                        t("models.shopping_bag.add_product.added.title"),
+                        {
+                            description: t(
+                                "models.shopping_bag.add_product.added.description",
+                            ),
+                            position: "top-left",
+                        },
+                    );
+
+                    $eventBus.emit("shopping-bag:product-count:refresh");
+
+                    return;
+                }
+
+                if (response.code === "product-updated") {
+                    toast.warning(
+                        t("models.shopping_bag.add_product.updated.title"),
+                        {
+                            description: t(
+                                "models.shopping_bag.add_product.updated.description",
+                            ),
+                            position: "top-left",
+                        },
+                    );
+                    return;
+                }
+            })
+            .catch((error: H3Error) => {
+                // const { ErrorCode } = ServerResponseCodes;
+
+                switch (error.statusMessage) {
+                    default:
+                        console.error(error);
+                }
+            })
+            .finally(() => (loading.value = false));
     }
 </script>
 
@@ -174,8 +228,15 @@
                     :disabled="loading"
                     class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 h-12 transition-colors dark:text-white"
                     @click="addToCart"
-                    >Agregar al carrito</Button
                 >
+                    <template v-if="loading">
+                        <div
+                            class="animate-spin rounded-full size-4 border-b-2 border-white mr-2"
+                        />
+                    </template>
+
+                    Agregar al carrito
+                </Button>
                 <DialogClose as-child>
                     <Button variant="outline" class="sm:w-auto h-12">
                         Continuar Viendo

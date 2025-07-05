@@ -133,6 +133,12 @@
                 }
             }
         },
+        "login": {
+            "slogan": {
+                "title": "Informacion de Inicio de Sesion",
+                "description": "Sigue los pasos para acceder a tu cuenta"
+            }
+        },
         "misc": {
             "logout": "Cerrar Sesion"
         }
@@ -173,6 +179,18 @@
             "delete": {
                 "success": {
                     "image_deleted": "La Imagen ha sido borrada correctamente"
+                }
+            }
+        },
+        "shopping_bag": {
+            "add_product": {
+                "added": {
+                    "title": "Producto agregado al carrito",
+                    "description": "El producto ha sido añadido exitosamente"
+                },
+                "updated": {
+                    "title": "Cantidad actualizada",
+                    "description": "La cantidad del producto en el carrito ha sido modificada"
                 }
             }
         }

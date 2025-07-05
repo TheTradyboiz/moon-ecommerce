@@ -1,5 +1,6 @@
 <script setup lang="ts">
     // TODO: when clicked it should redirect to /shopping-bag
+    // TODO: this looks really bad
 
     import { ShoppingBag } from "lucide-vue-next";
 

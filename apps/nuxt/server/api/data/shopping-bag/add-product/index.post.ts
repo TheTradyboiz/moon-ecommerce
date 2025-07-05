@@ -4,8 +4,8 @@ import z from "zod";
 type SuccessCode = "product-added" | "product-updated";
 
 const BodySchema = z.object({
-    productId: z.number(),
-    quantity: z.number().optional().default(1),
+    productId: z.coerce.number(),
+    quantity: z.coerce.number().optional().default(1),
 });
 
 export default defineWrappedResponseHandler(

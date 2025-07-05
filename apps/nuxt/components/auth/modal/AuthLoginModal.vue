@@ -1,21 +1,10 @@
-<script setup lang="ts">
-    const emit = defineEmits(["ready"]);
-
-    onMounted(() => {
-        emit("ready");
-    });
-</script>
-
 <template>
     <SheetContent>
         <SheetHeader>
-            <SheetTitle>Login</SheetTitle>
-            <SheetDescription
-                >Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                Quisquam ducimus nisi dolorum cum quidem corrupti laboriosam
-                iste inventore adipisci aut, dolor modi provident enim minus?
-                Delectus ratione cum maxime in?</SheetDescription
-            >
+            <SheetTitle>{{ $t("auth.login.slogan.title") }}</SheetTitle>
+            <SheetDescription>
+                {{ $t("auth.login.slogan.description") }}
+            </SheetDescription>
         </SheetHeader>
         <div class="px-4 space-y-6">
             <LazyAuthLogin hydrate-on-interaction />
