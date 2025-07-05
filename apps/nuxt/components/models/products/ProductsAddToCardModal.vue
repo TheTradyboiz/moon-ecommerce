@@ -1,18 +1,19 @@
 <script setup lang="ts">
     import { Minus, Plus } from "lucide-vue-next";
-    // import { ServerResponseCodes } from "~/types/server-response-codes";
+    import { ServerResponseCodes } from "~/types/server-response-codes";
     import type { H3Error } from "h3";
 
     interface Props {
         product: Models.Product.LocalizedCardProduct;
     }
 
-    const { t } = useI18n();
-    const { $eventBus } = useNuxtApp();
-
     const props = defineProps<Props>();
 
+    const { t } = useI18n();
+    const { $eventBus } = useNuxtApp();
     const { features } = useHomeFeatures();
+    const { loading } = useLoading();
+    const modal = useModal();
 
     const quantity = ref<number>(1);
     const total = computed(() => {
@@ -20,8 +21,6 @@
             .multiply(1 - props.product.discount.value)
             .multiply(quantity.value);
     });
-
-    const { loading } = useLoading();
 
     function increment() {
         quantity.value++;
@@ -43,7 +42,7 @@
             },
         })
             .then((response) => {
-                // TODO: handle both cases
+                modal.open.value = false;
 
                 if (response.code === "product-added") {
                     toast.success(
@@ -52,7 +51,6 @@
                             description: t(
                                 "models.shopping_bag.add_product.added.description",
                             ),
-                            position: "top-left",
                         },
                     );
 
@@ -68,16 +66,20 @@
                             description: t(
                                 "models.shopping_bag.add_product.updated.description",
                             ),
-                            position: "top-left",
                         },
                     );
+
                     return;
                 }
             })
             .catch((error: H3Error) => {
-                // const { ErrorCode } = ServerResponseCodes;
+                const { ErrorCode } = ServerResponseCodes;
 
                 switch (error.statusMessage) {
+                    case ErrorCode.UnAuthorized: {
+                        break;
+                    }
+
                     default:
                         console.error(error);
                 }

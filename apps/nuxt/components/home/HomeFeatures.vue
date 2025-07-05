@@ -1,6 +1,4 @@
 <script setup lang="ts">
-    const { t } = useI18n({ useScope: "local" });
-
     const { features } = useHomeFeatures();
 </script>
 
@@ -25,10 +23,10 @@
                             />
                         </div>
                         <h3 class="font-semibold mb-2">
-                            {{ t(feature.title) }}
+                            {{ $t(feature.title) }}
                         </h3>
                         <p class="text-gray-600 text-sm dark:text-gray-400">
-                            {{ t(feature.description) }}
+                            {{ $t(feature.description) }}
                         </p>
                     </CardContent>
                 </Card>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
     // TODO: when clicked it should redirect to /shopping-bag
-    // TODO: this looks really bad
 
     import { ShoppingBag } from "lucide-vue-next";
 
@@ -14,6 +13,14 @@
         },
     );
 
+    const formattedCount = computed(() => {
+        if (!data.value) return;
+
+        if (data.value.data.count > 99) return "99+";
+
+        return data.value.data.count.toString();
+    });
+
     onMounted(() => {
         $eventBus.on("shopping-bag:product-count:refresh", () => refresh());
     });
@@ -21,13 +28,13 @@
 
 <template>
     <Button variant="outline" size="icon" class="relative">
-        <ShoppingBag />
+        <ShoppingBag class="size-4" />
 
         <div
-            v-if="data && data.data.count !== 0"
-            class="absolute -top-2 -right-2 bg-green-500 text-white text-xs"
+            v-if="data && data.data.count !== 0 && formattedCount"
+            class="absolute -top-2 -right-2 bg-green-500 text-white text-xs rounded-full size-5 flex items-center justify-center font-medium"
         >
-            {{ data.data.count }}
+            {{ formattedCount }}
         </div>
     </Button>
 </template>
