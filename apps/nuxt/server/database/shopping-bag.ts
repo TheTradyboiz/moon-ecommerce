@@ -24,10 +24,6 @@ export const shoppingBag = pgTable(
         createdAt: timestamp("created_at", { withTimezone: true })
             .defaultNow()
             .notNull(),
-        updatedAt: timestamp("updated_at", { withTimezone: true })
-            .defaultNow()
-            .$onUpdateFn(() => new Date())
-            .notNull(),
     },
     (table) => [uniqueIndex("shopping_bag_unique_user_id").on(table.userId)],
 );
@@ -61,6 +57,10 @@ export const shoppingBagProducts = pgTable(
         quantity: integer("quantity").notNull().default(1),
         createdAt: timestamp("created_at", { withTimezone: true })
             .defaultNow()
+            .notNull(),
+        updatedAt: timestamp("updated_at", { withTimezone: true })
+            .defaultNow()
+            .$onUpdateFn(() => new Date())
             .notNull(),
     },
     (table) => [
