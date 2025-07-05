@@ -1,16 +1,16 @@
 <script setup lang="ts">
     interface Props {
-        images: MaybeRefOrGetter<Models.Image[] | undefined>;
+        images: MaybeRefOrGetter<Models.Image.Base[] | undefined>;
     }
 
     const props = defineProps<Props>();
     const imageList = computed(() => toValue(props.images));
     const selectedImage = useState<{
-        image: Models.Image | undefined;
+        image: Models.Image.Base | undefined;
         index: number;
     }>(() => ({ image: imageList.value?.at(0), index: 0 }));
 
-    function selectImage(image: Models.Image, index: number) {
+    function selectImage(image: Models.Image.Base, index: number) {
         selectedImage.value = { image, index };
     }
 </script>

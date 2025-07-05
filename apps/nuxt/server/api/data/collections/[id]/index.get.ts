@@ -6,8 +6,10 @@ interface Schema {
     data: Prettify<
         Models.Collection.Base & {
             productCount: number;
-            mainImage: { image: Models.Image; isPrimary: boolean } | undefined;
-            images: { image: Models.Image }[];
+            mainImage:
+                | { image: Models.Image.Base; isPrimary: boolean }
+                | undefined;
+            images: { image: Models.Image.Base }[];
         }
     >;
 }

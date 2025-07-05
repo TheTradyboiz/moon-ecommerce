@@ -6,7 +6,7 @@ type SuccesscCode = "products-sent";
 interface Schema {
     data: Prettify<
         Models.Product.Base & {
-            mainImage: Models.Image;
+            mainImage: Models.Image.Base;
             imageCount: number;
         }
     >[];

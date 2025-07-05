@@ -1,7 +1,7 @@
 declare global {
     namespace EventBus {
         type Events = {
-            "images:deleted": { id: Models.Image["id"] };
+            "images:deleted": { id: Models.Image.Base["id"] };
             "images:refresh";
         };
     }

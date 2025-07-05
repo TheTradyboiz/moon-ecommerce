@@ -8,7 +8,7 @@ function packImage(
     source: Image,
     buffer: Buffer<ArrayBufferLike>,
     mimeType: string,
-): Models.Image {
+): Models.Image.Base {
     const base64Image = `data:image/${mimeType};base64,${buffer.toString(
         "base64",
     )}`;
@@ -22,7 +22,7 @@ function packImage(
 export default async function (
     image: Image,
     preset: ImagePreset = "normal",
-): Promise<Models.Image> {
+): Promise<Models.Image.Base> {
     switch (preset) {
         case "thumbnail": {
             const processedImage = await sharp(image.image)

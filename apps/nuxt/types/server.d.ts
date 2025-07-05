@@ -29,11 +29,15 @@ declare global {
             pageSize: number;
         };
 
-        type Image = Prettify<
-            Omit<InferSelectModel<typeof tables.images>, "image"> & {
-                image: Branded.Base64;
-            }
-        >;
+        namespace Image {
+            type Insert = InferInsertModel<typeof tables.images>;
+
+            type Select = InferSelectModel<typeof tables.images>;
+
+            type Base = Prettify<
+                ChangeProperties<Models.Image.Select, { image: Branded.Base64 }>
+            >;
+        }
 
         type Rating = {
             average: number;
@@ -59,7 +63,7 @@ declare global {
                         categories: Models.Category.Localized[];
                         rating: Models.Rating;
                         translations: Models.Product.Translation;
-                        mainImage: Models.Image;
+                        mainImage: Models.Image.Base;
                     },
                     { fullPrice: currency; discount: currency }
                 >

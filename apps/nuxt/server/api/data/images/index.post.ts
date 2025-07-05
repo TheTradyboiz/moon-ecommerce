@@ -47,10 +47,9 @@ export default defineWrappedResponseHandler(
             ),
         );
 
-        const images = await useDrizzle()
-            .insert(tables.images)
-            .values(processedImages.map((img) => ({ image: img })))
-            .returning();
+        const images = await Images.insert(
+            processedImages.map((img) => ({ image: img })),
+        );
 
         if (!images.length)
             throw createError({

@@ -20,11 +20,7 @@ export default defineWrappedResponseHandler(
         const query = getQuery(event);
         const { id } = QuerySchema.parse(query);
 
-        const [existingImage] = await useDrizzle()
-            .select()
-            .from(tables.images)
-            .where(eq(tables.images.id, id))
-            .limit(1);
+        const [existingImage] = await Images.getById({ id });
 
         if (!existingImage)
             throw createError({
@@ -60,8 +56,7 @@ export default defineWrappedResponseHandler(
 
         await useDrizzle()
             .delete(tables.images)
-            .where(eq(tables.images.id, id))
-            .returning();
+            .where(eq(tables.images.id, id));
 
         return {
             code: "image-deleted",

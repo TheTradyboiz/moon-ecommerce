@@ -33,10 +33,10 @@ export default function (
         return translation;
     });
 
-    const allImages = computed<Models.Image[] | undefined>(() => {
+    const allImages = computed<Models.Image.Base[] | undefined>(() => {
         if (!collection.value) return;
 
-        const imageList: Models.Image[] = [];
+        const imageList: Models.Image.Base[] = [];
 
         if (collection.value.data.mainImage?.image) {
             const { id, image, createdAt } =
@@ -62,10 +62,10 @@ export default function (
         return imageList;
     });
 
-    const mainImage = computed<Models.Image | undefined>(
+    const mainImage = computed<Models.Image.Base | undefined>(
         () => allImages.value?.[0],
     );
-    const images = computed<Models.Image[] | undefined>(() => {
+    const images = computed<Models.Image.Base[] | undefined>(() => {
         if (!allImages.value) return;
         return allImages.value.slice(1);
     });

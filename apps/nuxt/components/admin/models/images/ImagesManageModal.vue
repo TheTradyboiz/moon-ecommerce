@@ -2,7 +2,7 @@
     import { X, Trash } from "lucide-vue-next";
 
     interface Props {
-        image: Models.Image;
+        image: Models.Image.Base;
     }
 
     defineProps<Props>();
@@ -11,7 +11,7 @@
     const { t } = useI18n();
     const { open } = useModal();
 
-    function deleteImage(id: Models.Image["id"]) {
+    function deleteImage(id: Models.Image.Base["id"]) {
         $fetch("/api/data/images", {
             method: "DELETE",
             query: {

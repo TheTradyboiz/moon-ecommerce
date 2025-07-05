@@ -4,7 +4,7 @@ type SuccessCode = "images-sent";
 
 interface Schema {
     meta: Models.PaginationMeta;
-    data: Models.Image[];
+    data: Models.Image.Base[];
 }
 
 const QuerySchema = z.object({
@@ -18,7 +18,7 @@ export default defineWrappedResponseHandler(
         const { page, pageSize } = QuerySchema.parse(query);
 
         const [[totalResult], images] = await Promise.all([
-            useDrizzle().select({ count: count() }).from(tables.images),
+            Images.getCount(),
             useDrizzle()
                 .select()
                 .from(tables.images)
