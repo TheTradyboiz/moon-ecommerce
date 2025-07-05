@@ -3,8 +3,11 @@
         images: MaybeRefOrGetter<Models.Image.Base[] | undefined>;
     }
 
+    const { t } = useI18n({ useScope: "local" });
     const props = defineProps<Props>();
+
     const imageList = computed(() => toValue(props.images));
+
     const selectedImage = useState<{
         image: Models.Image.Base | undefined;
         index: number;
@@ -16,15 +19,17 @@
 </script>
 
 <template>
-    <DialogContent class="max-w-[80dvw] sm:max-w-[65dvw] w-full max-h-[90vh] p-0 flex flex-col">
+    <DialogContent
+        class="max-w-[80dvw] sm:max-w-[65dvw] w-full max-h-[90vh] p-0 flex flex-col"
+    >
         <DialogHeader class="px-6 py-4 border-b flex-shrink-0">
-            <DialogTitle class="text-xl font-semibold"
-                >Galería de Imágenes</DialogTitle
-            >
+            <DialogTitle class="text-xl font-semibold">{{
+                t("title")
+            }}</DialogTitle>
         </DialogHeader>
 
         <div class="flex flex-1 min-h-0">
-            <div class=" border-r bg-muted/20 flex flex-col">
+            <div class="border-r bg-muted/20 flex flex-col">
                 <div class="flex-1 p-4 overflow-y-scroll space-y-3">
                     <div
                         v-for="(image, index) in imageList"
@@ -54,10 +59,16 @@
                     </div>
                 </div>
 
-                <div class="p-4 border-t flex-shrink-0 flex items-center justify-between">
+                <div
+                    class="p-4 border-t flex-shrink-0 flex items-center justify-between"
+                >
                     <p class="text-sm text-muted-foreground">
-                        Imagen {{ selectedImage.index + 1 }} de
-                        {{ imageList?.length }}
+                        {{
+                            t("image_of", {
+                                image: selectedImage.index + 1,
+                                of: imageList?.length,
+                            })
+                        }}
                     </p>
 
                     <div class="flex space-x-2">
@@ -85,3 +96,12 @@
     }
 </style>
 
+<i18n lang="yaml">
+en-US:
+    title: "Image Gallery"
+    image_of: "Image {image} of {of}"
+
+es-ES:
+    title: "Galeria de Imagenes"
+    image_of: "Imagen {image} of {of}"
+</i18n>

@@ -42,6 +42,7 @@
                             import(
                                 "~/components/auth/modal/AuthLoginModal.vue"
                             ),
+                        key: "auth:login",
                     });
                 }
             })

@@ -33,7 +33,7 @@ export default defineNuxtConfig({
     ],
     i18n: {
         baseUrl: process.env.BASE_URL,
-        skipSettingLocaleOnNavigate: true,
+        skipSettingLocaleOnNavigate: false,
         detectBrowserLanguage: {
             useCookie: true,
             redirectOn: "no prefix",

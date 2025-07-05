@@ -66,6 +66,7 @@
                                 import(
                                     "~/components/auth/modal/AuthRegisterModal.vue"
                                 ),
+                            key: "auth:register",
                         });
                         modal.open.value = true;
                     },
@@ -79,6 +80,7 @@
                                 import(
                                     "~/components/auth/modal/AuthLoginModal.vue"
                                 ),
+                            key: "auth:login",
                         });
                         modal.open.value = true;
                     },
@@ -229,6 +231,7 @@
                                     align: 'end',
                                 }"
                             />
+                            <ModelsShoppingBagProductCount />
                         </div>
                     </header>
                     <section class="flex-1 overflow-auto p-4">

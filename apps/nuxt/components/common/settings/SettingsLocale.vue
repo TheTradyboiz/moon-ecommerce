@@ -3,12 +3,17 @@
     import type { Locale } from "#i18n";
     import type { AcceptableValue } from "reka-ui";
 
+    const { $eventBus } = useNuxtApp();
     const { locales } = useI18n();
     const router = useRouter();
     const switchLocalePath = useSwitchLocalePath();
+    const modal = useModal();
 
     function changeLocale(locale: AcceptableValue) {
         const targetPath = switchLocalePath(locale as Locale);
+
+        if (modal.open.value) $eventBus.emit("reload:open:modal");
+
         router.push(targetPath);
     }
 </script>

@@ -12,7 +12,7 @@
 </script>
 
 <template>
-    <div class="flex gap-1 mb-2">
+    <div class="flex gap-2">
         <div class="flex items-center">
             <template v-for="i in 5" :key="i">
                 <Star
@@ -28,11 +28,11 @@
             </template>
         </div>
 
-        <div class="flex items-center">
+        <div class="flex items-center gap-1">
             <span class="text-sm font-medium text-gray-700">
                 {{ average.toFixed(1) }}
             </span>
-            <span class="text-xs text-gray-500 ml-1">
+            <span class="text-xs text-gray-500 dark:text-gray-400  ml-1">
                 ({{ count }} {{ count === 1 ? t("review") : t("reviews") }})
             </span>
         </div>

@@ -35,6 +35,22 @@
             "errors": {
                 "one_element": "Solo puedes seleccionar un elemento"
             }
+        },
+        "features": {
+            "shipping": {
+                "title": "Envio Gratis",
+                "description": "En pedidos superiores a $50. Entrega rápida y segura."
+            },
+
+            "secure": {
+                "title": "Compra Segura",
+                "description": "Protección total en todas tus transacciones."
+            },
+
+            "returns": {
+                "title": "Devoluciones Faciles",
+                "description": "30 dias para devolver cualquier producto"
+            }
         }
     },
     "auth": {

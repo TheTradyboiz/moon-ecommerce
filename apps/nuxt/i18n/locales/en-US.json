@@ -35,6 +35,20 @@
             "errors": {
                 "one_element": "Can select just one element"
             }
+        },
+        "features": {
+            "shipping": {
+                "title": "Free Shipping",
+                "description": "On orders over $50. Fast and secure delivery."
+            },
+            "secure": {
+                "title": "Secure Purchase",
+                "description": "Total protection on all your transactions"
+            },
+            "returns": {
+                "title": "Easy Returns",
+                "description": "30 days to return any product"
+            }
         }
     },
     "auth": {

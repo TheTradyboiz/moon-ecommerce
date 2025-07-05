@@ -14,6 +14,7 @@ export const ServerResponseCodes = {
         InsertShoppingBagError: "insert_shopping_bag_error",
         ObjectNotFound: "object_not_found",
         ImageInUse: "image_in_use",
+        InternalServerError: "internal_server_error",
     },
     MiddlewareRouteError: {
         NotEnoughPermissions: "not_enough_permissions",

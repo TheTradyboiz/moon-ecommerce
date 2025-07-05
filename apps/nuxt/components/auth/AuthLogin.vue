@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    // TODO: i18n
+
     import { ServerResponseCodes } from "~/types/server-response-codes";
     import { useForm } from "vee-validate";
     import type { H3Error } from "h3";

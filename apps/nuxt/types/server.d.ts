@@ -56,18 +56,6 @@ declare global {
                     rating: Models.Rating;
                 }
             >;
-
-            type LocalizedCollectionProduct = Prettify<
-                ChangeProperties<
-                    InferSelectModel<typeof tables.products> & {
-                        categories: Models.Category.Localized[];
-                        rating: Models.Rating;
-                        translations: Models.Product.Translation;
-                        mainImage: Models.Image.Base;
-                    },
-                    { fullPrice: currency; discount: currency }
-                >
-            >;
         }
 
         namespace Category {
@@ -101,6 +89,18 @@ declare global {
                     rating: Models.Rating;
                     translations: Models.Product.Translation[];
                 }
+            >;
+
+            type LocalizedCardProduct = Prettify<
+                ChangeProperties<
+                    InferSelectModel<typeof tables.products> & {
+                        categories: Models.Category.Localized[];
+                        rating: Models.Rating;
+                        translations: Models.Product.Translation;
+                        mainImage: Models.Image.Base;
+                    },
+                    { fullPrice: currency; discount: currency }
+                >
             >;
         }
 

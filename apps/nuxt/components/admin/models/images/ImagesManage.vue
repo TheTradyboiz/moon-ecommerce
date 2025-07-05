@@ -10,7 +10,7 @@
 
     const { $eventBus } = useNuxtApp();
 
-    const { loadComponent, open } = useModal();
+    const modal = useModal();
     const { images, meta, loadPage, hasNext, refresh } = useImages();
 
     const container = templateRef("container");
@@ -56,6 +56,31 @@
 
         currentPage.value++;
         loadPage(currentPage.value);
+    }
+
+    function openImagesUploadModal() {
+        modal.loadComponent({
+            loader: () =>
+                import("~/components/admin/models/images/ImagesUpload.vue"),
+            key: "images:upload",
+        });
+
+        modal.open.value = true;
+    }
+
+    function openImageManageModal(image: Models.Image.Base) {
+        modal.loadComponent({
+            loader: () =>
+                import(
+                    "~/components/admin/models/images/ImagesManageModal.vue"
+                ),
+            props: {
+                image,
+            },
+            key: "images:manage",
+        });
+
+        modal.open.value = true;
     }
 
     onMounted(() => {
@@ -106,6 +131,13 @@
                 });
             });
         });
+
+        $eventBus.on("reload:open:modal", () => {
+            if (modal.currentModalKey.value === "images:upload") {
+                openImagesUploadModal();
+                return;
+            }
+        });
     });
 
     onBeforeUnmount(() => {
@@ -123,20 +155,7 @@
             <p class="text-muted-foreground">
                 {{ $t("models.images.create.slogan") }}
             </p>
-            <Button
-                @click="
-                    {
-                        loadComponent({
-                            loader: () =>
-                                import(
-                                    '~/components/admin/models/images/ImagesUpload.vue'
-                                ),
-                        });
-
-                        open = true;
-                    }
-                "
-            >
+            <Button @click="openImagesUploadModal">
                 <Plus class="w-4 h-4 mr-2" />
                 {{ $t("models.images.create.buttons.add") }}
             </Button>
@@ -170,21 +189,7 @@
                         v-for="item in images"
                         :key="item.id"
                         class="break-inside-avoid"
-                        @click="
-                            {
-                                loadComponent({
-                                    loader: () =>
-                                        import(
-                                            '~/components/admin/models/images/ImagesManageModal.vue'
-                                        ),
-                                    props: {
-                                        image: item,
-                                    },
-                                });
-
-                                open = true;
-                            }
-                        "
+                        @click="openImageManageModal(item)"
                     >
                         <NuxtImg
                             :src="item.image"

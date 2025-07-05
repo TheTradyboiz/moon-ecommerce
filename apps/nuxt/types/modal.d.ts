@@ -19,6 +19,7 @@ declare global {
         interface Args<C extends Component> {
             loader: ComponentLoader<C>;
             props?: ComponentProps<C>;
+            key: string
         }
     }
 }

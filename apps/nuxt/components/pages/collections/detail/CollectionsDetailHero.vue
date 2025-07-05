@@ -9,6 +9,23 @@
     const { collection, localizedData, mainImage, images } = useCollection(id);
 
     const modal = useModal();
+
+    function openGalleryModal() {
+        if (!mainImage.value || !images.value?.length) return;
+
+        modal.loadComponent({
+            loader: () =>
+                import(
+                    "~/components/common/image-gallery/ImageGalleryModal.vue"
+                ),
+            props: {
+                images: [mainImage.value, ...images.value],
+            },
+            key: "image:gallery",
+        });
+
+        modal.open.value = true;
+    }
 </script>
 
 <template>
@@ -45,29 +62,15 @@
             </div>
 
             <Button
-                v-if="images"
+                v-if="mainImage && images"
                 variant="outline"
                 class="absolute top-4 right-4 cursor-pointer"
-                @click="
-                    {
-                        modal.loadComponent({
-                            loader: () =>
-                                import(
-                                    '~/components/common/image-gallery/ImageGalleryModal.vue'
-                                ),
-                            props: {
-                                images: images,
-                            },
-                        });
-
-                        modal.open.value = true;
-                    }
-                "
+                @click="openGalleryModal"
             >
                 <ZoomIn class="mr-2 h-4 w-4" />
                 {{
                     t("button.see_gallery", {
-                        count: images.length,
+                        count: images.length + 1,
                     })
                 }}
             </Button>

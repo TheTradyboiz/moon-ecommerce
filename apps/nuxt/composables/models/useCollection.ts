@@ -71,56 +71,52 @@ export default function (
     });
 
     const localizedProducts = computed<
-        Models.Collection.LocalizedCollectionProduct[] | undefined
+        Models.Product.LocalizedCardProduct[] | undefined
     >(() => {
         if (!products.value.length) return;
 
         return products.value
-            .map<Models.Collection.LocalizedCollectionProduct | undefined>(
-                (product) => {
-                    const translations: Models.Product.Translation | undefined =
-                        product.translations.find(
-                            (t) => t.locale === locale.value,
-                        );
+            .map<Models.Product.LocalizedCardProduct | undefined>((product) => {
+                const translations: Models.Product.Translation | undefined =
+                    product.translations.find((t) => t.locale === locale.value);
 
-                    if (!translations) return;
+                if (!translations) return;
 
-                    const categories: Models.Category.Localized[] =
-                        product.categories
-                            .map((category) => {
-                                const translation = category.translations.find(
-                                    (t) => t.locale === locale.value,
-                                );
+                const categories: Models.Category.Localized[] =
+                    product.categories
+                        .map((category) => {
+                            const translation = category.translations.find(
+                                (t) => t.locale === locale.value,
+                            );
 
-                                if (!translation) return;
+                            if (!translation) return;
 
-                                return {
-                                    ...category,
-                                    createdAt: new Date(category.createdAt),
-                                    translations: {
-                                        name: translation.name,
-                                        description: translation.description,
-                                        locale: translation.locale,
-                                    },
-                                };
-                            })
-                            .filter((item) => item !== undefined);
+                            return {
+                                ...category,
+                                createdAt: new Date(category.createdAt),
+                                translations: {
+                                    name: translation.name,
+                                    description: translation.description,
+                                    locale: translation.locale,
+                                },
+                            };
+                        })
+                        .filter((item) => item !== undefined);
 
-                    return {
-                        ...product,
-                        categories,
-                        translations,
-                        mainImage: {
-                            ...product.mainImage,
-                            createdAt: new Date(product.mainImage.createdAt),
-                        },
-                        fullPrice: currency(product.fullPrice),
-                        discount: currency(product.discount),
-                        createdAt: new Date(product.createdAt),
-                        updatedAt: new Date(product.updatedAt),
-                    };
-                },
-            )
+                return {
+                    ...product,
+                    categories,
+                    translations,
+                    mainImage: {
+                        ...product.mainImage,
+                        createdAt: new Date(product.mainImage.createdAt),
+                    },
+                    fullPrice: currency(product.fullPrice),
+                    discount: currency(product.discount),
+                    createdAt: new Date(product.createdAt),
+                    updatedAt: new Date(product.updatedAt),
+                };
+            })
             .filter((p) => p !== undefined);
     });
 

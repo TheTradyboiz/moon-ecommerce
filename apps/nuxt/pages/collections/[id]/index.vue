@@ -2,7 +2,7 @@
     import { Share2, ShoppingBag } from "lucide-vue-next";
     import { z } from "zod";
 
-    const { $localeRoute } = useNuxtApp();
+    const { $localeRoute, $eventBus } = useNuxtApp();
 
     const route = useRoute();
     const id = z.coerce.number().parse(route.params.id.toString());
@@ -25,8 +25,15 @@
         productMeta,
         loadPage,
     } = useCollection(id, 12);
+
+    const lastProduct = shallowRef<
+        Models.Product.LocalizedCardProduct | undefined
+    >();
+
     const breadcrumbs = useBreadcrumb();
     const injection = useInjectionKeys();
+
+    const modal = useModal();
 
     injection.put("collection:id", id);
 
@@ -35,6 +42,25 @@
             .writeText(window.location.toString())
             .then(() => toast.success("Copied to clipboard"))
             .catch(() => toast.error("Could not copy to clipboard"));
+    }
+
+    function openAddToCardModal(product: Models.Product.LocalizedCardProduct) {
+        if (lastProduct.value?.id !== product.id) lastProduct.value = product;
+
+        nextTick(() => {
+            modal.loadComponent({
+                loader: () =>
+                    import(
+                        "~/components/models/products/ProductsAddToCardModal.vue"
+                    ),
+                props: {
+                    product,
+                },
+                key: "card:product",
+            });
+
+            modal.open.value = true;
+        });
     }
 
     onMounted(() => {
@@ -54,6 +80,26 @@
             },
             { immediate: true, once: true },
         );
+
+        $eventBus.on("reload:open:modal", () => {
+            const stopWatcher = watch(
+                () => localizedProducts.value,
+                () => {
+                    if (!localizedProducts.value || !lastProduct.value) return;
+
+                    const updatedProduct = localizedProducts.value.find(
+                        (product) => product.id === lastProduct.value?.id,
+                    );
+
+                    if (updatedProduct)
+                        nextTick(() => {
+                            openAddToCardModal(updatedProduct);
+                            stopWatcher();
+                        });
+                },
+                { flush: "post", once: true },
+            );
+        });
     });
 </script>
 
@@ -102,7 +148,7 @@
                 >
                     <template #item="{ $item }">
                         <Card
-                            class="grow pt-0 group cursor-pointer border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                            class="grow pt-0 group cursor-pointer border-0 shadow-lg hover:shadow-2xl transition-all duration-300"
                         >
                             <div class="relative overflow-hidden">
                                 <NuxtImg
@@ -112,7 +158,17 @@
                                     class="w-full h-64 object-cover rounded-t-lg"
                                 />
 
-                                <!-- TAGS HERE -->
+                                <Badge
+                                    v-if="$item.discount.value !== 0"
+                                    variant="destructive"
+                                    class="absolute bottom-2 left-2"
+                                    >-
+                                    {{
+                                        $item.discount
+                                            .multiply(100)
+                                            .value.toFixed(0)
+                                    }}%</Badge
+                                >
                             </div>
 
                             <CardContent class="p-4">
@@ -125,7 +181,33 @@
                                 <StarRatings
                                     :average="$item.rating.average"
                                     :count="$item.rating.count"
+                                    class="mb-2"
                                 />
+
+                                <div class="flex flex-wrap gap-1 mb-2">
+                                    <Badge
+                                        v-for="category in $item.categories.slice(
+                                            0,
+                                            2,
+                                        )"
+                                        :key="category.id"
+                                        variant="outline"
+                                        class="text-xs px-1 py-0 h-5"
+                                    >
+                                        {{ category.translations.name }}
+                                    </Badge>
+
+                                    <template
+                                        v-if="$item.categories.length > 2"
+                                    >
+                                        <Badge
+                                            variant="outline"
+                                            class="text-xs px-1 py-0 h-5"
+                                        >
+                                            +{{ $item.categories.length - 2 }}
+                                        </Badge>
+                                    </template>
+                                </div>
 
                                 <div
                                     className="flex items-center justify-between"
@@ -159,10 +241,15 @@
                                                 {{ $item.fullPrice.format() }}
                                             </span>
                                         </template>
+
+                                        <div class="font-semibold">
+                                            {{ $item.currency }}
+                                        </div>
                                     </div>
                                     <Button
                                         size="sm"
-                                        class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                                        class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 cursor-pointer"
+                                        @click="openAddToCardModal($item)"
                                     >
                                         <ShoppingBag class="h-3 w-3" />
                                     </Button>

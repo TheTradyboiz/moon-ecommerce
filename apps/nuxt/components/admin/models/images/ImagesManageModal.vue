@@ -34,6 +34,7 @@
 <template>
     <DialogContent>
         <DialogHeader>
+            <DialogTitle />
             <DialogDescription>
                 Image created at: {{ image.createdAt.toLocaleString() }}
             </DialogDescription>

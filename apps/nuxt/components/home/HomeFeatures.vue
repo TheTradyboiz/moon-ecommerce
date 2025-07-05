@@ -1,31 +1,7 @@
 <script setup lang="ts">
-    import { Truck, Shield, RefreshCw } from "lucide-vue-next";
-
     const { t } = useI18n({ useScope: "local" });
 
-    const features: Components.Home.Feature[] = [
-        {
-            icon: Truck,
-            title: "features.shipping.title",
-            description: "features.shipping.description",
-            bg: "bg-green-100",
-            iconColor: "text-green-600",
-        },
-        {
-            icon: Shield,
-            title: "features.secure.title",
-            description: "features.secure.description",
-            bg: "bg-blue-100",
-            iconColor: "text-blue-600",
-        },
-        {
-            icon: RefreshCw,
-            title: "features.returns.title",
-            description: "features.returns.description",
-            bg: "bg-purple-100",
-            iconColor: "text-purple-600",
-        },
-    ];
+    const { features } = useHomeFeatures();
 </script>
 
 <template>
@@ -60,33 +36,3 @@
         </div>
     </section>
 </template>
-
-<i18n lang="yaml">
-es-ES:
-    features:
-        shipping:
-            title: "Envio Gratis"
-            description: "En pedidos superiores a $50. Entrega rápida y segura."
-
-        secure:
-            title: "Compra Segura"
-            description: "Protección total en todas tus transacciones."
-
-        returns:
-            title: "Devoluciones Faciles"
-            description: "30 dias para devolver cualquier producto"
-
-en-US:
-    features:
-        shipping:
-            title: "Free Shipping"
-            description: "On orders over $50. Fast and secure delivery."
-
-        secure:
-            title: "Secure Purchase"
-            description: "Total protection on all your transactions"
-
-        returns:
-            title: "Easy Returns"
-            description: "30 days to return any product"
-</i18n>

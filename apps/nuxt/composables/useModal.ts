@@ -18,9 +18,12 @@ export default function () {
             return modalComponents.value[index];
         },
     );
+    const currentModalKey = useState<string | undefined>(
+        "modal:currentComponent:key",
+    );
 
     const open = useState("modal:open", () => false);
-    const componentProps = useState<unknown>();
+    const componentProps = useState<object>();
 
     function nextIndex() {
         if (!modalComponents.value) return;
@@ -29,7 +32,11 @@ export default function () {
             (currentComponentIndex.value + 1) % MODAL_STORAGE_LENGTH;
     }
 
-    function loadComponent<C extends Component>({ loader, props }: Modal.Args<C>) {
+    function loadComponent<C extends Component>({
+        loader,
+        props,
+        key,
+    }: Modal.Args<C>) {
         const component = defineAsyncComponent({
             loader,
             delay: 0,
@@ -38,17 +45,20 @@ export default function () {
 
         nextIndex();
 
+        currentModalKey.value = key;
+
         nextTick(() => {
             modalComponents.value[currentComponentIndex.value] =
                 shallowRef<Component>(markRaw(component));
 
-            componentProps.value = props;
+            componentProps.value = props as object;
         });
     }
 
     return {
         modalComponents,
         componentProps,
+        currentModalKey: readonly(currentModalKey),
         currentComponent,
         currentComponentIndex,
         loadComponent,
