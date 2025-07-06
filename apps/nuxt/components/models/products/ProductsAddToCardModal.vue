@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Minus, Plus } from "lucide-vue-next";
+    import { Minus, Plus, X, Clock } from "lucide-vue-next";
     import type { H3Error } from "h3";
 
     interface Props {
@@ -8,7 +8,7 @@
 
     const props = defineProps<Props>();
 
-    const { t } = useI18n();
+    const { t } = useI18n({ useScope: "local" });
     const { $eventBus } = useNuxtApp();
     const { features } = useHomeFeatures();
     const { loading } = useLoading();
@@ -19,6 +19,23 @@
         return props.product.fullPrice
             .multiply(1 - props.product.discount.value)
             .multiply(quantity.value);
+    });
+
+    const stockMessage = computed(() => {
+        if (props.product.status === "in-stock") {
+            if (props.product.quantityInInventory <= 10) {
+                return t("products.stock_status.limited", {
+                    count: props.product.quantityInInventory,
+                });
+            }
+            return t("products.stock_status.available");
+        }
+
+        if (props.product.status === "out-stock") {
+            return t("products.stock_status.unavailable");
+        }
+
+        return t("products.stock_status.coming_soon");
     });
 
     function increment() {
@@ -44,14 +61,9 @@
                 modal.open.value = false;
 
                 if (response.code === "product-added") {
-                    toast.success(
-                        t("models.shopping_bag.add_product.added.title"),
-                        {
-                            description: t(
-                                "models.shopping_bag.add_product.added.description",
-                            ),
-                        },
-                    );
+                    toast.success(t("add_product.added.title"), {
+                        description: t("add_product.added.description"),
+                    });
 
                     $eventBus.emit("shopping-bag:product-count:refresh");
 
@@ -59,14 +71,9 @@
                 }
 
                 if (response.code === "product-updated") {
-                    toast.warning(
-                        t("models.shopping_bag.add_product.updated.title"),
-                        {
-                            description: t(
-                                "models.shopping_bag.add_product.updated.description",
-                            ),
-                        },
-                    );
+                    toast.warning(t("add_product.updated.title"), {
+                        description: t("add_product.updated.description"),
+                    });
 
                     return;
                 }
@@ -134,7 +141,7 @@
             </div>
 
             <div class="space-y-2">
-                <Label>Categorias</Label>
+                <Label>{{ t("products.categories_label") }}</Label>
                 <div class="flex flex-wrap gap-2">
                     <Badge
                         v-for="category in product.categories"
@@ -147,9 +154,57 @@
                 </div>
             </div>
 
-            <div class="space-y-4">
+            <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                    <Label class="text-lg font-semibold">Cantidad</Label>
+                    <Label class="text-sm font-medium text-gray-700"
+                        >Disponibilidad</Label
+                    >
+                    <div
+                        class="flex items-center space-x-2"
+                        :class="{
+                            'text-orange-600':
+                                product.status === 'in-stock' &&
+                                product.quantityInInventory <= 10,
+
+                            'text-green-600':
+                                product.status === 'in-stock' &&
+                                product.quantityInInventory > 10,
+
+                            'text-red-500': product.status === 'out-stock',
+
+                            'text-blue-600': product.status === 'soon',
+                        }"
+                    >
+                        <div
+                            v-if="product.status === 'in-stock'"
+                            class="size-2 rounded-full"
+                            :class="{
+                                'bg-green-500':
+                                    product.quantityInInventory > 10,
+                                'bg-orange-600':
+                                    product.quantityInInventory <= 10,
+                            }"
+                        />
+                        <div
+                            v-if="product.status === 'out-stock'"
+                            class="size-2 bg-red-500 rounded-full"
+                        />
+                        <div
+                            v-if="product.status === 'soon'"
+                            class="size-2 bg-blue-500 rounded-full"
+                        />
+                        <span class="text-sm font-medium">{{
+                            stockMessage
+                        }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div v-if="product.status === 'in-stock'" class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <Label class="text-lg font-semibold">{{
+                        t("products.quantity_label")
+                    }}</Label>
                     <div class="flex items-center space-x-3">
                         <Button
                             variant="outline"
@@ -182,7 +237,7 @@
                 <div class="bg-gray-50 dark:bg-gray-800/40 rounded-lg p-4">
                     <div class="flex items-center justify-between">
                         <span class="text-lg font-semibold select-none"
-                            >Total:</span
+                            >{{ t("products.total_label") }}:</span
                         >
                         <span class="text-2xl font-bold text-purple-600">{{
                             total.format()
@@ -215,6 +270,7 @@
 
             <div class="flex flex-col sm:flex-row gap-3">
                 <Button
+                    v-if="product.status === 'in-stock'"
                     :disabled="loading"
                     class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 h-12 transition-colors dark:text-white"
                     @click="addToCart"
@@ -225,11 +281,30 @@
                         />
                     </template>
 
-                    Agregar al carrito
+                    {{ t("products.title") }}
                 </Button>
+
+                <Button
+                    v-if="product.status === 'out-stock'"
+                    disabled
+                    class="flex-1 bg-gray-400 text-white cursor-not-allowed select-none h-12"
+                >
+                    <X class="size-4 mr-2" />
+                    {{ t("products.buttons.out_of_stock") }}
+                </Button>
+
+                <Button
+                    v-if="product.status === 'soon'"
+                    disabled
+                    class="flex-1 bg-blue-500 text-white h-12 cursor-not-allowed select-none"
+                >
+                    <Clock class="size-4 mr-2" />
+                    {{ t("products.buttons.coming_soon") }}
+                </Button>
+
                 <DialogClose as-child>
                     <Button variant="outline" class="sm:w-auto h-12">
-                        Continuar Viendo
+                        {{ t("products.continue_button") }}
                     </Button>
                 </DialogClose>
             </div>
@@ -245,3 +320,57 @@
         </div>
     </DialogContent>
 </template>
+
+<i18n lang="yaml">
+en-US:
+    add_product:
+        added:
+            title: "Product added to the cart"
+            description: "The product has been successfully added"
+        updated:
+            title: "Quantity updated"
+            description: "The quantity of the product in the cart has been modified"
+
+    products:
+        title: "Add to Cart"
+        quantity_label: "Quantity"
+        total_label: "Total"
+        continue_button: "Continue Shopping"
+        add_to_cart_button: "Add to Cart"
+        categories_label: "Categories"
+        availability_label: "Availability"
+        stock_status:
+            available: "In Stock"
+            limited: "Only {count} left"
+            unavailable: "Out of Stock"
+            coming_soon: "Coming Soon"
+        buttons:
+            out_of_stock: "Out of Stock"
+            coming_soon: "Coming Soon"
+
+es-ES:
+    add_product:
+        added:
+            title: "Producto agregado al carrito"
+            description: "El producto ha sido añadido exitosamente"
+        updated:
+            title: "Cantidad actualizada"
+            description: "La cantidad del producto en el carrito ha sido modificada"
+
+    products:
+        title: "Agregar al carrito"
+        quantity_label: "Cantidad"
+        total_label: "Total"
+        continue_button: "Continuar Viendo"
+        add_to_cart_button: "Agregar al carrito"
+        categories_label: "Categorías"
+        availability_label: "Disponibilidad"
+        stock_status:
+            available: "Disponible"
+            limited: "Solo quedan {count} unidades"
+            unavailable: "Agotado"
+            coming_soon: "Próximamente"
+        buttons:
+            out_of_stock: "Producto Agotado"
+            coming_soon: "Próximamente Disponible"
+</i18n>

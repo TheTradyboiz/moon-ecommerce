@@ -8,14 +8,12 @@
  *
  */
 
-import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
-import {
-    count,
-    type InferInsertModel,
-    type InferSelectModel,
-} from "drizzle-orm";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { count } from "drizzle-orm";
 import { consola } from "consola";
 import * as schema from "../server/database/index";
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
 
 type ProductInsert = InferInsertModel<typeof schema.products>;
 type ProductCategoryInsert = InferInsertModel<typeof schema.productCategories>;
@@ -511,6 +509,7 @@ export async function seed() {
             return Promise.all(
                 collectionsImages.bySource
                     .entries()
+                    .filter(([_, imageIds]) => imageIds.size > 0)
                     .map(([collectionId, imageIds]) =>
                         tx.insert(schema.collectionsBanners).values(
                             Array.from(imageIds).map<CollectionBannerInsert>(
@@ -547,6 +546,7 @@ export async function seed() {
             return Promise.all(
                 productImages.bySource
                     .entries()
+                    .filter(([_, imageIds]) => imageIds.size > 0)
                     .map(([productId, imageIds]) =>
                         tx
                             .insert(schema.productImages)

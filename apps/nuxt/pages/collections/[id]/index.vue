@@ -173,9 +173,43 @@
 
                             <CardContent class="p-4">
                                 <h3
-                                    class="font-semibold mb-2 group-hover:text-purple-600 transition-colors"
+                                    class="mb-2 flex items-center justify-between"
                                 >
-                                    {{ $item.translations.name }}
+                                    <span
+                                        class="font-semibold group-hover:text-purple-600 transition-colors"
+                                    >
+                                        {{ $item.translations.name }}
+                                    </span>
+
+                                    <template
+                                        v-if="
+                                            $item.status === 'in-stock' &&
+                                            $item.quantityInInventory <= 10
+                                        "
+                                    >
+                                        <Badge
+                                            class="bg-orange-100 text-orange-700 text-xs"
+                                        >
+                                            ¡Últimas
+                                            {{ $item.quantityInInventory }}!
+                                        </Badge>
+                                    </template>
+
+                                    <template
+                                        v-if="$item.status === 'out-stock'"
+                                    >
+                                        <Badge
+                                            class="bg-red-100 text-red-700 text-xs"
+                                            >Agotado</Badge
+                                        >
+                                    </template>
+
+                                    <template v-if="$item.status === 'soon'">
+                                        <Badge
+                                            class="bg-blue-100 text-blue-700 text-xs"
+                                            >Próximamente</Badge
+                                        >
+                                    </template>
                                 </h3>
 
                                 <StarRatings
