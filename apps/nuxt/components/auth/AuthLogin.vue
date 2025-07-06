@@ -1,9 +1,7 @@
 <script setup lang="ts">
-    import { ServerResponseCodes } from "~/types/server-response-codes";
     import { useForm } from "vee-validate";
     import type { H3Error } from "h3";
 
-    const { t } = useI18n();
     const modal = useModal();
 
     const { fetch } = useUserSession();
@@ -29,47 +27,7 @@
                     fetch();
                 }
             })
-            .catch((error: H3Error) => {
-                const { ErrorCode } = ServerResponseCodes;
-
-                switch (error.statusMessage) {
-                    case ErrorCode.CouldNotResolveRequestIp: {
-                        toast.error(
-                            t("auth.errors.could_not_resolve_ip.name"),
-                            { position: "top-left" },
-                        );
-                        break;
-                    }
-                    case ErrorCode.TooManyRequests: {
-                        toast.error(t("auth.errors.too_many_requests.name"), {
-                            description: t(
-                                "auth.errors.too_many_requests.description",
-                            ),
-                            position: "top-left",
-                        });
-                        break;
-                    }
-                    case ErrorCode.UserNotExists: {
-                        toast.error(t("auth.errors.user_not_exists.name"), {
-                            description: t(
-                                "auth.errors.user_not_exists.description",
-                            ),
-                            position: "top-left",
-                        });
-
-                        break;
-                    }
-                    case ErrorCode.IncorrectPassword: {
-                        toast.error(t("auth.errors.incorrect_password.name"), {
-                            position: "top-left",
-                        });
-
-                        break;
-                    }
-                    default:
-                        console.error(error);
-                }
-            });
+            .catch((error: H3Error) => useServerErrorToast().handle(error));
     });
 </script>
 

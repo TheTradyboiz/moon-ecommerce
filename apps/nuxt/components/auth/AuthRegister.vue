@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { useForm } from "vee-validate";
-    import { ServerResponseCodes } from "~/types/server-response-codes";
     import type { H3Error } from "h3";
 
     const { t } = useI18n();
@@ -46,64 +45,7 @@
                     });
                 }
             })
-            .catch((error: H3Error) => {
-                const { ErrorCode } = ServerResponseCodes;
-
-                switch (error.statusMessage) {
-                    case ErrorCode.CouldNotResolveRequestIp: {
-                        toast.error(
-                            t("auth.errors.could_not_resolve_ip.name"),
-                            { position: "top-left" },
-                        );
-                        break;
-                    }
-                    case ErrorCode.EmailAlreadyInUse: {
-                        toast.error(
-                            t("auth.errors.email_already_in_use.name"),
-                            {
-                                description: t(
-                                    "auth.errors.email_already_in_use.description",
-                                ),
-                                position: "top-left",
-                            },
-                        );
-                        break;
-                    }
-                    case ErrorCode.PasswordsDoNotMatch: {
-                        toast.error(
-                            t("auth.errors.passwords_do_not_match.name"),
-                            {
-                                description: t(
-                                    "auth.errors.passwords_do_not_match.description",
-                                ),
-                                position: "top-left",
-                            },
-                        );
-                        break;
-                    }
-                    case ErrorCode.UserCreateError: {
-                        toast.error(t("auth.errors.user_create_error.name"), {
-                            description: t(
-                                "auth.errors.user_create_error.description",
-                            ),
-                            position: "top-left",
-                        });
-
-                        break;
-                    }
-                    case ErrorCode.TooManyRequests: {
-                        toast.error(t("auth.errors.too_many_requests.name"), {
-                            description: t(
-                                "auth.errors.too_many_requests.description",
-                            ),
-                            position: "top-left",
-                        });
-                        break;
-                    }
-                    default:
-                        console.error(error);
-                }
-            });
+            .catch((error: H3Error) => useServerErrorToast().handle(error));
     });
 </script>
 

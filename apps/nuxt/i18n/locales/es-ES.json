@@ -80,6 +80,10 @@
             },
             "incorrect_password": {
                 "name": "Oops! Esa no es tu contraseña"
+            },
+            "unauthorized": {
+                "name": "No autorizado",
+                "description": "No tienes permiso para realizar esta acción"
             }
         },
         "register": {

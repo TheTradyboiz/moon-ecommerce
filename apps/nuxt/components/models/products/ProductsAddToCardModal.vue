@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { Minus, Plus } from "lucide-vue-next";
-    import { ServerResponseCodes } from "~/types/server-response-codes";
     import type { H3Error } from "h3";
 
     interface Props {
@@ -72,18 +71,7 @@
                     return;
                 }
             })
-            .catch((error: H3Error) => {
-                const { ErrorCode } = ServerResponseCodes;
-
-                switch (error.statusMessage) {
-                    case ErrorCode.UnAuthorized: {
-                        break;
-                    }
-
-                    default:
-                        console.error(error);
-                }
-            })
+            .catch((error: H3Error) => useServerErrorToast().handle(error))
             .finally(() => (loading.value = false));
     }
 </script>

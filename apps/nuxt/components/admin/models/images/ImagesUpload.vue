@@ -2,7 +2,6 @@
     import { z } from "zod";
     import { useForm } from "vee-validate";
     import { X, Upload, StepBack, StepForward } from "lucide-vue-next";
-    import { ServerResponseCodes } from "~/types/server-response-codes";
     import type { H3Error } from "h3";
 
     const { $eventBus } = useNuxtApp();
@@ -123,37 +122,7 @@
                     $eventBus.emit("images:refresh");
                 });
             })
-            .catch((error: H3Error) => {
-                const { ErrorCode } = ServerResponseCodes;
-
-                switch (error.statusMessage) {
-                    case ErrorCode.NoFormDataReceived: {
-                        toast.error(
-                            t("models.images.create.errors.no_form_data"),
-                            { position: "top-left" },
-                        );
-                        break;
-                    }
-
-                    case ErrorCode.InvalidData: {
-                        toast.error(
-                            t("models.images.create.errors.invalid_data"),
-                            { position: "top-left" },
-                        );
-                        break;
-                    }
-
-                    case ErrorCode.InsertError: {
-                        toast.error(
-                            t("models.images.create.errors.insert_error"),
-                        );
-                        break;
-                    }
-
-                    default:
-                        console.log(error);
-                }
-            });
+            .catch((error: H3Error) => useServerErrorToast().handle(error));
     });
 
     onBeforeUnmount(() => {
