@@ -12,13 +12,19 @@ export default function (
     id: Models.Collection.Base["id"],
     pageSize: number = 10,
 ) {
+    const key = `collection:${id}:${pageSize}`;
+
     const { locale } = useI18n();
 
-    const productMeta = useState<ProductMeta | null>(() => null);
-    const products = useState<ProductResponse[]>(() => []);
+    const productMeta = useState<ProductMeta | null>(
+        `${key}:product:meta`,
+        () => null,
+    );
+    const products = useState<ProductResponse[]>(`${key}:products`, () => []);
 
     const { data: collection } = useFetch(`/api/data/collections/${id}`, {
         method: "get",
+        key,
     });
 
     const localizedData = computed(() => {
@@ -65,6 +71,7 @@ export default function (
     const mainImage = computed<Models.Image.Base | undefined>(
         () => allImages.value?.[0],
     );
+
     const images = computed<Models.Image.Base[] | undefined>(() => {
         if (!allImages.value) return;
         return allImages.value.slice(1);
@@ -133,5 +140,6 @@ export default function (
         productMeta,
         products,
         parsedProducts,
+        allImages,
     };
 }

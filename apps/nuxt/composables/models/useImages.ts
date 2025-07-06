@@ -4,7 +4,7 @@ type Meta = InternalApi["/api/data/images"]["get"]["meta"];
 
 export default function (pageSize: number = 10) {
     const images = useState<Models.Image.Base[]>("images", () => []);
-    const meta = useState<Meta | null>(() => null);
+    const meta = useState<Meta | null>("images:meta", () => null);
 
     const hasNext = computed(() => {
         if (!meta.value) return;

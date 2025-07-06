@@ -7,7 +7,14 @@ export default function () {
         "modal:components",
         () => Array(MODAL_STORAGE_LENGTH).fill(null),
     );
-    const currentComponentIndex = useState("modal:currentIndex", () => 0);
+    const currentComponentIndex = useState("modal:current-index", () => 0);
+    const currentModalKey = useState<string | undefined>(
+        "modal:current-component:key",
+    );
+
+    const open = useState("modal:open", () => false);
+    const componentProps = useState<object>("modal:component-props");
+
     const currentComponent = computed<ShallowRef<Component | null> | null>(
         () => {
             if (!modalComponents.value) return null;
@@ -18,12 +25,6 @@ export default function () {
             return modalComponents.value[index];
         },
     );
-    const currentModalKey = useState<string | undefined>(
-        "modal:currentComponent:key",
-    );
-
-    const open = useState("modal:open", () => false);
-    const componentProps = useState<object>();
 
     function nextIndex() {
         if (!modalComponents.value) return;

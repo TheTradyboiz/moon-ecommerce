@@ -5,7 +5,7 @@ export default function () {
 
     const { data, refresh } = useFetch("/api/data/collections", {
         method: "get",
-        key: "get:collections",
+        key: "use-collections:get",
     });
 
     const localizedData = computed(() => {

@@ -26,6 +26,7 @@
             <DialogTitle class="text-xl font-semibold">{{
                 t("title")
             }}</DialogTitle>
+            <DialogDescription />
         </DialogHeader>
 
         <div class="flex flex-1 min-h-0">

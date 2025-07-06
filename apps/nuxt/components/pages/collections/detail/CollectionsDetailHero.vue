@@ -6,12 +6,15 @@
 
     const id = injection.get("collection:id");
 
-    const { collection, localizedData, mainImage, images } = useCollection(id);
+    const { collection, localizedData, mainImage, allImages } = useCollection(
+        id,
+        12,
+    );
 
     const modal = useModal();
 
     function openGalleryModal() {
-        if (!mainImage.value || !images.value?.length) return;
+        if (allImages.value?.length === 0) return;
 
         modal.loadComponent({
             loader: () =>
@@ -19,7 +22,7 @@
                     "~/components/common/image-gallery/ImageGalleryModal.vue"
                 ),
             props: {
-                images: [mainImage.value, ...images.value],
+                images: allImages.value,
             },
             key: "image:gallery",
         });
@@ -62,7 +65,7 @@
             </div>
 
             <Button
-                v-if="mainImage && images"
+                v-if="(allImages?.length ?? 0) > 0"
                 variant="outline"
                 class="absolute top-4 right-4 cursor-pointer"
                 @click="openGalleryModal"
@@ -70,7 +73,7 @@
                 <ZoomIn class="mr-2 h-4 w-4" />
                 {{
                     t("button.see_gallery", {
-                        count: images.length + 1,
+                        count: allImages?.length,
                     })
                 }}
             </Button>

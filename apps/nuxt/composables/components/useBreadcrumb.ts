@@ -5,13 +5,13 @@ const MAX_ITEMS = 3;
 export default function () {
     const generatedBreadcrumbs = useState<
         Components.Breadcrumb.GeneratedItem[]
-    >(() => []);
+    >("use-breadcrumb:generated-breadcrumbs", () => []);
 
     const routeBreadcrumbs = useState<
         (Components.Breadcrumb.PageMeta & { href: string })[]
-    >(() => []);
+    >("use-breadcrumb:route-breadcrumbs", () => []);
 
-    const watcher = useState<WatchStopHandle>();
+    const watcher = useState<WatchStopHandle>("use-breadcrumb:watcher");
 
     const router = useRouter();
     const route = useRoute();

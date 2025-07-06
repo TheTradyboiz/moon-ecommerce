@@ -2,6 +2,7 @@ import type { WatchStopHandle } from "vue";
 
 export default function () {
     const watchers = useState<Set<WatchStopHandle>>(
+        "use-route-error:watchers",
         () => new Set<WatchStopHandle>(),
     );
 
