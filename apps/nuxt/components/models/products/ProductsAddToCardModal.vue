@@ -3,35 +3,59 @@
     import type { H3Error } from "h3";
 
     interface Props {
-        product: Models.Product.LocalizedCardProduct;
+        product: Models.Product.CardProduct;
     }
 
-    const props = defineProps<Props>();
+    const { product } = defineProps<Props>();
 
-    const { t } = useI18n({ useScope: "local" });
+    const { t, locale } = useI18n({ useScope: "local" });
     const { $eventBus } = useNuxtApp();
     const { features } = useHomeFeatures();
     const { loading } = useLoading();
     const modal = useModal();
 
+    const translations = computed(() => {
+        const translation = product.translations.find(
+            (t) => t.locale === locale.value,
+        );
+
+        if (!translation) return;
+
+        return translation;
+    });
+
+    const localizedCategories = computed<Models.Category.Localized[]>(() =>
+        product.categories
+            .map<Models.Category.Localized | undefined>((category) => {
+                const translation = category.translations.find(
+                    (t) => t.locale === locale.value,
+                );
+
+                if (!translation) return;
+
+                return { ...category, translations: translation };
+            })
+            .filter((category) => category !== undefined),
+    );
+
     const quantity = ref<number>(1);
     const total = computed(() => {
-        return props.product.fullPrice
-            .multiply(1 - props.product.discount.value)
+        return product.fullPrice
+            .multiply(1 - product.discount.value)
             .multiply(quantity.value);
     });
 
     const stockMessage = computed(() => {
-        if (props.product.status === "in-stock") {
-            if (props.product.quantityInInventory <= 10) {
+        if (product.status === "in-stock") {
+            if (product.quantityInInventory <= 10) {
                 return t("products.stock_status.limited", {
-                    count: props.product.quantityInInventory,
+                    count: product.quantityInInventory,
                 });
             }
             return t("products.stock_status.available");
         }
 
-        if (props.product.status === "out-stock") {
+        if (product.status === "out-stock") {
             return t("products.stock_status.unavailable");
         }
 
@@ -39,6 +63,8 @@
     });
 
     function increment() {
+        if (product.quantityInInventory === quantity.value) return;
+
         quantity.value++;
     }
 
@@ -53,7 +79,7 @@
         $fetch("/api/data/shopping-bag/add-product", {
             method: "POST",
             body: {
-                productId: props.product.id,
+                productId: product.id,
                 quantity: quantity.value,
             },
         })
@@ -97,7 +123,7 @@
                 </div>
                 <div class="flex-1 space-y-2">
                     <h3 class="text-xl font-bold">
-                        {{ product.translations.name }}
+                        {{ translations?.name }}
                     </h3>
                     <StarRatings
                         :average="product.rating.average"
@@ -144,7 +170,7 @@
                 <Label>{{ t("products.categories_label") }}</Label>
                 <div class="flex flex-wrap gap-2">
                     <Badge
-                        v-for="category in product.categories"
+                        v-for="category in localizedCategories"
                         :key="category.id"
                         variant="secondary"
                         class="bg-purple-100 text-purple-700 hover:bg-purple-200 text-xs transition-colors dark:text-white dark:bg-blue-500"
@@ -227,6 +253,7 @@
                         <Button
                             variant="outline"
                             class="size-10 bg-transparent"
+                            :disabled="quantity === product.quantityInInventory"
                             @click="increment"
                         >
                             <Plus />

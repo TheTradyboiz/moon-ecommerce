@@ -70,55 +70,38 @@ export default function (
         return allImages.value.slice(1);
     });
 
-    const localizedProducts = computed<
-        Models.Product.LocalizedCardProduct[] | undefined
-    >(() => {
-        if (!products.value.length) return;
+    const parsedProducts = computed<Models.Product.CardProduct[] | undefined>(
+        () => {
+            if (!products.value.length) return;
 
-        return products.value
-            .map<Models.Product.LocalizedCardProduct | undefined>((product) => {
-                const translations: Models.Product.Translation | undefined =
-                    product.translations.find((t) => t.locale === locale.value);
-
-                if (!translations) return;
-
-                const categories: Models.Category.Localized[] =
-                    product.categories
-                        .map((category) => {
-                            const translation = category.translations.find(
-                                (t) => t.locale === locale.value,
-                            );
-
-                            if (!translation) return;
-
-                            return {
-                                ...category,
-                                createdAt: new Date(category.createdAt),
-                                translations: {
-                                    name: translation.name,
-                                    description: translation.description,
-                                    locale: translation.locale,
-                                },
-                            };
-                        })
-                        .filter((item) => item !== undefined);
-
-                return {
+            return products.value.map<Models.Product.CardProduct>(
+                (product) => ({
                     ...product,
-                    categories,
-                    translations,
+                    categories: product.categories.map((category) => ({
+                        ...category,
+                        createdAt: new Date(category.createdAt),
+                        translations: category.translations.map(
+                            (translation) => ({
+                                ...translation,
+                            }),
+                        ),
+                    })),
+                    rating: { ...product.rating },
+                    translations: product.translations.map((translation) => ({
+                        ...translation,
+                    })),
                     mainImage: {
                         ...product.mainImage,
                         createdAt: new Date(product.mainImage.createdAt),
                     },
-                    fullPrice: currency(product.fullPrice),
                     discount: currency(product.discount),
+                    fullPrice: currency(product.fullPrice),
                     createdAt: new Date(product.createdAt),
                     updatedAt: new Date(product.updatedAt),
-                };
-            })
-            .filter((p) => p !== undefined);
-    });
+                }),
+            );
+        },
+    );
 
     function loadPage(page: number) {
         $fetch(`/api/data/collections/${id}/products`, {
@@ -149,6 +132,6 @@ export default function (
         loadPage,
         productMeta,
         products,
-        localizedProducts,
+        parsedProducts,
     };
 }

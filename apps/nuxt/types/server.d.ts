@@ -91,13 +91,11 @@ declare global {
                 }
             >;
 
-            type LocalizedCardProduct = Prettify<
+            type CardProduct = Prettify<
                 ChangeProperties<
-                    InferSelectModel<typeof tables.products> & {
-                        categories: Models.Category.Localized[];
-                        rating: Models.Rating;
-                        translations: Models.Product.Translation;
+                    Models.Product.Base & {
                         mainImage: Models.Image.Base;
+                        imageCount: number;
                     },
                     { fullPrice: currency; discount: currency }
                 >

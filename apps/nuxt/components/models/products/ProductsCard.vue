@@ -1,0 +1,166 @@
+<script setup lang="ts">
+    import { ShoppingBag } from "lucide-vue-next";
+
+    interface Props {
+        product: Models.Product.CardProduct;
+    }
+
+    const { product } = defineProps<Props>();
+
+    const { locale } = useI18n();
+    const modal = useModal();
+
+    const translations = computed(() => {
+        const translation = product.translations.find(
+            (t) => t.locale === locale.value,
+        );
+
+        if (!translation) return;
+
+        return translation;
+    });
+
+    const localizedCategories = computed<Models.Category.Localized[]>(() =>
+        product.categories
+            .map<Models.Category.Localized | undefined>((category) => {
+                const translation = category.translations.find(
+                    (t) => t.locale === locale.value,
+                );
+
+                if (!translation) return;
+
+                return { ...category, translations: translation };
+            })
+            .filter((category) => category !== undefined),
+    );
+
+    function openAddToCardModal() {
+        nextTick(() => {
+            modal.loadComponent({
+                loader: () =>
+                    import(
+                        "~/components/models/products/ProductsAddToCardModal.vue"
+                    ),
+                props: {
+                    product,
+                },
+                key: "card:product",
+            });
+
+            modal.open.value = true;
+        });
+    }
+</script>
+
+<template>
+    <Card
+        class="grow pt-0 group cursor-pointer border-0 shadow-lg hover:shadow-2xl transition-all duration-300"
+    >
+        <div class="relative overflow-hidden">
+            <NuxtImg
+                :src="product.mainImage.image"
+                width="400"
+                height="400"
+                class="w-full h-64 object-cover rounded-t-lg"
+            />
+
+            <Badge
+                v-if="product.discount.value !== 0"
+                variant="destructive"
+                class="absolute bottom-2 left-2"
+                >- {{ product.discount.multiply(100).value.toFixed(0) }}%</Badge
+            >
+        </div>
+
+        <CardContent class="p-4">
+            <h3 class="mb-2 flex items-center justify-between">
+                <span
+                    class="font-semibold group-hover:text-purple-600 transition-colors"
+                >
+                    {{ translations?.name }}
+                </span>
+
+                <template
+                    v-if="
+                        product.status === 'in-stock' &&
+                        product.quantityInInventory <= 10
+                    "
+                >
+                    <Badge class="bg-orange-100 text-orange-700 text-xs">
+                        ¡Últimas
+                        {{ product.quantityInInventory }}!
+                    </Badge>
+                </template>
+
+                <template v-if="product.status === 'out-stock'">
+                    <Badge class="bg-red-100 text-red-700 text-xs"
+                        >Agotado</Badge
+                    >
+                </template>
+
+                <template v-if="product.status === 'soon'">
+                    <Badge class="bg-blue-100 text-blue-700 text-xs"
+                        >Próximamente</Badge
+                    >
+                </template>
+            </h3>
+
+            <StarRatings
+                :average="product.rating.average"
+                :count="product.rating.count"
+                class="mb-2"
+            />
+
+            <div class="flex flex-wrap gap-1 mb-2">
+                <Badge
+                    v-for="category in localizedCategories"
+                    :key="category.id"
+                    variant="outline"
+                    class="text-xs px-1 py-0 h-5"
+                >
+                    {{ category.translations.name }}
+                </Badge>
+
+                <template v-if="localizedCategories.length > 2">
+                    <Badge variant="outline" class="text-xs px-1 py-0 h-5">
+                        +{{ localizedCategories.length - 2 }}
+                    </Badge>
+                </template>
+            </div>
+
+            <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                    <template v-if="product.discount.value !== 0">
+                        <span class="font-bold text-lg">
+                            {{
+                                product.fullPrice
+                                    .multiply(1 - product.discount.value)
+                                    .format()
+                            }}
+                        </span>
+                        <span class="text-sm text-gray-500 line-through">
+                            {{ product.fullPrice.format() }}
+                        </span>
+                    </template>
+
+                    <template v-else>
+                        <span class="font-semibold text-lg">
+                            {{ product.fullPrice.format() }}
+                        </span>
+                    </template>
+
+                    <div class="font-semibold">
+                        {{ product.currency }}
+                    </div>
+                </div>
+                <Button
+                    size="sm"
+                    class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 cursor-pointer"
+                    @click="openAddToCardModal()"
+                >
+                    <ShoppingBag class="h-3 w-3" />
+                </Button>
+            </div>
+        </CardContent>
+    </Card>
+</template>

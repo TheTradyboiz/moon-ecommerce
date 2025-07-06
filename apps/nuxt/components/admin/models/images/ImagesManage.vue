@@ -123,21 +123,7 @@
             });
         });
 
-        $eventBus.on("images:refresh", () => {
-            refresh()?.then(() => {
-                nextTick(() => {
-                    if (!masonryGrid.value) return;
-                    masonryGrid.value.renderItems();
-                });
-            });
-        });
-
-        $eventBus.on("reload:open:modal", () => {
-            if (modal.currentModalKey.value === "images:upload") {
-                openImagesUploadModal();
-                return;
-            }
-        });
+        // TODO: modals i18n
     });
 
     onBeforeUnmount(() => {
