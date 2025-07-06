@@ -22,6 +22,9 @@ export const socketUsers = pgTable(
         connectedAt: timestamp("connected_at", { withTimezone: true })
             .notNull()
             .defaultNow(),
+        lastActive: timestamp("last_active", { withTimezone: true })
+            .notNull()
+            .defaultNow(),
     },
     (table) => [
         primaryKey({ columns: [table.socketId, table.userId] }),
