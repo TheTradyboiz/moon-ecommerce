@@ -39,7 +39,7 @@
             modal.loadComponent({
                 loader: () =>
                     import(
-                        "~/components/models/products/ProductsAddToCardModal.vue"
+                        "~/components/models/products/ProductsAddToCartModal.vue"
                     ),
                 props: {
                     product,

@@ -123,7 +123,7 @@
             });
         });
 
-        // TODO: modals i18n
+        $eventBus.on("images:refresh", () => refresh());
     });
 
     onBeforeUnmount(() => {
