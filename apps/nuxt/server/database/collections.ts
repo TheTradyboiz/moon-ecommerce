@@ -49,6 +49,7 @@ export const collectionsTranslations = pgTable("collections_translations", {
         }),
     name: varchar("name", { length: 255 }).notNull(),
     description: text("description"),
+    longDescription: text("long_description"),
 });
 
 export const collectionTranslationsRelations = relations(

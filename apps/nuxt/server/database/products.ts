@@ -70,7 +70,8 @@ export const productsTranslations = pgTable("product_translations", {
         }),
     name: varchar("name", { length: 255 }).notNull(),
     description: text("description"),
-    specs: jsonb("specs"),
+    longDescription: text("long_description"),
+    specs: jsonb("specs").array(),
 });
 
 export const productsTranslationsRelations = relations(

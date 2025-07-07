@@ -34,6 +34,15 @@ type Result<T> =
     | { status: "success"; data: T }
     | { status: "error"; error: unknown };
 
+type ProductSpecs =
+    | {
+          type: "section";
+          data: Record<string, string>;
+      }
+    | { type: "table"; data: Record<string, string | string[] | boolean>[] }
+    | { type: "list"; data: string[] }
+    | { type: "chart"; data: { labels: string[]; values: number[] } };
+
 const Locales = {
     en: "en-US",
     es: "es-ES",
@@ -224,12 +233,16 @@ async function InsertCollectionsTranslations(
                         {
                             name: `Collection Name ${collection.id}`,
                             description: `Collection Description ${collection.id}`,
+                            longDescription:
+                                "Voluptate sunt anim mollit adipisicing commodo ipsum labore enim ex enim veniam fugiat culpa irure. Ipsum ipsum proident qui qui dolore nisi sunt ullamco ex nulla cillum. Id pariatur fugiat irure laboris commodo qui.",
                             collectionId: collection.id,
                             locale: Locales.en,
                         },
                         {
                             name: `Nombre de Colleccion ${collection.id}`,
                             description: `Descripcion de la Collecion ${collection.id}`,
+                            longDescription:
+                                "Est laboris laboris ullamco excepteur officia id aliqua velit exercitation anim ut ea. Id officia magna ipsum proident culpa labore labore nulla eiusmod et enim elit enim proident. Id anim tempor cillum fugiat veniam esse. Duis et qui qui incididunt ex nulla occaecat nostrud id. Consequat id pariatur irure do sit mollit exercitation. Sit voluptate dolore velit cupidatat ea qui.",
                             collectionId: collection.id,
                             locale: Locales.es,
                         },
@@ -268,6 +281,73 @@ async function InsertProducts(db: Connection) {
         .returning();
 }
 
+function generateRandomSpecs(): ProductSpecs[] {
+    const types = ["section", "table", "list", "chart"] as const;
+
+    return Array.from({ length: getRandomCount(1, 3) }).map(() => {
+        const randomType = types[Math.floor(Math.random() * types.length)];
+
+        if (randomType === "section") {
+            return {
+                type: "section",
+                data: {
+                    [`key_${Math.random().toString(36).substring(2, 8)}`]:
+                        Math.random().toFixed(2),
+                    [`key_${Math.random().toString(36).substring(2, 8)}`]:
+                        Math.random() > 0.5 ? "value" : "another value",
+                },
+            };
+        }
+
+        if (randomType === "table") {
+            const labels = Array.from({ length: 3 }).map(
+                () => `Label_${Math.random().toString(36).substring(2, 8)}`,
+            );
+            const rows = Array.from({ length: 3 }).map(() => {
+                const row: Record<string, string | boolean> = {};
+                labels.forEach((label) => {
+                    row[label] =
+                        Math.random() > 0.5
+                            ? Math.random().toFixed(2)
+                            : "value";
+                });
+                return row;
+            });
+
+            const labelRow: Record<string, string | string[] | boolean> = {
+                labelRow: true,
+                labels,
+            };
+
+            return {
+                type: "table",
+                data: [labelRow, ...rows],
+            };
+        }
+
+        if (randomType === "list") {
+            return {
+                type: "list",
+                data: Array.from({ length: 5 }).map(
+                    () => `Item ${Math.random().toString(36).substring(2, 8)}`,
+                ),
+            };
+        }
+
+        return {
+            type: "chart",
+            data: {
+                labels: Array.from({ length: 3 }).map(
+                    () => `Label ${Math.random().toString(36).substring(2, 8)}`,
+                ),
+                values: Array.from({ length: 3 }).map(() =>
+                    parseFloat(Math.random().toFixed(2)),
+                ),
+            },
+        };
+    });
+}
+
 async function InsertProductsTranslations(
     db: Connection,
     products: InferSelectModel<typeof schema.products>[],
@@ -294,16 +374,20 @@ async function InsertProductsTranslations(
                         {
                             name: `Producto ${product.id}`,
                             description: `Descripcion ${product.id}`,
+                            longDescription:
+                                "Pariatur consequat dolor id eu Lorem cupidatat culpa aute non sint dolore quis reprehenderit excepteur. Amet voluptate officia eiusmod veniam quis nisi ipsum voluptate occaecat occaecat. Sint tempor mollit id dolore.",
                             productId: product.id,
                             locale: Locales.es,
-                            specs: {},
+                            specs: generateRandomSpecs(),
                         },
                         {
                             name: `Product ${product.id}`,
                             description: `Description ${product.id}`,
+                            longDescription:
+                                "Mollit ullamco esse sit eu amet aute excepteur laborum culpa. Consequat et mollit dolor irure officia anim est id et consectetur velit dolore. Nulla cupidatat laboris cupidatat eiusmod magna amet ullamco non consectetur consectetur cillum.",
                             productId: product.id,
                             locale: Locales.en,
-                            specs: {},
+                            specs: generateRandomSpecs(),
                         },
                     ])
                     .onConflictDoNothing();
@@ -373,7 +457,7 @@ export async function InsertCategoriesTranslations(
         );
     });
 
-    consola.info("CategoriesTranslations inserted");
+    consola.success("CategoriesTranslations inserted");
 }
 
 export async function seed() {
