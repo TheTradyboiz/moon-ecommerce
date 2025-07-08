@@ -93,7 +93,7 @@ export default function (
                             }),
                         ),
                     })),
-                    rating: { ...product.rating },
+                    ratings: { ...product.ratings },
                     translations: product.translations.map((translation) => ({
                         ...translation,
                     })),

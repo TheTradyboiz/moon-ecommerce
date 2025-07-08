@@ -164,7 +164,7 @@ export default defineWrappedResponseHandler(
                     categories: processedCategories,
                     mainImage: await processImage(primaryImage.image, "card"),
                     imageCount: processedImages.length,
-                    rating: {
+                    ratings: {
                         average: calculateAverage(
                             product.ratings.map((rating) => rating.value),
                             1,
@@ -172,6 +172,7 @@ export default defineWrappedResponseHandler(
                         ),
                         count: product.ratings.length,
                     },
+                    reservedQuantity: product.reservedQuantity,
                 } satisfies ArrayType<Schema["data"]>;
             }),
         );

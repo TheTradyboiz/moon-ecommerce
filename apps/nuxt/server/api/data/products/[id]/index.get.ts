@@ -1,0 +1,115 @@
+import { pipe } from "effect";
+import z from "zod";
+
+type SuccessCode = "product-sent";
+
+interface Schema {
+    data: Prettify<
+        Models.Product.Base & {
+            mainImage: Models.Image.Base;
+            images: Models.Image.Base[];
+        }
+    >;
+}
+
+const Parameters = z.object({
+    id: z.coerce.number(),
+});
+
+export default defineWrappedResponseHandler(
+    async (event): ServerResponse.Async<SuccessCode, Schema> => {
+        const params = getRouterParams(event);
+        const { id } = Parameters.parse(params);
+
+        const product = await useDrizzle().query.products.findFirst({
+            with: {
+                categories: {
+                    columns: { categoryId: true },
+                },
+                images: { columns: { imageId: true, isPrimary: true } },
+                ratings: { columns: { value: true } },
+                translations: true,
+            },
+            where: eq(tables.products.id, id),
+        });
+
+        if (!product)
+            throw createError({
+                statusCode: 400,
+                statusMessage: "object_not_found",
+            });
+
+        const imagesIds = product.images.map((image) => image.imageId);
+        const categoryIds = product.categories.map(
+            (category) => category.categoryId,
+        );
+
+        const [images, categories] = await Promise.all([
+            useDrizzle()
+                .select()
+                .from(tables.images)
+                .where(inArray(tables.images.id, imagesIds)),
+
+            useDrizzle().query.categories.findMany({
+                with: {
+                    translations: true,
+                },
+                where: inArray(tables.categories.id, categoryIds),
+            }),
+        ]);
+
+        const processedImages = await Promise.all(
+            images.map(async (image) => processImage(image, "card")),
+        );
+
+        const processedCategories = categories.map((category) => ({
+            ...category,
+            translations: category.translations.map((translation) => ({
+                name: translation.name,
+                description: translation.description,
+                locale: translation.locale,
+            })),
+        }));
+
+        const mainImage =
+            pipe(
+                product.images.find((image) => image.isPrimary),
+                (image) => {
+                    if (!image) return;
+
+                    const processedImage = processedImages.find(
+                        (img) => img.id === image.imageId,
+                    );
+
+                    if (!processedImage) return;
+
+                    return processedImage;
+                },
+            ) ||
+            processedImages.sort(
+                (a, b) =>
+                    new Date(b.createdAt).getTime() -
+                    new Date(a.createdAt).getTime(),
+            )[0];
+
+        return {
+            code: "product-sent",
+            data: {
+                ...product,
+                ratings: {
+                    average: calculateAverage(
+                        product.ratings.map((rating) => rating.value),
+                        1,
+                        0,
+                    ),
+                    count: product.ratings.length,
+                },
+                mainImage,
+                images: processedImages.filter(
+                    (image) => image.id !== mainImage.id,
+                ),
+                categories: processedCategories,
+            },
+        };
+    },
+);

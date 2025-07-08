@@ -83,7 +83,7 @@ export default defineWrappedResponseHandler(
                     createdAt: collection.createdAt,
                     activeUntil: collection.activeUntil,
                     productCount: collection.products.length,
-                    rating: {
+                    ratings: {
                         average: calculateAverage(
                             collection.ratings.map((rating) => rating.value),
                             1,

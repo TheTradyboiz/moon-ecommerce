@@ -106,8 +106,8 @@
             </h3>
 
             <StarRatings
-                :average="product.rating.average"
-                :count="product.rating.count"
+                :average="product.ratings.average"
+                :count="product.ratings.count"
                 class="mb-2"
             />
 

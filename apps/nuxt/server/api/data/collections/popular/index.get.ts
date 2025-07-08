@@ -31,7 +31,7 @@ export default defineWrappedResponseHandler(
                     name: t.name,
                     description: t.description,
                 })),
-                rating: {
+                ratings: {
                     average: calculateAverage(
                         collection.ratings.map((rating) => rating.value),
                         1,
@@ -44,8 +44,8 @@ export default defineWrappedResponseHandler(
                 const PRODUCT_WEIGHT = 0.4;
                 const RATING_WEIGHT = 0.6;
 
-                const normalizedRatingA = a.rating.average * 20;
-                const normalizedRatingB = b.rating.average * 20;
+                const normalizedRatingA = a.ratings.average * 20;
+                const normalizedRatingB = b.ratings.average * 20;
 
                 const scoreA =
                     a.productCount * PRODUCT_WEIGHT +

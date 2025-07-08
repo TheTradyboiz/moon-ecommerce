@@ -30,8 +30,8 @@
                 {{ translations?.name }}
             </h3>
             <StarRatings
-                :average="product.rating.average"
-                :count="product.rating.count"
+                :average="product.ratings.average"
+                :count="product.ratings.count"
             />
             <div class="flex items-center space-x-2">
                 <template v-if="product.discount.value !== 0">

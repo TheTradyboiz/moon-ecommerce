@@ -23,7 +23,6 @@
                     <Carousel
                         v-slot="{ scrollNext, scrollPrev }"
                         class="relative group"
-                        :opts="{ loop: true }"
                         :class="{ 'lg:order-2': index % 2 === 1 }"
                     >
                         <CarouselContent>

@@ -53,7 +53,7 @@ declare global {
             type Base = Prettify<
                 InferSelectModel<typeof tables.collections> & {
                     translations: Models.Collection.Translation[];
-                    rating: Models.Rating;
+                    ratings: Models.Rating;
                 }
             >;
         }
@@ -86,7 +86,7 @@ declare global {
             type Base = Prettify<
                 InferSelectModel<typeof tables.products> & {
                     categories: Models.Category.Base[];
-                    rating: Models.Rating;
+                    ratings: Models.Rating;
                     translations: Models.Product.Translation[];
                 }
             >;

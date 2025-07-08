@@ -1,4 +1,5 @@
-import { H3Error, type EventHandler, type EventHandlerRequest } from "h3";
+import { H3Error } from "h3";
+import type { EventHandler, EventHandlerRequest } from "h3";
 import { z } from "zod";
 
 export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
