@@ -38,6 +38,7 @@ export const products = pgTable("products", {
     sku: text("sku").notNull(),
     status: productStatus("status").default("in-stock").notNull(),
     quantityInInventory: integer("quantity_in_inventory").notNull().default(1),
+    reservedQuantity: integer("reserved_quantity").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true })
         .defaultNow()
         .notNull(),
