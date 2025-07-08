@@ -13,9 +13,9 @@
 
 <template>
     <div>
-        <LazyCollectionsListHero hydrate-never />
-        <CollectionsListFeaturedSection />
-        <LazyCollectionsListRestSection hydrate-on-visble />
-        <LazyCollectionsListCTA hydrate-on-interaction class="mt-4" />
+        <LazyModelsCollectionsListHero hydrate-never />
+        <ModelsCollectionsListFeaturedSection />
+        <LazyModelsCollectionsListRestSection hydrate-on-visble />
+        <LazyModelsCollectionsListCTA hydrate-on-interaction class="mt-4" />
     </div>
 </template>

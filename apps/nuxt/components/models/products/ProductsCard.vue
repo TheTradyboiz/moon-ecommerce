@@ -155,8 +155,16 @@
                 </div>
 
                 <div class="space-x-2 flex items-center">
-                    <Button variant="outline">
-                        See details
+                    <Button variant="outline" as-child>
+                        <NuxtLink
+                            :to="
+                                $localeRoute({
+                                    path: `/products/${product.id}`,
+                                })
+                            "
+                        >
+                            See details
+                        </NuxtLink>
                     </Button>
 
                     <Button

@@ -60,7 +60,7 @@
             <Title v-if="localizedData">{{ localizedData.name }}</Title>
         </Head>
 
-        <CollectionsDetailHero />
+        <ModelsCollectionsDetailHero />
 
         <section class="py-8 border-y">
             <div class="container px-4">
