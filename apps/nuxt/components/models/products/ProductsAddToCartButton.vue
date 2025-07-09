@@ -92,12 +92,29 @@
 
 <i18n lang="yaml">
 en-US:
+    add_product:
+        added:
+            title: "Product added to the cart"
+            description: "The product has been successfully added"
+        updated:
+            title: "Quantity updated"
+            description: "The quantity of the product in the cart has been modified"
+
     title: "Add to Cart"
+
     buttons:
         out_of_stock: "Out of Stock"
         coming_soon: "Coming Soon"
 
 es-ES:
+    add_product:
+        added:
+            title: "Producto agregado al carrito"
+            description: "El producto ha sido añadido exitosamente"
+        updated:
+            title: "Cantidad actualizada"
+            description: "La cantidad del producto en el carrito ha sido modificada"
+
     title: "Agregar al carrito"
     buttons:
         out_of_stock: "Producto Agotado"

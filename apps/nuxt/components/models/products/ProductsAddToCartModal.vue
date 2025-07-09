@@ -4,6 +4,7 @@
     }
 
     const { product } = defineProps<Props>();
+    const modal = useModal();
 
     const { t } = useI18n({ useScope: "local" });
 
@@ -25,9 +26,11 @@
             <ModelsProductsAddToCartModalAvailability :product="product" />
 
             <div v-if="product.status === 'in-stock'" class="space-y-4">
-                <ModelsProductsAddToCartModalQuantitySelector
+                <ModelsProductsQuantitySelector
                     v-model:model-value="quantity"
-                    :max-quantity="product.quantityInInventory"
+                    :max-quantity="
+                        product.quantityInInventory - product.reservedQuantity
+                    "
                 />
 
                 <div class="bg-gray-50 dark:bg-gray-800/40 rounded-lg p-4">
@@ -42,7 +45,7 @@
                 </div>
             </div>
 
-            <ModelsProductsAddToCartModalFeatures />
+            <ModelsProductsFeatures />
 
             <div class="flex flex-col sm:flex-row gap-3">
                 <ModelsProductsAddToCartButton
@@ -51,7 +54,14 @@
                     :quantity="quantity"
                 />
 
-                <Button class="h-12"> See details </Button>
+                <Button class="h-12" as-child>
+                    <NuxtLink
+                        :to="$localeRoute({ path: `/products/${product.id}` })"
+                        @click="modal.open.value = false"
+                    >
+                        See details
+                    </NuxtLink>
+                </Button>
 
                 <DialogClose as-child>
                     <Button variant="ghost" class="sm:w-auto h-12">
@@ -74,27 +84,11 @@
 
 <i18n lang="yaml">
 en-US:
-    add_product:
-        added:
-            title: "Product added to the cart"
-            description: "The product has been successfully added"
-        updated:
-            title: "Quantity updated"
-            description: "The quantity of the product in the cart has been modified"
-
     products:
         total_label: "Total"
         continue_button: "Continue Shopping"
 
 es-ES:
-    add_product:
-        added:
-            title: "Producto agregado al carrito"
-            description: "El producto ha sido añadido exitosamente"
-        updated:
-            title: "Cantidad actualizada"
-            description: "La cantidad del producto en el carrito ha sido modificada"
-
     products:
         total_label: "Total"
         continue_button: "Continuar Viendo"

@@ -20,7 +20,7 @@
 
 <template>
     <DialogContent
-        class="max-w-[80dvw] sm:max-w-[65dvw] w-full max-h-[90vh] p-0 flex flex-col"
+        class="max-w-[80dvw] sm:max-w-[65dvw] w-full h-[80vh] max-h-[90vh] p-0 flex flex-col"
     >
         <DialogHeader class="px-6 py-4 border-b flex-shrink-0">
             <DialogTitle class="text-xl font-semibold">{{
@@ -55,7 +55,7 @@
                     >
                         <NuxtImg
                             :src="selectedImage?.image?.image"
-                            class="max-w-full max-h-full object-contain rounded-lg shadow-xl"
+                            class="w-full h-full object-cover rounded-lg shadow-xl"
                         />
                     </div>
                 </div>

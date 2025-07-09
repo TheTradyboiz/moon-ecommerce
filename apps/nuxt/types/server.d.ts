@@ -78,9 +78,55 @@ declare global {
         }
 
         namespace Product {
-            type Translation = Pick<
-                InferSelectModel<typeof tables.productsTranslations>,
-                "name" | "description" | "locale" | "specs"
+            type SpecsTableLabelRow = {
+                labelRow: true;
+                labels: string[];
+            };
+
+            type SpecsTableRow = {
+                labelRow: never;
+                [key: string]: string | number | boolean;
+            };
+
+            type SpecsTable = {
+                type: "table";
+                data: [
+                    Models.Product.SpecsTableLabelRow,
+                    ...Models.Product.SpecsTableRow[],
+                ];
+            };
+
+            type SpecsChart = {
+                type: "chart";
+                data: { labels: string[]; values: number[] };
+            };
+
+            type SpecsList = {
+                type: "list";
+                data: string[];
+            };
+
+            type SpecsSection = {
+                type: "section";
+                data: Record<string, string>;
+            };
+
+            type Specs =
+                | Models.Product.SpecsTable
+                | Models.Product.SpecsChart
+                | Models.Product.SpecsList
+                | Models.Product.SpecsSection;
+
+            type Translation = ChangeProperties<
+                Pick<
+                    InferSelectModel<typeof tables.productsTranslations>,
+                    | "name"
+                    | "description"
+                    | "locale"
+                    | "specs"
+                    | "longDescription"
+                >,
+                { specs: Models.Product.Specs[] | null }
             >;
 
             type Base = Prettify<

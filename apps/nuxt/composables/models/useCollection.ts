@@ -96,6 +96,7 @@ export default function (
                     ratings: { ...product.ratings },
                     translations: product.translations.map((translation) => ({
                         ...translation,
+                        specs: translation.specs as Models.Product.Specs[],
                     })),
                     mainImage: {
                         ...product.mainImage,

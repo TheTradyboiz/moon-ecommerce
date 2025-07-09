@@ -28,7 +28,7 @@
         <Label class="text-lg font-semibold">{{
             t("label")
         }}</Label>
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-6">
             <Button
                 variant="outline"
                 size="icon"
