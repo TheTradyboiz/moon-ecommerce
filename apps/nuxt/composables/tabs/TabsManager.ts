@@ -1,89 +1,86 @@
-const modules = import.meta.glob("~/components/**/*.vue");
-const componentRegistry = Object.fromEntries(
-    Object.entries(modules).map(([path, loader]) => {
-        const name = path.split("/").pop()?.replace(".vue", "") || "";
-        return [name, loader];
-    }),
-) as Record<string, () => Promise<{ default: Component }>>;
+import type { ShallowRef } from "vue";
 
-export class TabsManager {
-    #tabs: Ref<Components.TabManager.TabDefinition[]>;
-    #activeTab: Ref<Components.TabManager.TabDefinition>;
+export class TabsManager<C extends Component> {
+    #loadedComponents: ShallowRef<
+        Map<string, Components.TabManager.LoadedComponent<C>>
+    >;
 
-    constructor(
-        initialTabs: Components.TabManager.TabDefinition[],
-        stateKey: string,
+    #activeTabValue: ShallowRef<string | null>;
+
+    constructor(initialTabs: Components.TabManager.TabDefinition<C>[]) {
+        this.#loadedComponents = shallowRef(
+            new Map<string, Components.TabManager.LoadedComponent<C>>(),
+        );
+
+        this.#activeTabValue = shallowRef<string | null>(null);
+
+        this.#preloadComponents(initialTabs);
+
+        if (initialTabs.length > 0)
+            this.#activeTabValue.value = initialTabs[0].meta.value;
+    }
+
+    async #preloadComponents(tabs: Components.TabManager.TabDefinition<C>[]) {
+        await Promise.all(tabs.map((tab) => this.#loadComponent(tab)));
+    }
+
+    async #loadComponent(tab: Components.TabManager.TabDefinition<C>) {
+        if (this.#loadedComponents.value.has(tab.meta.value)) return;
+
+        const component = defineAsyncComponent({
+            loader: tab.component,
+        });
+
+        this.#loadedComponents.value.set(tab.meta.value, {
+            meta: tab.meta,
+            props: tab.props,
+            component: markRaw(component),
+        });
+    }
+
+    async setActiveTab(tabValue: Components.TabManager.TabMeta["value"]) {
+        if (!this.#loadedComponents.value.has(tabValue)) return;
+
+        const previousTab = this.#loadedComponents.value.get(tabValue)!;
+
+        if (previousTab.meta.actomic)
+            this.#loadedComponents.value.delete(previousTab.meta.value);
+
+        this.#activeTabValue.value = tabValue;
+    }
+
+    async addTab(
+        tab: Components.TabManager.TabDefinition<C>,
+        setActive = false,
     ) {
-        this.#tabs = useState(`tabs:${stateKey}`, () =>
-            initialTabs.filter((tab) => componentRegistry[tab.component]),
-        );
+        await this.#loadComponent(tab);
 
-        if (!this.#tabs.value.length)
-            throw createError({
-                statusCode: 400,
-                statusMessage: "at least one tab should be provided",
-            });
+        if (setActive) this.#activeTabValue.value = tab.meta.value;
+    }
 
-        this.#activeTab = useState<Components.TabManager.TabDefinition>(
-            `active:${stateKey}`,
-            () => this.tabs.value[0],
-        );
+    get activeTabValue() {
+        return readonly(this.#activeTabValue);
     }
 
     get tabs() {
-        return readonly(this.#tabs);
-    }
-
-    get activeTab() {
-        return readonly(this.#activeTab);
+        return computed(() => {
+            return Array.from(this.#loadedComponents.value.values());
+        });
     }
 
     get component() {
         return computed(() => {
-            if (!this.#activeTab.value) return;
-
-            const component = defineAsyncComponent({
-                loader: componentRegistry[this.#activeTab.value.component],
-            });
-
-            if (!component) return;
-
-            return markRaw(component);
+            if (!this.#activeTabValue.value) return;
+            return this.#loadedComponents.value.get(this.#activeTabValue.value)
+                ?.component;
         });
     }
 
-    addTab(...items: Components.TabManager.TabDefinition[]) {
-        const existingValues = new Set(
-            this.#tabs.value.map((tab) => tab.meta.value),
-        );
-        const newItems = items.filter(
-            (item) =>
-                !existingValues.has(item.meta.value) &&
-                componentRegistry[item.component],
-        );
-
-        if (newItems.length > 0) {
-            this.#tabs.value = [...this.#tabs.value, ...newItems];
-        }
-    }
-
-    removeTab(value: Components.TabManager.TabMeta["value"]) {
-        if (this.#activeTab.value?.meta.value === value) return;
-
-        this.#tabs.value = this.#tabs.value.filter(
-            (tab) => tab.meta.value !== value,
-        );
-    }
-
-    setActiveTab(value: Components.TabManager.TabMeta["value"]) {
-        const previousTab = this.#activeTab.value;
-        const newTab = this.#tabs.value.find((tab) => tab.meta.value === value);
-
-        if (!newTab) return;
-
-        this.#activeTab.value = newTab;
-
-        if (previousTab?.meta.actomic)
-            nextTick(() => this.removeTab(previousTab.meta.value));
+    get props() {
+        return computed(() => {
+            if (!this.#activeTabValue.value) return;
+            return this.#loadedComponents.value.get(this.#activeTabValue.value)
+                ?.props;
+        });
     }
 }

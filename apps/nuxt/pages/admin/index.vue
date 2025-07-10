@@ -11,25 +11,28 @@
         middleware: ["admin"],
     });
 
-    const { tabs, activeTab, setActiveTab, component } = useAdminTabs();
+    const tabs = useAdminTabs();
 </script>
 
 <template>
     <section class="w-full">
-        <Tabs :model-value="activeTab!.meta.value">
+        <Tabs :model-value="tabs.activeTabValue.value!">
             <TabsList>
                 <TabsTrigger
-                    v-for="{ meta } in tabs"
-                    :key="meta.value"
-                    :value="meta.value"
+                    v-for="tab in tabs.tabs.value"
+                    :key="tab.meta.value"
+                    :value="tab.meta.value"
                     class="flex-1"
-                    @click="setActiveTab(meta.value)"
+                    @click="tabs.setActiveTab(tab.meta.value)"
                 >
-                    {{ $t(meta.label) }}
+                    {{ $t(tab.meta.label) }}
                 </TabsTrigger>
             </TabsList>
-            <TabsContent :value="activeTab!.meta.value">
-                <component :is="component" />
+            <TabsContent :value="tabs.activeTabValue.value!">
+                <component
+                    :is="tabs.component.value"
+                    v-bind="tabs.props.value"
+                />
             </TabsContent>
         </Tabs>
     </section>

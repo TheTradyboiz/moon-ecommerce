@@ -113,9 +113,16 @@ declare global {
                 actomic?: boolean;
             }
 
-            interface TabDefinition {
+            interface TabDefinition<C extends Component> {
                 meta: TabMeta;
-                component: string;
+                component: Modal.ComponentLoader<C>;
+                props?: Modal.ComponentProps<C>;
+            }
+
+            interface LoadedComponent<C extends Component> {
+                meta: TabMeta;
+                component: C;
+                props?: Modal.ComponentProps<C>;
             }
         }
 

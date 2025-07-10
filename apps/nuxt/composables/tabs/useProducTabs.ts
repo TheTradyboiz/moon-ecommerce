@@ -1,17 +1,4 @@
 export default function () {
-    const manager = new TabsManager(
-        [
-            {
-                meta: {
-                    label: "Description",
-                    value: "description",
-                    actomic: false,
-                },
-                component: "ModelsProductsDescription",
-            },
-        ],
-        "product:tabs",
-    );
-
+    const manager = new TabsManager([]);
     return manager;
 }
