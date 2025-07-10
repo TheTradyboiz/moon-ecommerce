@@ -23,7 +23,7 @@
 
 <template>
     <div class="space-y-2">
-        <Label>{{ t("label") }}</Label>
+        <Label>{{ t("models.categories.label") }}</Label>
         <div class="flex flex-wrap gap-2">
             <Badge
                 v-for="category in localizedCategories"
@@ -36,11 +36,3 @@
         </div>
     </div>
 </template>
-
-<i18n lang="yaml">
-en-US:
-    label: "Categories"
-
-es-ES:
-    label: "Categorias"
-</i18n>

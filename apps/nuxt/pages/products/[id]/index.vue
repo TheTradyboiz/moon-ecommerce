@@ -28,6 +28,7 @@
     } = useProduct({ id });
     const breadcrumbs = useBreadcrumb();
     const modal = useModal();
+    const tabs = useProducTabs();
 
     const quantity = ref(1);
     const total = computed(() => {
@@ -38,27 +39,25 @@
             .multiply(quantity.value);
     });
 
-    const selectedImage = useState<Models.Image.Base | undefined>(
-        () => mainImage.value,
-    );
+    const selectedImage = useState<Models.Image.Base | undefined>();
 
     const stockMessage = computed(() => {
         if (!product.value) return;
 
         if (product.value.status === "in-stock") {
             if (product.value.quantityInInventory <= 10) {
-                return t("stock_status.limited", {
+                return t("models.products.stock_status.limited", {
                     count: product.value.quantityInInventory,
                 });
             }
-            return t("stock_status.available");
+            return t("models.products.stock_status.available");
         }
 
         if (product.value.status === "out-stock") {
-            return t("stock_status.unavailable");
+            return t("models.products.stock_status.unavailable");
         }
 
-        return t("stock_status.coming_soon");
+        return t("models.products.stock_status.coming_soon");
     });
 
     function openGalleryModal() {
@@ -78,6 +77,7 @@
         modal.open.value = true;
     }
 
+    // TODO: this into a separated function with i18n
     function handleShare() {
         navigator.clipboard
             .writeText(window.location.toString())
@@ -99,6 +99,24 @@
                         type: "link",
                     },
                 });
+
+                tabs.addTab(
+                    {
+                        meta: {
+                            label: "models.products.long_description",
+                            value: "description",
+                            actomic: false,
+                        },
+                        component: () =>
+                            import(
+                                "~/components/models/products/ProductsDescription.vue"
+                            ),
+                        props: {
+                            description: localizedData.value.longDescription,
+                        },
+                    },
+                    true,
+                );
             },
             { immediate: true, once: true, flush: "post" },
         );
@@ -107,16 +125,20 @@
 
 <template>
     <section>
+        <Head>
+            <Title v-if="localizedData">{{ localizedData.name }}</Title>
+        </Head>
+
         <section class="py-8">
             <div class="container px-4 mx-auto">
                 <div class="grid lg:grid-cols-2 gap-12">
                     <div class="space-y-4">
                         <div
-                            v-if="selectedImage"
+                            v-if="mainImage"
                             class="relative aspect-square bg-gray-100 rounded-lg overflow-hidden"
                         >
                             <NuxtImg
-                                :src="selectedImage.image"
+                                :src="selectedImage?.image || mainImage.image"
                                 class="object-cover w-full h-full"
                             />
 
@@ -144,9 +166,12 @@
                                     :class="{
                                         'ring-2 ring-purple-600 opacity-100':
                                             image.id === selectedImage?.id ||
-                                            image.id === mainImage?.id,
+                                            (!selectedImage &&
+                                                image.id === mainImage?.id),
                                         'opacity-70 hover:opacity-100':
-                                            image.id !== selectedImage?.id,
+                                            image.id !== selectedImage?.id &&
+                                            (!!selectedImage ||
+                                                image.id !== mainImage?.id),
                                     }"
                                 />
                             </Button>
@@ -175,45 +200,57 @@
                                 :count="product.ratings.count"
                             />
 
-                            <div class="flex items-center space-x-4">
+                            <div class="flex flex-col space-y-2">
                                 <template v-if="product.discount.value !== 0">
-                                    <span
-                                        class="font-bold text-3xl text-purple-600"
-                                    >
-                                        {{
-                                            product.fullPrice
-                                                .multiply(
-                                                    1 - product.discount.value,
-                                                )
-                                                .format()
-                                        }}
-                                    </span>
-                                    <span
-                                        class="text-xl font-bold text-gray-500 dark:text-gray-400 line-through"
-                                    >
-                                        {{ product.fullPrice.format() }}
-                                    </span>
+                                    <div class="flex items-center space-x-2">
+                                        <span
+                                            class="font-bold text-3xl text-purple-600"
+                                        >
+                                            {{
+                                                product.fullPrice
+                                                    .multiply(
+                                                        1 -
+                                                            product.discount
+                                                                .value,
+                                                    )
+                                                    .format()
+                                            }}
+                                        </span>
+                                        <div class="font-semibold">
+                                            {{ product.currency }}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span
+                                            class="text-xl font-bold text-gray-500 dark:text-gray-400 line-through"
+                                        >
+                                            {{ product.fullPrice.format() }}
+                                        </span>
 
-                                    <Badge class="text-white bg-red-500">
-                                        -
-                                        {{
-                                            product.discount
-                                                .multiply(100)
-                                                .value.toFixed(0)
-                                        }}
-                                        %
-                                    </Badge>
+                                        <Badge class="text-white bg-red-500">
+                                            -
+                                            {{
+                                                product.discount
+                                                    .multiply(100)
+                                                    .value.toFixed(0)
+                                            }}
+                                            %
+                                        </Badge>
+                                    </div>
                                 </template>
 
                                 <template v-else>
-                                    <span class="font-semibold text-lg">
-                                        {{ product.fullPrice.format() }}
-                                    </span>
+                                    <div class="flex items-center space-x-2">
+                                        <span
+                                            class="font-bold text-3xl text-purple-600"
+                                        >
+                                            {{ product.fullPrice.format() }}
+                                        </span>
+                                        <div class="font-semibold">
+                                            {{ product.currency }}
+                                        </div>
+                                    </div>
                                 </template>
-
-                                <div class="font-semibold">
-                                    {{ product.currency }}
-                                </div>
                             </div>
 
                             <div class="space-y-2">
@@ -308,28 +345,34 @@
             </div>
         </section>
 
-        <section class="py-16">
+        <section class="py-8">
             <div class="container px-4 mx-auto">
-                <!-- Tabs -->
+                <Tabs
+                    v-if="tabs.tabs.value && tabs.activeTabValue.value"
+                    :model-value="tabs.activeTabValue.value!"
+                    class="max-w-4xl mx-auto"
+                >
+                    <TabsList class="flex flex-wrap w-full px-2">
+                        <TabsTrigger
+                            v-for="tab in tabs.tabs.value"
+                            :key="tab.meta.value"
+                            :value="tab.meta.value"
+                            @click="tabs.setActiveTab(tab.meta.value)"
+                        >
+                            {{ $t(tab.meta.label) }}
+                        </TabsTrigger>
+                    </TabsList>
+                    <TabsContent
+                        :value="tabs.activeTabValue.value!"
+                        class="mt-8"
+                    >
+                        <component
+                            :is="tabs.component.value"
+                            v-bind="tabs.props.value"
+                        />
+                    </TabsContent>
+                </Tabs>
             </div>
         </section>
     </section>
 </template>
-
-<i18n lang="yaml">
-en-US:
-    title: "Availability"
-    stock_status:
-        available: "In Stock"
-        limited: "Only {count} left"
-        unavailable: "Out of Stock"
-        coming_soon: "Coming Soon"
-
-es-ES:
-    title: "Disponibilidad"
-    stock_status:
-        available: "Disponible"
-        limited: "Solo quedan {count} unidades"
-        unavailable: "Agotado"
-        coming_soon: "Próximamente"
-</i18n>

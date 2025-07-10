@@ -194,7 +194,30 @@
                     "title": "Quantity updated",
                     "description": "The quantity of the product in the cart has been modified"
                 }
+            },
+            "buttons": {
+                "add": "Add to Cart"
             }
+        },
+        "products": {
+            "stock_status": {
+                "title": "Availability",
+                "available": "In Stock",
+                "limited": "Only {count} left",
+                "unavailable": "Out of Stock",
+                "coming_soon": "Coming Soon"
+            },
+            "long_description": "Detailed Description",
+            "quantity": "Quantity",
+            "buttons": {
+                "out_of_stock": "Out of Stock",
+                "coming_soon": "Coming Soon",
+                "continue": "Continue Shopping",
+                "details": "See details"
+            }
+        },
+        "categories": {
+            "label": "Categories"
         }
     },
     "user": {

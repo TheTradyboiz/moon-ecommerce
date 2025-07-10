@@ -7,7 +7,7 @@ export default function () {
                 actomic: false,
             },
             component: () =>
-                import("~/components/admin/models/images/ImagesManage.vue"),
+                import("~/components/models/images/ImagesManage.vue"),
         },
     ]);
 

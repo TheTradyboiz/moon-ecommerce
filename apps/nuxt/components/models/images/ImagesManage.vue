@@ -60,8 +60,7 @@
 
     function openImagesUploadModal() {
         modal.loadComponent({
-            loader: () =>
-                import("~/components/admin/models/images/ImagesUpload.vue"),
+            loader: () => import("~/components/models/images/ImagesUpload.vue"),
             key: "images:upload",
         });
 
@@ -71,9 +70,7 @@
     function openImageManageModal(image: Models.Image.Base) {
         modal.loadComponent({
             loader: () =>
-                import(
-                    "~/components/admin/models/images/ImagesManageModal.vue"
-                ),
+                import("~/components/models/images/ImagesManageModal.vue"),
             props: {
                 image,
             },

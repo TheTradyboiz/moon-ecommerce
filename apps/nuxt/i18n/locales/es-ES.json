@@ -196,7 +196,31 @@
                     "title": "Cantidad actualizada",
                     "description": "La cantidad del producto en el carrito ha sido modificada"
                 }
+            },
+            "buttons": {
+                "add": "Agregar al carrito"
             }
+        },
+        "products": {
+            "stock_status": {
+                "title": "Disponibilidad",
+                "available": "Disponible",
+                "limited": "Solo quedan {count} unidades",
+                "limited_short": "¡Últimas {count}!",
+                "unavailable": "Agotado",
+                "coming_soon": "Próximamente"
+            },
+            "long_description": "Descripcion Detallada",
+            "quantity": "Cantidad",
+            "buttons": {
+                "out_of_stock": "Producto Agotado",
+                "coming_soon": "Proximamente Disponible",
+                "continue": "Continuar Viendo",
+                "details": "Ver detalles"
+            }
+        },
+        "categories": {
+            "label": "Categories"
         }
     },
     "user": {

@@ -6,23 +6,23 @@
     const THRESHOLD = 10;
 
     const { product } = defineProps<Props>();
-    const { t } = useI18n({ useScope: "local" });
+    const { t } = useI18n();
 
     const stockMessage = computed(() => {
         if (product.status === "in-stock") {
             if (product.quantityInInventory <= 10) {
-                return t("stock_status.limited", {
+                return t("models.products.stock_status.limited", {
                     count: product.quantityInInventory,
                 });
             }
-            return t("stock_status.available");
+            return t("models.products.stock_status.available");
         }
 
         if (product.status === "out-stock") {
-            return t("stock_status.unavailable");
+            return t("models.products.stock_status.unavailable");
         }
 
-        return t("stock_status.coming_soon");
+        return t("models.products.stock_status.coming_soon");
     });
 </script>
 
@@ -30,7 +30,7 @@
     <div class="space-y-2">
         <div class="flex items-center justify-between">
             <Label class="text-sm font-medium text-gray-700">{{
-                t("title")
+                $t("models.products.stock_status.title")
             }}</Label>
             <div
                 class="flex items-center space-x-2"
@@ -70,21 +70,3 @@
         </div>
     </div>
 </template>
-
-<i18n lang="yaml">
-en-US:
-    title: "Availability"
-    stock_status:
-        available: "In Stock"
-        limited: "Only {count} left"
-        unavailable: "Out of Stock"
-        coming_soon: "Coming Soon"
-
-es-ES:
-    title: "Disponibilidad"
-    stock_status:
-        available: "Disponible"
-        limited: "Solo quedan {count} unidades"
-        unavailable: "Agotado"
-        coming_soon: "Próximamente"
-</i18n>

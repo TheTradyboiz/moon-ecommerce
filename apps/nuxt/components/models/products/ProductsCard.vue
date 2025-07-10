@@ -83,25 +83,32 @@
                 <template
                     v-if="
                         product.status === 'in-stock' &&
-                        product.quantityInInventory <= 10
+                        product.quantityInInventory -
+                            product.reservedQuantity <=
+                            10
                     "
                 >
                     <Badge class="bg-orange-100 text-orange-700 text-xs">
-                        ¡Últimas
-                        {{ product.quantityInInventory }}!
+                        {{
+                            $t("models.products.stock_status.limited_short", {
+                                count:
+                                    product.quantityInInventory -
+                                    product.reservedQuantity,
+                            })
+                        }}
                     </Badge>
                 </template>
 
                 <template v-if="product.status === 'out-stock'">
-                    <Badge class="bg-red-100 text-red-700 text-xs"
-                        >Agotado</Badge
-                    >
+                    <Badge class="bg-red-100 text-red-700 text-xs">{{
+                        $t("models.products.stock_status.unavailable")
+                    }}</Badge>
                 </template>
 
                 <template v-if="product.status === 'soon'">
-                    <Badge class="bg-blue-100 text-blue-700 text-xs"
-                        >Próximamente</Badge
-                    >
+                    <Badge class="bg-blue-100 text-blue-700 text-xs">{{
+                        $t("models.products.stock_status.coming_soon")
+                    }}</Badge>
                 </template>
             </h3>
 
@@ -163,7 +170,7 @@
                                 })
                             "
                         >
-                            See details
+                            {{ $t("models.products.buttons.details") }}
                         </NuxtLink>
                     </Button>
 

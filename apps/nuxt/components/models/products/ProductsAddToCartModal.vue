@@ -6,8 +6,6 @@
     const { product } = defineProps<Props>();
     const modal = useModal();
 
-    const { t } = useI18n({ useScope: "local" });
-
     const quantity = ref<number>(1);
     const total = computed(() => {
         return product.fullPrice
@@ -36,7 +34,7 @@
                 <div class="bg-gray-50 dark:bg-gray-800/40 rounded-lg p-4">
                     <div class="flex items-center justify-between">
                         <span class="text-lg font-semibold select-none"
-                            >{{ t("products.total_label") }}:</span
+                            >Total:</span
                         >
                         <span class="text-2xl font-bold text-purple-600">{{
                             total.format()
@@ -59,13 +57,13 @@
                         :to="$localeRoute({ path: `/products/${product.id}` })"
                         @click="modal.open.value = false"
                     >
-                        See details
+                        {{ $t("models.products.buttons.details") }}
                     </NuxtLink>
                 </Button>
 
                 <DialogClose as-child>
                     <Button variant="ghost" class="sm:w-auto h-12">
-                        {{ t("products.continue_button") }}
+                        {{ $t("models.products.buttons.continue") }}
                     </Button>
                 </DialogClose>
             </div>
@@ -81,15 +79,3 @@
         </div>
     </DialogContent>
 </template>
-
-<i18n lang="yaml">
-en-US:
-    products:
-        total_label: "Total"
-        continue_button: "Continue Shopping"
-
-es-ES:
-    products:
-        total_label: "Total"
-        continue_button: "Continuar Viendo"
-</i18n>

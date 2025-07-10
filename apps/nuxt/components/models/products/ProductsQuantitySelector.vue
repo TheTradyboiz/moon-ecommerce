@@ -10,8 +10,6 @@
     const props = withDefaults(defineProps<Props>(), { minQuantity: 1 });
     const emit = defineEmits<{ "update:modelValue": [value: number] }>();
 
-    const { t } = useI18n({ useScope: "local" });
-
     function increment() {
         if (props.modelValue < props.maxQuantity)
             emit("update:modelValue", props.modelValue + 1);
@@ -26,7 +24,7 @@
 <template>
     <div class="flex items-center justify-between">
         <Label class="text-lg font-semibold">{{
-            t("label")
+            $t("models.products.quantity")
         }}</Label>
         <div class="flex items-center space-x-6">
             <Button
@@ -56,11 +54,3 @@
         </div>
     </div>
 </template>
-
-<i18n lang="yaml">
-en-US:
-    label: "Quantity"
-
-es-ES:
-    label: "Cantidad"
-</i18n>

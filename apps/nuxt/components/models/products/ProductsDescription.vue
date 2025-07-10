@@ -8,7 +8,9 @@
 
 <template>
     <div className="prose max-w-none">
-        <h3 className="text-2xl font-bold mb-4">Descripción Detallada</h3>
+        <h3 className="text-2xl font-bold mb-4">
+            {{ $t("models.products.long_description") }}
+        </h3>
         <p className="text-gray-600 leading-relaxed">
             {{ description }}
         </p>
