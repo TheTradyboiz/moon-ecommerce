@@ -34,14 +34,49 @@ type Result<T> =
     | { status: "success"; data: T }
     | { status: "error"; error: unknown };
 
-type ProductSpecs =
-    | {
-          type: "section";
-          data: Record<string, string>;
-      }
-    | { type: "table"; data: Record<string, string | string[] | boolean>[] }
-    | { type: "list"; data: string[] }
-    | { type: "chart"; data: { labels: string[]; values: number[] } };
+type SpecsMeta = {
+    label: string;
+    title: string;
+    description?: string;
+};
+
+type SpecsTableLabelRow = {
+    labelRow: true;
+    labels: string[];
+};
+
+type SpecsTableRow = {
+    labelRow: never;
+    [key: string]: string | number | boolean;
+};
+
+type SpecsTable = {
+    type: "table";
+    data: [SpecsTableLabelRow, ...SpecsTableRow[]];
+} & SpecsMeta;
+
+type ChartDataset = {
+    label: string;
+    values: number[];
+    color?: string;
+};
+
+type SpecsChart = {
+    type: "chart";
+    data: { labels: string[]; datasets: ChartDataset[] };
+} & SpecsMeta;
+
+type SpecsList = {
+    type: "list";
+    data: string[];
+} & SpecsMeta;
+
+type SpecsSection = {
+    type: "section";
+    data: Record<string, string>;
+} & SpecsMeta;
+
+type Specs = SpecsTable | SpecsChart | SpecsList | SpecsSection;
 
 const Locales = {
     en: "en-US",
@@ -210,17 +245,7 @@ async function InsertCollectionsTranslations(
     db: Connection,
     collections: InferSelectModel<typeof schema.collections>[],
 ) {
-    const [translationsCount] = await db
-        .select({ count: count() })
-        .from(schema.collectionsTranslations);
-
-    const expectedTranslations =
-        collections.length * Object.keys(Locales).length;
-
-    if (translationsCount.count >= expectedTranslations) {
-        consola.info("CollectionsTranslations already exists. Skipping");
-        return;
-    }
+    await safeAsync(() => db.delete(schema.collectionsTranslations));
 
     consola.info("Inserting CollectionsTranslations");
 
@@ -281,10 +306,18 @@ async function InsertProducts(db: Connection) {
         .returning();
 }
 
-function generateRandomSpecs(): ProductSpecs[] {
+function generateRandomSpecs(): Specs[] {
     const types = ["section", "table", "list", "chart"] as const;
 
-    return Array.from({ length: getRandomCount(1, 3) }).map(() => {
+    const chartColors = [
+        "rgb(124, 58, 237)", // Púrpura
+        "rgb(239, 68, 68)", // Rojo
+        "rgb(34, 197, 94)", // Verde
+        "rgb(59, 130, 246)", // Azul
+        "rgb(249, 115, 22)", // Naranja
+    ];
+
+    return Array.from({ length: getRandomCount(1, 3) }).map<Specs>(() => {
         const randomType = types[Math.floor(Math.random() * types.length)];
 
         if (randomType === "section") {
@@ -296,6 +329,8 @@ function generateRandomSpecs(): ProductSpecs[] {
                     [`key_${Math.random().toString(36).substring(2, 8)}`]:
                         Math.random() > 0.5 ? "value" : "another value",
                 },
+                label: `section_${Math.random().toString(36).substring(2, 8)}`,
+                title: "section_title",
             };
         }
 
@@ -303,8 +338,9 @@ function generateRandomSpecs(): ProductSpecs[] {
             const labels = Array.from({ length: 3 }).map(
                 () => `Label_${Math.random().toString(36).substring(2, 8)}`,
             );
-            const rows = Array.from({ length: 3 }).map(() => {
-                const row: Record<string, string | boolean> = {};
+
+            const rows: SpecsTableRow[] = Array.from({ length: 3 }).map(() => {
+                const row: SpecsTableRow = { labelRow: undefined as never };
                 labels.forEach((label) => {
                     row[label] =
                         Math.random() > 0.5
@@ -314,7 +350,7 @@ function generateRandomSpecs(): ProductSpecs[] {
                 return row;
             });
 
-            const labelRow: Record<string, string | string[] | boolean> = {
+            const labelRow: SpecsTableLabelRow = {
                 labelRow: true,
                 labels,
             };
@@ -322,6 +358,8 @@ function generateRandomSpecs(): ProductSpecs[] {
             return {
                 type: "table",
                 data: [labelRow, ...rows],
+                label: `table_${Math.random().toString(36).substring(2, 8)}`,
+                title: "table_title",
             };
         }
 
@@ -331,6 +369,8 @@ function generateRandomSpecs(): ProductSpecs[] {
                 data: Array.from({ length: 5 }).map(
                     () => `Item ${Math.random().toString(36).substring(2, 8)}`,
                 ),
+                label: `list_${Math.random().toString(36).substring(2, 8)}`,
+                title: "list_title",
             };
         }
 
@@ -340,10 +380,18 @@ function generateRandomSpecs(): ProductSpecs[] {
                 labels: Array.from({ length: 3 }).map(
                     () => `Label ${Math.random().toString(36).substring(2, 8)}`,
                 ),
-                values: Array.from({ length: 3 }).map(() =>
-                    parseFloat(Math.random().toFixed(2)),
+                datasets: Array.from({ length: getRandomCount(2, 4) }).map(
+                    (_, index) => ({
+                        label: `Dataset ${index + 1}`,
+                        values: Array.from({ length: 5 }).map(() =>
+                            parseFloat((Math.random() * 10).toFixed(2)),
+                        ),
+                        color: chartColors[index % chartColors.length],
+                    }),
                 ),
             },
+            label: `chart_${Math.random().toString(36).substring(2, 8)}`,
+            title: "chart_title",
         };
     });
 }
@@ -352,16 +400,7 @@ async function InsertProductsTranslations(
     db: Connection,
     products: InferSelectModel<typeof schema.products>[],
 ) {
-    const [translationsCount] = await db
-        .select({ count: count() })
-        .from(schema.productsTranslations);
-
-    const expectedTranslations = products.length * Object.keys(Locales).length;
-
-    if (translationsCount.count >= expectedTranslations) {
-        consola.info("ProductTranslations already exists. Skipping");
-        return;
-    }
+    await safeAsync(() => db.delete(schema.productsTranslations));
 
     consola.info("Inserting ProductsTranslations");
 

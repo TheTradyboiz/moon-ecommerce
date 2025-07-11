@@ -90,7 +90,7 @@ export default function ({ id }: Pick<Models.Product.Base, "id">) {
 
             return {
                 ...translation,
-                specs: translation.specs as Models.Product.Specs[],
+                specs: translation.specs as Models.Product.Specs.Union[],
             };
         },
     );

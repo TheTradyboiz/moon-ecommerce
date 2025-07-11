@@ -29,6 +29,7 @@
     const breadcrumbs = useBreadcrumb();
     const modal = useModal();
     const tabs = useProducTabs();
+    const { safeT } = useSafeTranslation();
 
     const quantity = ref(1);
     const total = computed(() => {
@@ -117,6 +118,86 @@
                     },
                     true,
                 );
+
+                if (!localizedData.value.specs?.length) return;
+
+                localizedData.value.specs.forEach((specs) => {
+                    if (specs.type === "section") {
+                        tabs.addTab({
+                            meta: {
+                                value: useId(),
+                                label: specs.label,
+                                actomic: false,
+                            },
+                            component: () =>
+                                import(
+                                    "~/components/models/products/ProductsSpecsSection.vue"
+                                ),
+                            props: {
+                                specs,
+                            },
+                        });
+
+                        return;
+                    }
+
+                    if (specs.type === "list") {
+                        tabs.addTab({
+                            meta: {
+                                value: useId(),
+                                label: specs.label,
+                                actomic: false,
+                            },
+                            component: () =>
+                                import(
+                                    "~/components/models/products/ProductsSpecsList.vue"
+                                ),
+                            props: {
+                                specs,
+                            },
+                        });
+
+                        return;
+                    }
+
+                    if (specs.type === "table") {
+                        tabs.addTab({
+                            meta: {
+                                value: useId(),
+                                label: specs.label,
+                                actomic: false,
+                            },
+                            component: () =>
+                                import(
+                                    "~/components/models/products/ProductsSpecsTable.vue"
+                                ),
+                            props: {
+                                specs,
+                            },
+                        });
+
+                        return;
+                    }
+
+                    if (specs.type === "chart") {
+                        tabs.addTab({
+                            meta: {
+                                value: useId(),
+                                label: specs.label,
+                                actomic: false,
+                            },
+                            component: () =>
+                                import(
+                                    "~/components/models/products/ProductsSpecsChart.vue"
+                                ),
+                            props: {
+                                specs,
+                            },
+                        });
+
+                        return;
+                    }
+                });
             },
             { immediate: true, once: true, flush: "post" },
         );
@@ -359,7 +440,7 @@
                             :value="tab.meta.value"
                             @click="tabs.setActiveTab(tab.meta.value)"
                         >
-                            {{ $t(tab.meta.label) }}
+                            {{ safeT(tab.meta.label) }}
                         </TabsTrigger>
                     </TabsList>
                     <TabsContent

@@ -78,44 +78,59 @@ declare global {
         }
 
         namespace Product {
-            type SpecsTableLabelRow = {
-                labelRow: true;
-                labels: string[];
-            };
+            namespace Specs {
+                type Meta = {
+                    label: string;
+                    title: string;
+                    description?: string;
+                };
 
-            type SpecsTableRow = {
-                labelRow: never;
-                [key: string]: string | number | boolean;
-            };
+                type TableLabelRow = {
+                    labelRow: true;
+                    labels: string[];
+                };
 
-            type SpecsTable = {
-                type: "table";
-                data: [
-                    Models.Product.SpecsTableLabelRow,
-                    ...Models.Product.SpecsTableRow[],
-                ];
-            };
+                type TableRow = {
+                    labelRow: never;
+                    [key: string]: string | number | boolean;
+                };
 
-            type SpecsChart = {
-                type: "chart";
-                data: { labels: string[]; values: number[] };
-            };
+                type Table = {
+                    type: "table";
+                    data: [
+                        Models.Product.Specs.TableLabelRow,
+                        ...Models.Product.Specs.TableRow[],
+                    ];
+                } & Models.Product.Specs.Meta;
 
-            type SpecsList = {
-                type: "list";
-                data: string[];
-            };
+                type ChartDataset = {
+                    label: string;
+                    values: number[];
+                    color?: string;
+                };
 
-            type SpecsSection = {
-                type: "section";
-                data: Record<string, string>;
-            };
+                type Chart = {
+                    type: "chart";
+                    data: { labels: string[]; datasets: ChartDataset[] };
+                } & Models.Product.Specs.Meta;
 
-            type Specs =
-                | Models.Product.SpecsTable
-                | Models.Product.SpecsChart
-                | Models.Product.SpecsList
-                | Models.Product.SpecsSection;
+                type List = {
+                    type: "list";
+                    data: string[];
+                } & Models.Product.Specs.Meta;
+
+                type Section = {
+                    type: "section";
+                    data: Record<string, string>;
+                } & Models.Product.Specs.Meta;
+
+                type Union = Prettify<
+                    | Models.Product.Specs.Table
+                    | Models.Product.Specs.Chart
+                    | Models.Product.Specs.List
+                    | Models.Product.Specs.Section
+                >;
+            }
 
             type Translation = ChangeProperties<
                 Pick<
@@ -126,7 +141,7 @@ declare global {
                     | "specs"
                     | "longDescription"
                 >,
-                { specs: Models.Product.Specs[] | null }
+                { specs: Models.Product.Specs.Union[] | null }
             >;
 
             type Base = Prettify<
