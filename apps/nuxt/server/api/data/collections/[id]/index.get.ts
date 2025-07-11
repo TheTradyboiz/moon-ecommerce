@@ -38,7 +38,7 @@ export default defineWrappedResponseHandler(
 
         const images = await Images.getInArray(imagesIds);
 
-        const imagesMap = new Map(images.map((image) => [image.id, image]));
+        const imagesMap = Images.toMap(...images);
 
         const processedBanners = await Promise.all(
             rawCollection.banners.map(async (banner) => {
@@ -78,7 +78,7 @@ export default defineWrappedResponseHandler(
                             new Date(b.image.createdAt).getTime() -
                             new Date(a.image.createdAt).getTime(),
                     ),
-                rating: {
+                ratings: {
                     average: calculateAverage(
                         rawCollection.ratings.map((rating) => rating.value),
                         1,

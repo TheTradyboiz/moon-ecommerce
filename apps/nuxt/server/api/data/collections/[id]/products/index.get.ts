@@ -1,3 +1,19 @@
+/**
+ * TODO
+ * 
+ * optimaize this
+ * 
+ * the code luks uggly af
+ * 
+ * why procesing all the images when only gonna return the mainImage??????
+ * makes no sense dumbass
+ * 
+ * 
+ * 
+ * 
+ */
+
+
 import { z } from "zod";
 import { pipe } from "effect";
 
@@ -99,7 +115,7 @@ export default defineWrappedResponseHandler(
             }),
         ]);
 
-        const imagesMap = new Map(images.map((img) => [img.id, img]));
+        const imagesMap = Images.toMap(...images);
         const categoriesMap = new Map(
             categories.map((category) => [category.id, category]),
         );
@@ -158,7 +174,8 @@ export default defineWrappedResponseHandler(
                     translations: product.translations.map((translation) => ({
                         name: translation.name,
                         description: translation.description,
-                        specs: translation.specs,
+                        longDescription: translation.longDescription,
+                        specs: translation.specs as Models.Product.Specs.Union[],
                         locale: translation.locale,
                     })),
                     categories: processedCategories,

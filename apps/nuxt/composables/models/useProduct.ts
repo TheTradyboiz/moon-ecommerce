@@ -78,7 +78,7 @@ export default function ({ id }: Pick<Models.Product.Base, "id">) {
             .filter((category) => category !== undefined);
     });
 
-    const localizedData = computed<Models.Product.Translation | undefined>(
+    const localizedData = computed<Models.Product.Translation.Base | undefined>(
         () => {
             if (!parsedProduct.value) return;
 

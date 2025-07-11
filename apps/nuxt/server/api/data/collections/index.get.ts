@@ -28,7 +28,7 @@ export default defineWrappedResponseHandler(
 
         const images = await Images.getInArray(imagesIds);
 
-        const imagesMap = new Map(images.map((img) => [img.id, img]));
+        const imagesMap = Images.toMap(...images);
 
         const data = await Promise.all(
             collections.map(async (collection) => {

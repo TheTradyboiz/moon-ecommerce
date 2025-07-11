@@ -29,4 +29,16 @@ export const Images = {
 
         return useDrizzle().insert(tables.images).values(values).returning();
     },
+
+    toMap(...images: Models.Image.Select[]) {
+        return new Map(images.map((image) => [image.id, image]));
+    },
+
+    toSorted(...images: Models.Image.Select[]) {
+        return images.sort(
+            (a, b) =>
+                new Date(b.createdAt).getTime() -
+                new Date(a.createdAt).getTime(),
+        );
+    },
 };

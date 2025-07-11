@@ -96,6 +96,10 @@ export default defineWrappedResponseHandler(
             code: "product-sent",
             data: {
                 ...product,
+                translations: product.translations.map((translation) => ({
+                    ...translation,
+                    specs: translation.specs as Models.Product.Specs.Union[],
+                })),
                 ratings: {
                     average: calculateAverage(
                         product.ratings.map((rating) => rating.value),

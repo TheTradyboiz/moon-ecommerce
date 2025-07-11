@@ -1,6 +1,6 @@
 <script setup lang="ts">
     interface Props {
-        description: Models.Product.Translation["longDescription"];
+        description: Models.Product.Translation.Base["longDescription"];
     }
 
     defineProps<Props>();

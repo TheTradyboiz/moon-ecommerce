@@ -132,23 +132,29 @@ declare global {
                 >;
             }
 
-            type Translation = ChangeProperties<
-                Pick<
-                    InferSelectModel<typeof tables.productsTranslations>,
-                    | "name"
-                    | "description"
-                    | "locale"
-                    | "specs"
-                    | "longDescription"
-                >,
-                { specs: Models.Product.Specs.Union[] | null }
-            >;
+            namespace Translation {
+                type Select = InferSelectModel<
+                    typeof tables.productsTranslations
+                >;
+
+                type Base = ChangeProperties<
+                    Pick<
+                        Models.Product.Translation.Select,
+                        | "name"
+                        | "description"
+                        | "locale"
+                        | "specs"
+                        | "longDescription"
+                    >,
+                    { specs: Models.Product.Specs.Union[] | null }
+                >;
+            }
 
             type Base = Prettify<
                 InferSelectModel<typeof tables.products> & {
                     categories: Models.Category.Base[];
                     ratings: Models.Rating;
-                    translations: Models.Product.Translation[];
+                    translations: Models.Product.Translation.Base[];
                 }
             >;
 
