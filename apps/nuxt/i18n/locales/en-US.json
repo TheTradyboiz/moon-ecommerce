@@ -16,6 +16,9 @@
         },
         "collections": {
             "title": "Collections"
+        },
+        "shopping_bag": {
+            "title": "Shopping Cart"
         }
     },
     "components": {
@@ -192,11 +195,12 @@
                 },
                 "updated": {
                     "title": "Quantity updated",
-                    "description": "The quantity of the product in the cart has been modified"
+                    "description": "The quantity has been modified"
                 }
             },
             "buttons": {
-                "add": "Add to Cart"
+                "add": "Add to Cart",
+                "see": "View in the cart"
             }
         },
         "products": {

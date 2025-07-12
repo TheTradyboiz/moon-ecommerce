@@ -54,7 +54,7 @@
 
 <template>
     <Card
-        class="grow pt-0 group cursor-pointer border-0 shadow-lg hover:shadow-2xl transition-all duration-300"
+        class="grow pt-0 group cursor-default border-0 shadow-lg hover:shadow-2xl transition-all duration-300"
     >
         <div class="relative overflow-hidden">
             <NuxtImg
@@ -123,7 +123,7 @@
                     v-for="category in localizedCategories"
                     :key="category.id"
                     variant="outline"
-                    class="text-xs px-1 py-0 h-5"
+                    class="text-xs px-1 py-0 h-5 cursor-pointer"
                 >
                     {{ category.translations.name }}
                 </Badge>
@@ -138,7 +138,9 @@
             <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                     <template v-if="product.discount.value !== 0">
-                        <span class="font-bold text-lg">
+                        <span
+                            class="font-bold text-lg group-hover:text-purple-600 transition-colors"
+                        >
                             {{
                                 product.fullPrice
                                     .multiply(1 - product.discount.value)

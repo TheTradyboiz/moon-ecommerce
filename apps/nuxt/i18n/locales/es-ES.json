@@ -16,6 +16,9 @@
         },
         "collections": {
             "title": "Collecciones"
+        },
+        "shopping_bag": {
+            "title": "Carrito de Compras"
         }
     },
     "components": {
@@ -194,11 +197,12 @@
                 },
                 "updated": {
                     "title": "Cantidad actualizada",
-                    "description": "La cantidad del producto en el carrito ha sido modificada"
+                    "description": "La cantidad ha sido modificada"
                 }
             },
             "buttons": {
-                "add": "Agregar al carrito"
+                "add": "Agregar al carrito",
+                "see": "Ver en el carrito"
             }
         },
         "products": {

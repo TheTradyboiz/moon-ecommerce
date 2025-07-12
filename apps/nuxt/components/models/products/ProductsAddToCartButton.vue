@@ -8,6 +8,8 @@
         quantity: MaybeRefOrGetter<number>;
     }
 
+    const { $localeRoute } = useNuxtApp();
+
     const props = defineProps<Props>();
 
     const quantity = computed(() => toValue(props.quantity));
@@ -37,6 +39,14 @@
                             description: t(
                                 "models.shopping_bag.add_product.added.description",
                             ),
+                            action: {
+                                label: t("models.shopping_bag.buttons.see"),
+                                async onClick() {
+                                    await navigateTo(
+                                        $localeRoute({ path: "/shopping-bag" }),
+                                    );
+                                },
+                            },
                         },
                     );
 
@@ -52,6 +62,14 @@
                             description: t(
                                 "models.shopping_bag.add_product.updated.description",
                             ),
+                            action: {
+                                label: t("models.shopping_bag.buttons.see"),
+                                async onClick() {
+                                    await navigateTo(
+                                        $localeRoute({ path: "/shopping-bag" }),
+                                    );
+                                },
+                            },
                         },
                     );
 

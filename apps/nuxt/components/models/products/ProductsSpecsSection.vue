@@ -15,14 +15,18 @@
             {{ specs.description }}
         </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+            class="px-6 py-4 border rounded-md shadow-md grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
             <div
                 v-for="[key, value] in Object.entries(specs.data)"
                 :key="key"
                 class="flex justify-between py-2 border-b"
             >
                 <span class="font-medium">{{ key }}:</span>
-                <span class="text-gray-600 dark:text-gray-300">{{ value }}</span>
+                <span class="text-gray-600 dark:text-gray-300">{{
+                    value
+                }}</span>
             </div>
         </div>
     </div>

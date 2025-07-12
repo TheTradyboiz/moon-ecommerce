@@ -31,14 +31,16 @@
 </script>
 
 <template>
-    <Button variant="outline" size="icon" class="relative">
-        <ShoppingBag class="size-4" />
+    <Button variant="outline" size="icon" class="relative" as-child>
+        <NuxtLink :to="$localeRoute({ path: '/shopping-bag' })">
+            <ShoppingBag class="size-4" />
 
-        <div
-            v-if="data && data.data.count !== 0 && formattedCount"
-            class="absolute -top-2 -right-2 bg-green-500 text-white text-xs rounded-full size-5 flex items-center justify-center font-medium"
-        >
-            {{ formattedCount }}
-        </div>
+            <div
+                v-if="data && data.data.count !== 0 && formattedCount"
+                class="absolute -top-2 -right-2 bg-green-500 text-white text-xs rounded-full size-5 flex items-center justify-center font-medium"
+            >
+                {{ formattedCount }}
+            </div>
+        </NuxtLink>
     </Button>
 </template>

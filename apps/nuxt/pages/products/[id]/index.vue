@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Share2, ZoomIn } from "lucide-vue-next";
+    import { ArrowUpToLine, Share2, ZoomIn } from "lucide-vue-next";
     import { z } from "zod";
 
     const { $localeRoute } = useNuxtApp();
@@ -84,6 +84,10 @@
             .writeText(window.location.toString())
             .then(() => toast.success("Copied to clipboard"))
             .catch(() => toast.error("Could not copy to clipboard"));
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     onMounted(() => {
@@ -427,33 +431,44 @@
         </section>
 
         <section class="py-8">
-            <div class="container px-4 mx-auto">
-                <Tabs
-                    v-if="tabs.tabs.value && tabs.activeTabValue.value"
-                    :model-value="tabs.activeTabValue.value!"
-                    class="max-w-4xl mx-auto"
-                >
-                    <TabsList class="flex flex-wrap w-full px-2">
-                        <TabsTrigger
-                            v-for="tab in tabs.tabs.value"
-                            :key="tab.meta.value"
-                            :value="tab.meta.value"
-                            @click="tabs.setActiveTab(tab.meta.value)"
-                        >
-                            {{ safeT(tab.meta.label) }}
-                        </TabsTrigger>
-                    </TabsList>
-                    <TabsContent
-                        :value="tabs.activeTabValue.value!"
-                        class="mt-8"
+            <Tabs
+                v-if="tabs.tabs.value && tabs.activeTabValue.value"
+                :model-value="tabs.activeTabValue.value!"
+                class="container max-w-6xl mx-auto"
+            >
+                <TabsList class="flex flex-wrap w-full px-2">
+                    <TabsTrigger
+                        v-for="tab in tabs.tabs.value"
+                        :key="tab.meta.value"
+                        :value="tab.meta.value"
+                        @click="tabs.setActiveTab(tab.meta.value)"
                     >
-                        <component
-                            :is="tabs.component.value"
-                            v-bind="tabs.props.value"
-                        />
-                    </TabsContent>
-                </Tabs>
-            </div>
+                        {{ safeT(tab.meta.label) }}
+                    </TabsTrigger>
+                </TabsList>
+                <TabsContent :value="tabs.activeTabValue.value!" class="mt-8">
+                    <component
+                        :is="tabs.component.value"
+                        v-bind="tabs.props.value"
+                    />
+                </TabsContent>
+            </Tabs>
         </section>
+
+        <div class="mt-64 flex justify-end">
+            <div class="flex items-center space-x-2">
+                <Button variant="ghost" @click="$router.back()">
+                    Go Back
+                </Button>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    class="border"
+                    @click="scrollToTop"
+                >
+                    <ArrowUpToLine class="size-4" />
+                </Button>
+            </div>
+        </div>
     </section>
 </template>

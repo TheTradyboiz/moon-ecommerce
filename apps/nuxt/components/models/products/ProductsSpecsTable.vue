@@ -20,24 +20,30 @@
             {{ specs.description }}
         </p>
 
-        <Table>
-            <TableHeader>
-                <TableRow>
-                    <TableHead v-for="header in headers.labels" :key="header">
-                        {{ header }}
-                    </TableHead>
-                </TableRow>
-            </TableHeader>
-            <TableBody>
-                <TableRow v-for="(row, index) in tableData" :key="index">
-                    <TableCell
-                        v-for="(header, headerIndex) in headers.labels"
-                        :key="headerIndex"
-                    >
-                        {{ row[header] }}
-                    </TableCell>
-                </TableRow>
-            </TableBody>
-        </Table>
+        <div class="px-6 py-4 border rounded-md shadow-md">
+            <Table>
+                <TableHeader class="p-4">
+                    <TableRow>
+                        <TableHead
+                            v-for="header in headers.labels"
+                            :key="header"
+                            class="font-bold"
+                        >
+                            {{ header }}
+                        </TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    <TableRow v-for="(row, index) in tableData" :key="index">
+                        <TableCell
+                            v-for="(header, headerIndex) in headers.labels"
+                            :key="headerIndex"
+                        >
+                            {{ row[header] }}
+                        </TableCell>
+                    </TableRow>
+                </TableBody>
+            </Table>
+        </div>
     </div>
 </template>
