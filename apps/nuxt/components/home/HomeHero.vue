@@ -43,7 +43,7 @@
                         </Button>
                         <Button variant="outline" size="lg" as-child>
                             <NuxtLink
-                                :to="$localeRoute({ path: '/collections' })"
+                                :to="$localeRoute({ name: 'collections' })"
                             >
                                 {{ t("view_collections") }}
                             </NuxtLink>

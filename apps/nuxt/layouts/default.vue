@@ -28,7 +28,7 @@
                 items: [
                     {
                         type: "link",
-                        to: "/admin",
+                        to: "admin",
                         label: "pages.admin.title",
                         tooltip: "pages.admin.title",
                         icon: UserCog,
@@ -37,14 +37,14 @@
                     },
                     {
                         type: "link",
-                        to: "/",
+                        to: "index",
                         label: "pages.home.title",
                         tooltip: "pages.home.title",
                         icon: Home,
                     },
                     {
                         type: "link",
-                        to: "/collections",
+                        to: "collections",
                         label: "pages.collections.title",
                         tooltip: "pages.collections.title",
                         icon: Archive,

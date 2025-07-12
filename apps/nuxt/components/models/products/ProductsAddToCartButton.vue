@@ -43,7 +43,7 @@
                                 label: t("models.shopping_bag.buttons.see"),
                                 async onClick() {
                                     await navigateTo(
-                                        $localeRoute({ path: "/shopping-bag" }),
+                                        $localeRoute({ name: "shopping-bag" }),
                                     );
                                 },
                             },
@@ -66,7 +66,7 @@
                                 label: t("models.shopping_bag.buttons.see"),
                                 async onClick() {
                                     await navigateTo(
-                                        $localeRoute({ path: "/shopping-bag" }),
+                                        $localeRoute({ name: "shopping-bag" }),
                                     );
                                 },
                             },

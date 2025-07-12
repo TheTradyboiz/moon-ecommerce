@@ -168,7 +168,8 @@
                         <NuxtLink
                             :to="
                                 $localeRoute({
-                                    path: `/products/${product.id}`,
+                                    name: 'products-id',
+                                    params: { id: product.id },
                                 })
                             "
                         >

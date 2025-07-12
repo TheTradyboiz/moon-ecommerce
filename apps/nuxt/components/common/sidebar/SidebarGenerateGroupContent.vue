@@ -13,7 +13,7 @@
         <SidebarMenuItem v-for="item in items" :key="item.label">
             <template v-if="item.type === 'link'">
                 <SidebarMenuButton as-child :tooltip="safeT(item.tooltip)">
-                    <NuxtLink :to="$localeRoute({ path: item.to })">
+                    <NuxtLink :to="$localeRoute({ name: item.to })">
                         <component :is="item.icon" />
                         <span>{{ safeT(item.label) }}</span>
                     </NuxtLink>

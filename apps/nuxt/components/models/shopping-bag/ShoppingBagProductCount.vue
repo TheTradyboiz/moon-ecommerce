@@ -32,7 +32,7 @@
 
 <template>
     <Button variant="outline" size="icon" class="relative" as-child>
-        <NuxtLink :to="$localeRoute({ path: '/shopping-bag' })">
+        <NuxtLink :to="$localeRoute({ name: 'shopping-bag' })">
             <ShoppingBag class="size-4" />
 
             <div
