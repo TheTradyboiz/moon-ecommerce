@@ -1,18 +1,17 @@
 /**
  * TODO
- * 
+ *
  * optimaize this
- * 
+ *
  * the code luks uggly af
- * 
+ *
  * why procesing all the images when only gonna return the mainImage??????
  * makes no sense dumbass
- * 
- * 
- * 
- * 
+ *
+ *
+ *
+ *
  */
-
 
 import { z } from "zod";
 import { pipe } from "effect";
@@ -122,44 +121,48 @@ export default defineWrappedResponseHandler(
 
         const data = await Promise.all(
             products.map(async (product) => {
-                const processedImages = product.images
-                    .map((img) => {
-                        const image = imagesMap.get(img.imageId);
-                        return image ? { ...img, image } : null;
-                    })
-                    .filter(
-                        (img): img is NonNullable<typeof img> => img !== null,
-                    );
+                const primaryImage = await pipe(
+                    product.images.find((image) => image.isPrimary),
+                    (banner) => {
+                        if (!banner)
+                            return Images.toSorted(
+                                ...product.images
+                                    .map((item) => imagesMap.get(item.imageId))
+                                    .filter((v) => v !== undefined),
+                            )[0];
 
-                const processedCategories: Models.Category.Base[] =
+                        const image = imagesMap.get(banner.imageId);
+
+                        if (!image)
+                            return Images.toSorted(
+                                ...product.images
+                                    .map((item) => imagesMap.get(item.imageId))
+                                    .filter((v) => v !== undefined),
+                            )[0];
+
+                        return image;
+                    },
+                    async (image) => await processImage(image, "card"),
+                );
+
+                const processedCategories = pipe(
                     product.categories
-                        .map((category) =>
-                            categoriesMap.get(category.categoryId),
-                        )
-                        .filter(
-                            (
-                                category,
-                            ): category is NonNullable<typeof category> =>
-                                category !== undefined,
-                        )
-                        .map((category) => ({
+                        .map(({ categoryId }) => categoriesMap.get(categoryId))
+                        .filter((v) => v !== undefined),
+                    (categories): Models.Category.Base[] => {
+                        return categories.map((category) => ({
                             ...category,
-                            translations: category.translations.map(
-                                (translation) => ({
-                                    name: translation.name,
-                                    description: translation.description,
-                                    locale: translation.locale,
-                                }),
-                            ),
+                            translations:
+                                category.translations.map<Models.Category.Translation>(
+                                    (translation) => ({
+                                        name: translation.name,
+                                        description: translation.description,
+                                        locale: translation.locale,
+                                    }),
+                                ),
                         }));
-
-                const primaryImage =
-                    processedImages.find((image) => image.isPrimary) ||
-                    processedImages.sort(
-                        (a, b) =>
-                            new Date(b.image.createdAt).getTime() -
-                            new Date(a.image.createdAt).getTime(),
-                    )[0];
+                    },
+                );
 
                 return {
                     id: product.id,
@@ -171,16 +174,12 @@ export default defineWrappedResponseHandler(
                     discount: product.discount,
                     currency: product.currency,
                     quantityInInventory: product.quantityInInventory,
-                    translations: product.translations.map((translation) => ({
-                        name: translation.name,
-                        description: translation.description,
-                        longDescription: translation.longDescription,
-                        specs: translation.specs as Models.Product.Specs.Union[],
-                        locale: translation.locale,
-                    })),
+                    translations: Products.Translations.toSpecs(
+                        product.translations,
+                    ),
                     categories: processedCategories,
-                    mainImage: await processImage(primaryImage.image, "card"),
-                    imageCount: processedImages.length,
+                    mainImage: primaryImage,
+                    imageCount: product.images.length,
                     ratings: {
                         average: calculateAverage(
                             product.ratings.map((rating) => rating.value),

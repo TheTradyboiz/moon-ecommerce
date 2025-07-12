@@ -46,6 +46,7 @@ export default defineWrappedResponseHandler(
                 if (!image) return null;
 
                 const processedImage = await processImage(image, "hero");
+
                 return {
                     image: processedImage,
                     isPrimary: banner.isPrimary,

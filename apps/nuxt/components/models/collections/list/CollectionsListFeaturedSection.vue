@@ -5,7 +5,7 @@
      *
      */
 
-    import { ChevronsRight, ChevronsLeft, ArrowRight } from "lucide-vue-next";
+    import { ArrowRight } from "lucide-vue-next";
 
     const { t } = useI18n({ useScope: "local" });
     const { featuredCollections } = useCollections();
@@ -20,48 +20,22 @@
                     :key="collection.id"
                     class="w-full border shadow-lg hover:shadow-2xl transition-all duration-500 grid grid-cols-1 sm:grid-cols-2 rounded-lg aspect-video"
                 >
-                    <Carousel
-                        v-slot="{ scrollNext, scrollPrev }"
+                    <div
                         class="relative group"
                         :class="{ 'lg:order-2': index % 2 === 1 }"
                     >
-                        <CarouselContent>
-                            <CarouselItem
-                                v-if="collection.mainImage"
-                                class="h-full"
-                            >
-                                <div
-                                    class="w-full h-full overflow-hidden rounded-t-lg sm:rounded-t-none sm:rounded-l-lg sm:rounded-r-none"
-                                    :class="{
-                                        'lg:rounded-l-none lg:rounded-r-lg':
-                                            index % 2 === 1,
-                                    }"
-                                >
-                                    <NuxtImg
-                                        :src="collection.mainImage.image.image"
-                                        class="w-full h-full object-cover"
-                                    />
-                                </div>
-                            </CarouselItem>
-                            <CarouselItem
-                                v-for="{ image } in collection.images"
-                                :key="image.id"
-                                class="h-full"
-                            >
-                                <div
-                                    class="w-full h-full overflow-hidden rounded-t-lg sm:rounded-t-none sm:rounded-l-lg sm:rounded-r-none"
-                                    :class="{
-                                        'lg:rounded-l-none lg:rounded-r-lg':
-                                            index % 2 === 1,
-                                    }"
-                                >
-                                    <NuxtImg
-                                        :src="image.image"
-                                        class="w-full h-full object-cover"
-                                    />
-                                </div>
-                            </CarouselItem>
-                        </CarouselContent>
+                        <div
+                            class="w-full h-full overflow-hidden rounded-t-lg sm:rounded-t-none sm:rounded-l-lg sm:rounded-r-none"
+                            :class="{
+                                'lg:rounded-l-none lg:rounded-r-lg':
+                                    index % 2 === 1,
+                            }"
+                        >
+                            <NuxtImg
+                                :src="collection.mainImage.image"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
 
                         <div class="absolute top-6 right-6">
                             <Badge class="font-semibold">
@@ -84,26 +58,7 @@
                                 }}
                             </Badge>
                         </div>
-
-                        <div
-                            class="absolute bottom-6 right-6 space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                        >
-                            <Button
-                                variant="outline"
-                                size="icon"
-                                @click="scrollPrev"
-                            >
-                                <ChevronsLeft class="size-4" />
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="icon"
-                                @click="scrollNext"
-                            >
-                                <ChevronsRight class="size-4" />
-                            </Button>
-                        </div>
-                    </Carousel>
+                    </div>
 
                     <div
                         class="grow flex items-center justify-center flex-col px-6 py-8 lg:p-12"

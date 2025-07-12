@@ -5,10 +5,7 @@ type SuccessCode = "collections-sent";
 interface Schema {
     data: Prettify<
         Models.Collection.Base & {
-            mainImage:
-                | { image: Models.Image.Base; isPrimary: boolean }
-                | undefined;
-            images: { image: Models.Image.Base }[];
+            mainImage: Models.Image.Base;
             productCount: number;
         }
     >[];
@@ -31,71 +28,66 @@ export default defineWrappedResponseHandler(
         const imagesMap = Images.toMap(...images);
 
         const data = await Promise.all(
-            collections.map(async (collection) => {
-                const images = collection.banners
-                    .map((banner) => {
-                        const image = imagesMap.get(banner.imageId);
-                        return image ? { ...banner, image } : null;
-                    })
-                    .filter((img) => img !== null);
+            collections.map(
+                async (collection): Promise<ArrayType<Schema["data"]>> => {
+                    const primaryImage = await pipe(
+                        collection.banners.find((banner) => banner.isPrimary),
+                        (banner) => {
+                            if (!banner)
+                                return Images.toSorted(
+                                    ...collection.banners
+                                        .map((item) =>
+                                            imagesMap.get(item.imageId),
+                                        )
+                                        .filter((v) => v !== undefined),
+                                )[0];
 
-                const processedImages = await Promise.all(
-                    images.map(async (image) => {
-                        if (!image.image) return null;
+                            const image = imagesMap.get(banner.imageId);
 
-                        const processedImage = await processImage(image.image);
+                            if (!image)
+                                return Images.toSorted(
+                                    ...collection.banners
+                                        .map((item) =>
+                                            imagesMap.get(item.imageId),
+                                        )
+                                        .filter((v) => v !== undefined),
+                                )[0];
 
-                        return { ...image, image: processedImage };
-                    }),
-                );
+                            return image;
+                        },
+                        async (image) => await processImage(image, "full"),
+                    );
 
-                const filteredImages = processedImages.filter(
-                    (banner) => banner !== null,
-                );
+                    const translations =
+                        collection.translations.map<Models.Collection.Translation>(
+                            (translation) => ({
+                                name: translation.name,
+                                description: translation.description,
+                                locale: translation.locale,
+                            }),
+                        );
 
-                const translations = collection.translations.map(
-                    (translation) => ({
-                        name: translation.name,
-                        description: translation.description,
-                        locale: translation.locale,
-                    }),
-                );
-
-                const mainImage = pipe(
-                    filteredImages.find((image) => image.isPrimary),
-                    (image) => {
-                        if (!image) return undefined;
-
-                        return {
-                            image: image.image,
-                            isPrimary: image.isPrimary,
-                        };
-                    },
-                );
-
-                const restImages = filteredImages
-                    .filter((image) => !image.isPrimary)
-                    .map((image) => ({ image: image.image }));
-
-                return {
-                    id: collection.id,
-                    status: collection.status,
-                    createdAt: collection.createdAt,
-                    activeUntil: collection.activeUntil,
-                    productCount: collection.products.length,
-                    ratings: {
-                        average: calculateAverage(
-                            collection.ratings.map((rating) => rating.value),
-                            1,
-                            0,
-                        ),
-                        count: collection.ratings.length,
-                    },
-                    mainImage: mainImage,
-                    images: restImages,
-                    translations,
-                };
-            }),
+                    return {
+                        id: collection.id,
+                        status: collection.status,
+                        createdAt: collection.createdAt,
+                        activeUntil: collection.activeUntil,
+                        productCount: collection.products.length,
+                        ratings: {
+                            average: calculateAverage(
+                                collection.ratings.map(
+                                    (rating) => rating.value,
+                                ),
+                                1,
+                                0,
+                            ),
+                            count: collection.ratings.length,
+                        },
+                        mainImage: primaryImage,
+                        translations,
+                    };
+                },
+            ),
         );
 
         return {
