@@ -34,7 +34,7 @@ export default defineNuxtConfig({
         skipSettingLocaleOnNavigate: false,
         detectBrowserLanguage: {
             useCookie: true,
-            redirectOn: "no prefix",
+            redirectOn: "root",
             fallbackLocale: "en-US",
         },
         defaultLocale: "en-US",
@@ -54,6 +54,29 @@ export default defineNuxtConfig({
         ],
         bundle: {
             optimizeTranslationDirective: true,
+        },
+        customRoutes: "config",
+        pages: {
+            admin: {
+                "en-US": "/admin",
+                "es-ES": "/administrador",
+            },
+            collections: {
+                "en-US": "/collections",
+                "es-ES": "/colecciones",
+            },
+            "collections-id": {
+                "en-US": "/collection/[id]",
+                "es-ES": "/coleccion/[id]",
+            },
+            "products-id": {
+                "en-US": "/product/[id]",
+                "es-ES": "/producto/[id]",
+            },
+            "shopping-bag": {
+                "en-US": "/shopping-bag",
+                "es-ES": "/carrito",
+            },
         },
     },
     shadcn: {

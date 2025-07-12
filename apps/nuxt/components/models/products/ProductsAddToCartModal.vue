@@ -54,7 +54,12 @@
 
                 <Button class="h-12" as-child>
                     <NuxtLink
-                        :to="$localeRoute({ path: `/products/${product.id}` })"
+                        :to="
+                            $localeRoute({
+                                name: 'products-id',
+                                params: { id: product.id },
+                            })
+                        "
                         @click="modal.open.value = false"
                     >
                         {{ $t("models.products.buttons.details") }}

@@ -8,6 +8,11 @@
     const route = useRoute();
     const id = z.coerce.number().parse(route.params.id.toString());
 
+    useSetI18nParams()({
+        "en-US": { id },
+        "es-ES": { id },
+    });
+
     await $fetch("/api/data/collections/exists", {
         method: "GET",
         query: {

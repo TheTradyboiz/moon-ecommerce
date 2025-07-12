@@ -84,7 +84,8 @@
                                     <NuxtLink
                                         :to="
                                             $localeRoute({
-                                                path: `/collections/${collection.id}`,
+                                                name: 'collections-id',
+                                                params: { id: collection.id },
                                             })
                                         "
                                     >

@@ -17,6 +17,11 @@
         },
     });
 
+    useSetI18nParams()({
+        "en-US": { id },
+        "es-ES": { id },
+    });
+
     const { t } = useI18n();
 
     const {
