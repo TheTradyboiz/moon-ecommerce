@@ -2,28 +2,34 @@
     import { Minus, Plus } from "lucide-vue-next";
 
     interface Props {
-        modelValue: number;
         maxQuantity: number;
         minQuantity?: number;
+        label?: boolean;
     }
 
-    const props = withDefaults(defineProps<Props>(), { minQuantity: 1 });
-    const emit = defineEmits<{ "update:modelValue": [value: number] }>();
+    const props = withDefaults(defineProps<Props>(), {
+        minQuantity: 1,
+        label: true,
+    });
+
+    const modelValue = defineModel<number>({ default: 1 });
 
     function increment() {
-        if (props.modelValue < props.maxQuantity)
-            emit("update:modelValue", props.modelValue + 1);
+        if (modelValue.value < props.maxQuantity) {
+            modelValue.value++;
+        }
     }
 
     function decrement() {
-        if (props.modelValue > props.minQuantity)
-            emit("update:modelValue", props.modelValue - 1);
+        if (modelValue.value > props.minQuantity) {
+            modelValue.value--;
+        }
     }
 </script>
 
 <template>
-    <div class="flex items-center justify-between">
-        <Label class="text-lg font-semibold">{{
+    <div class="flex items-center justify-between h-10">
+        <Label v-if="label" class="text-lg font-semibold">{{
             $t("models.products.quantity")
         }}</Label>
         <div class="flex items-center space-x-6">

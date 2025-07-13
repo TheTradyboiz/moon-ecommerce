@@ -213,6 +213,7 @@
             },
             "long_description": "Detailed Description",
             "quantity": "Quantity",
+            "update_quantity": "Actualizar",
             "buttons": {
                 "out_of_stock": "Out of Stock",
                 "coming_soon": "Coming Soon",

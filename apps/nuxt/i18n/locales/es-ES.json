@@ -216,6 +216,7 @@
             },
             "long_description": "Descripcion Detallada",
             "quantity": "Cantidad",
+            "update_quantity": "Update",
             "buttons": {
                 "out_of_stock": "Producto Agotado",
                 "coming_soon": "Proximamente Disponible",

@@ -7,6 +7,7 @@ interface Schema {
     data: Prettify<
         Models.Product.Base & {
             mainImage: Models.Image.Base;
+            quantity: number;
         }
     >[];
 }
@@ -26,7 +27,10 @@ export default defineWrappedResponseHandler(
         });
 
         const productIds = await useDrizzle()
-            .select({ productId: tables.shoppingBagProducts.productId })
+            .select({
+                productId: tables.shoppingBagProducts.productId,
+                quantity: tables.shoppingBagProducts.quantity,
+            })
             .from(tables.shoppingBagProducts)
             .where(
                 eq(tables.shoppingBagProducts.shoppingBagId, shoppingBag.id),
@@ -78,6 +82,10 @@ export default defineWrappedResponseHandler(
         const imagesMap = Images.toMap(...images);
         const categoriesMap = new Map(
             categories.map((category) => [category.id, category]),
+        );
+
+        const quantityMap = new Map(
+            productIds.map((item) => [item.productId, item.quantity]),
         );
 
         const data = await Promise.all(
@@ -157,6 +165,7 @@ export default defineWrappedResponseHandler(
                         translations: Products.Translations.toSpecs(
                             product.translations,
                         ),
+                        quantity: quantityMap.get(product.id) || 0,
                     };
                 },
             ),
