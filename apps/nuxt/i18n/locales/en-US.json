@@ -198,6 +198,10 @@
                     "description": "The quantity has been modified"
                 }
             },
+            "delete_product": {
+                "error": { "title": "Could not delete product from cart" }
+            },
+            "update_product_quantity": "Update",
             "buttons": {
                 "add": "Add to Cart",
                 "see": "View in the cart"
@@ -213,7 +217,6 @@
             },
             "long_description": "Detailed Description",
             "quantity": "Quantity",
-            "update_quantity": "Actualizar",
             "buttons": {
                 "out_of_stock": "Out of Stock",
                 "coming_soon": "Coming Soon",

@@ -14,7 +14,7 @@
     });
 
     const { $eventBus } = useNuxtApp();
-    const { locale } = useI18n();
+    const { t, locale } = useI18n();
 
     const { data, refresh } = useFetch("/api/data/shopping-bag/products", {
         method: "get",
@@ -57,6 +57,31 @@
             };
         });
     });
+
+    function deleteProduct({ id }: Pick<Models.Product.Base, "id">) {
+        $fetch("/api/data/shopping-bag/delete-product", {
+            method: "DELETE",
+            body: {
+                productId: id,
+            },
+        })
+            .then((response) => {
+                if (response.code !== "product-deleted") return;
+
+                $eventBus.emit("shopping-bag:update");
+            })
+            .catch((error) =>
+                useServerErrorToast().handle(error, {
+                    handler: {
+                        delete_error: {
+                            title: t(
+                                "models.shopping_bag.delete_product.error.title",
+                            ),
+                        },
+                    },
+                }),
+            );
+    }
 
     onMounted(() => {
         watchEffect(() => {
@@ -115,8 +140,8 @@
             </div>
         </div>
     </div>
-    <div v-else class="container px-4 py-8">
-        <div class="grid lg:grid-cols-3 gap-8">
+    <div v-else class="container px-4 py-8 h-full">
+        <div class="grid lg:grid-cols-3 gap-8 lg:h-full">
             <div class="lg:col-span-2 space-y-6">
                 <div class="flex items-center justify-between">
                     <h1 class="text-3xl font-bold">Tu Carrito</h1>
@@ -127,7 +152,7 @@
                     <div
                         v-for="product in localizedData"
                         :key="product.id"
-                        class="border rounded-lg flex flex-col sm:flex-row group"
+                        class="border shadow-md rounded-lg flex flex-col sm:flex-row group"
                     >
                         <div class="flex-shrink-0 w-full sm:w-42">
                             <NuxtImg
@@ -163,6 +188,7 @@
                                     variant="ghost"
                                     size="icon"
                                     class="hover:text-red-500 transition-colors hover:bg-gray-100/10 cursor-pointer"
+                                    @click="deleteProduct({ id: product.id })"
                                 >
                                     <Trash class="size-4" />
                                 </Button>
@@ -238,11 +264,19 @@
                                         productQuantities.get(product.id) ||
                                         product.quantity
                                     "
+                                    message="models.shopping_bag.update_product_quantity"
                                 />
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div class="h-full border shadow-md rounded-lg p-4">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. At
+                expedita ipsum fugiat officia in! Quod illo sed rem architecto
+                iure enim aspernatur dignissimos quisquam assumenda impedit
+                inventore laudantium, dolor repellendus.
             </div>
         </div>
     </div>

@@ -2,128 +2,178 @@ import { ServerResponseCodes } from "~/types/server-response-codes";
 import type { ExternalToast } from "vue-sonner";
 import type { H3Error } from "h3";
 
+type ToastNotification = {
+    title: string;
+    description: string;
+};
+
+type ServerResponseNotification = {
+    [K in ServerResponse.ErrorType]?: Partial<ToastNotification>;
+};
+
+type Props = ExternalToast & { title?: string } & {
+    handler?: ServerResponseNotification;
+};
+
 export default function () {
     const { t } = useI18n();
 
-    function handle(
-        error: H3Error,
-        props?: ExternalToast & { title?: string },
-    ) {
+    function handle(error: H3Error, props?: Props) {
         const { ErrorCode } = ServerResponseCodes;
-        const { title, ...options } = props ?? {};
+        const { title, handler, ...options } = props ?? {};
 
         switch (error.statusMessage) {
             case ErrorCode.TooManyRequests:
-                toast.error(title || t("auth.errors.too_many_requests.name"), {
-                    description: t("auth.errors.too_many_requests.description"),
-                    position: "top-left",
-                    ...options,
-                });
-
+                toast.error(
+                    handler?.[ErrorCode.TooManyRequests]?.title ||
+                        title ||
+                        t("auth.errors.too_many_requests.name"),
+                    {
+                        description:
+                            handler?.[ErrorCode.TooManyRequests]?.description ||
+                            t("auth.errors.too_many_requests.description"),
+                        position: "top-left",
+                        ...options,
+                    },
+                );
                 break;
-
             case ErrorCode.CouldNotResolveRequestIp:
                 toast.error(
-                    title || t("auth.errors.could_not_resolve_ip.name"),
+                    handler?.[ErrorCode.CouldNotResolveRequestIp]?.title ||
+                        title ||
+                        t("auth.errors.could_not_resolve_ip.name"),
                     {
+                        description:
+                            handler?.[ErrorCode.CouldNotResolveRequestIp]
+                                ?.description,
                         position: "top-left",
                         ...options,
                     },
                 );
-
                 break;
-
             case ErrorCode.UserNotExists:
-                toast.error(title || t("auth.errors.user_not_exists.name"), {
-                    description: t("auth.errors.user_not_exists.description"),
-                    position: "top-left",
-                    ...options,
-                });
-
+                toast.error(
+                    handler?.[ErrorCode.UserNotExists]?.title ||
+                        title ||
+                        t("auth.errors.user_not_exists.name"),
+                    {
+                        description:
+                            handler?.[ErrorCode.UserNotExists]?.description ||
+                            t("auth.errors.user_not_exists.description"),
+                        position: "top-left",
+                        ...options,
+                    },
+                );
                 break;
-
             case ErrorCode.IncorrectPassword:
-                toast.error(title || t("auth.errors.incorrect_password.name"), {
-                    position: "top-left",
-                    ...options,
-                });
-
+                toast.error(
+                    handler?.[ErrorCode.IncorrectPassword]?.title ||
+                        title ||
+                        t("auth.errors.incorrect_password.name"),
+                    {
+                        description:
+                            handler?.[ErrorCode.IncorrectPassword]?.description,
+                        position: "top-left",
+                        ...options,
+                    },
+                );
                 break;
-
             case ErrorCode.NoFormDataReceived:
                 toast.error(
-                    title || t("models.images.create.errors.no_form_data"),
+                    handler?.[ErrorCode.NoFormDataReceived]?.title ||
+                        title ||
+                        t("models.images.create.errors.no_form_data"),
                     {
+                        description:
+                            handler?.[ErrorCode.NoFormDataReceived]
+                                ?.description,
                         position: "top-left",
                         ...options,
                     },
                 );
-
                 break;
-
             case ErrorCode.InvalidData:
                 toast.error(
-                    title || t("models.images.create.errors.invalid_data"),
+                    handler?.[ErrorCode.InvalidData]?.title ||
+                        title ||
+                        t("models.images.create.errors.invalid_data"),
                     {
+                        description:
+                            handler?.[ErrorCode.InvalidData]?.description,
                         position: "top-left",
                         ...options,
                     },
                 );
                 break;
-
             case ErrorCode.InsertError:
                 toast.error(
-                    title || t("models.images.create.errors.insert_error"),
-                    { ...options },
+                    handler?.[ErrorCode.InsertError]?.title ||
+                        title ||
+                        t("models.images.create.errors.insert_error"),
+                    {
+                        description:
+                            handler?.[ErrorCode.InsertError]?.description,
+                        ...options,
+                    },
                 );
-
                 break;
-
             case ErrorCode.EmailAlreadyInUse:
                 toast.error(
-                    title || t("auth.errors.email_already_in_use.name"),
+                    handler?.[ErrorCode.EmailAlreadyInUse]?.title ||
+                        title ||
+                        t("auth.errors.email_already_in_use.name"),
                     {
-                        description: t(
-                            "auth.errors.email_already_in_use.description",
-                        ),
+                        description:
+                            handler?.[ErrorCode.EmailAlreadyInUse]
+                                ?.description ||
+                            t("auth.errors.email_already_in_use.description"),
                         position: "top-left",
                         ...options,
                     },
                 );
-
                 break;
-
             case ErrorCode.PasswordsDoNotMatch:
                 toast.error(
-                    title || t("auth.errors.passwords_do_not_match.name"),
+                    handler?.[ErrorCode.PasswordsDoNotMatch]?.title ||
+                        title ||
+                        t("auth.errors.passwords_do_not_match.name"),
                     {
-                        description: t(
-                            "auth.errors.passwords_do_not_match.description",
-                        ),
+                        description:
+                            handler?.[ErrorCode.PasswordsDoNotMatch]
+                                ?.description ||
+                            t("auth.errors.passwords_do_not_match.description"),
                         position: "top-left",
                         ...options,
                     },
                 );
-
                 break;
-
             case ErrorCode.UserCreateError:
-                toast.error(title || t("auth.errors.user_create_error.name"), {
-                    description: t("auth.errors.user_create_error.description"),
-                    position: "top-left",
-                    ...options,
-                });
-
+                toast.error(
+                    handler?.[ErrorCode.UserCreateError]?.title ||
+                        title ||
+                        t("auth.errors.user_create_error.name"),
+                    {
+                        description:
+                            handler?.[ErrorCode.UserCreateError]?.description ||
+                            t("auth.errors.user_create_error.description"),
+                        position: "top-left",
+                        ...options,
+                    },
+                );
                 break;
-
             case ErrorCode.UnAuthorized:
-                toast.error(title || t("auth.errors.unauthorized.name"), {
-                    description: t("auth.errors.unauthorized.description"),
-                    ...options,
-                });
-
+                toast.error(
+                    handler?.[ErrorCode.UnAuthorized]?.title ||
+                        title ||
+                        t("auth.errors.unauthorized.name"),
+                    {
+                        description:
+                            handler?.[ErrorCode.UnAuthorized]?.description ||
+                            t("auth.errors.unauthorized.description"),
+                        ...options,
+                    },
+                );
                 break;
-
             default:
                 console.error(error);
         }

@@ -200,6 +200,10 @@
                     "description": "La cantidad ha sido modificada"
                 }
             },
+            "delete_product": {
+                "error": { "title": "No se pudo eliminar del carrito" }
+            },
+            "update_product_quantity": "Actualizar",
             "buttons": {
                 "add": "Agregar al carrito",
                 "see": "Ver en el carrito"
@@ -216,7 +220,6 @@
             },
             "long_description": "Descripcion Detallada",
             "quantity": "Cantidad",
-            "update_quantity": "Update",
             "buttons": {
                 "out_of_stock": "Producto Agotado",
                 "coming_soon": "Proximamente Disponible",
