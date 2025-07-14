@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { X, Clock } from "lucide-vue-next";
-    import type { H3Error } from "h3";
 
     interface Props {
         status: Models.Product.Base["status"];
@@ -13,80 +12,10 @@
         inheritAttrs: false,
     });
 
-    const { $localeRoute } = useNuxtApp();
+    defineProps<Props>();
 
-    const props = defineProps<Props>();
-
-    const quantity = computed(() => toValue(props.quantity));
-
-    const { $eventBus } = useNuxtApp();
-    const { t } = useI18n();
     const { loading } = useLoading();
-    const modal = useModal();
-
-    function addToCart() {
-        loading.value = true;
-
-        $fetch("/api/data/shopping-bag/add-product", {
-            method: "POST",
-            body: {
-                productId: props.productId,
-                quantity: quantity.value,
-            },
-        })
-            .then((response) => {
-                modal.open.value = false;
-
-                if (response.code === "product-added") {
-                    toast.success(
-                        t("models.shopping_bag.add_product.added.title"),
-                        {
-                            description: t(
-                                "models.shopping_bag.add_product.added.description",
-                            ),
-                            action: {
-                                label: t("models.shopping_bag.buttons.see"),
-                                async onClick() {
-                                    await navigateTo(
-                                        $localeRoute({ name: "shopping-bag" }),
-                                    );
-                                },
-                            },
-                        },
-                    );
-
-                    $eventBus.emit("shopping-bag:product-count:refresh");
-                    $eventBus.emit("shopping-bag:update");
-
-                    return;
-                }
-
-                if (response.code === "product-updated") {
-                    toast.warning(
-                        t("models.shopping_bag.add_product.updated.title"),
-                        {
-                            description: t(
-                                "models.shopping_bag.add_product.updated.description",
-                            ),
-                            action: {
-                                label: t("models.shopping_bag.buttons.see"),
-                                async onClick() {
-                                    await navigateTo(
-                                        $localeRoute({ name: "shopping-bag" }),
-                                    );
-                                },
-                            },
-                        },
-                    );
-
-                    $eventBus.emit("shopping-bag:update");
-
-                    return;
-                }
-            })
-            .catch((error: H3Error) => useServerErrorToast().handle(error))
-            .finally(() => (loading.value = false));
-    }
+    const { addToCart } = useShoppingBag();
 </script>
 
 <template>
@@ -96,7 +25,7 @@
             :disabled="loading"
             class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 h-12 transition-colors dark:text-white"
             v-bind="$attrs"
-            @click="addToCart"
+            @click="addToCart({ id: productId, quantity: quantity })"
         >
             <template v-if="loading">
                 <div
