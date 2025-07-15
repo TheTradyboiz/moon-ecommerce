@@ -68,12 +68,24 @@ export class TabsManager<C extends Component> {
         });
     }
 
+    get registry() {
+        return readonly(this.#loadedComponents);
+    }
+
     get component() {
         return computed(() => {
             if (!this.#activeTabValue.value) return;
             return this.#loadedComponents.value.get(this.#activeTabValue.value)
                 ?.component;
         });
+    }
+
+    get components() {
+        return Array.from(this.#loadedComponents.value.values()).map((tab) => ({
+            component: tab.component,
+            props: tab.props,
+            meta: tab.meta,
+        }));
     }
 
     get props() {

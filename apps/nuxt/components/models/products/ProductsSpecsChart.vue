@@ -90,16 +90,15 @@
 </script>
 
 <template>
-    <div class="prose max-w-none">
-        <h3 class="text-2xl font-bold mb-4">
-            {{ specs.title }}
-        </h3>
-        <p v-if="specs.description" class="text-gray-600 leading-relaxed mb-6">
-            {{ specs.description }}
-        </p>
+    <div class="prose max-w-none space-y-3">
+        <h4 class="font-semibold text-lg text-purple-600">{{ specs.title }}</h4>
 
         <div class="h-[350px] md:h-[450px] w-full">
             <Line :data="chartData" :options="chartOptions" />
         </div>
+
+        <p v-if="specs.description" class="text-gray-600 leading-relaxed mb-6">
+            {{ specs.description }}
+        </p>
     </div>
 </template>

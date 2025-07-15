@@ -7,27 +7,24 @@
 </script>
 
 <template>
-    <div class="prose max-w-none">
-        <h3 class="text-2xl font-bold mb-4">
-            {{ specs.title }}
-        </h3>
-        <p v-if="specs.description" class="text-gray-600 leading-relaxed">
-            {{ specs.description }}
-        </p>
-
-        <div
-            class="px-6 py-4 border rounded-md shadow-md grid grid-cols-1 md:grid-cols-2 gap-4"
-        >
+    <div class="space-y-3">
+        <h4 class="font-semibold text-lg text-purple-600">{{ specs.title }}</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div
                 v-for="[key, value] in Object.entries(specs.data)"
                 :key="key"
-                class="flex justify-between py-2 border-b"
+                class="flex justify-between py-2 px-3 bg-gray-50 rounded-lg"
             >
-                <span class="font-medium">{{ key }}:</span>
-                <span class="text-gray-600 dark:text-gray-300">{{
-                    value
-                }}</span>
+                <span class="font-medium text-gray-700">{{ key }}:</span>
+                <span class="text-gray-900">{{ value }}</span>
             </div>
         </div>
+
+        <p
+            v-if="specs.description"
+            class="text-sm text-gray-600 leading-relaxed"
+        >
+            {{ specs.description }}
+        </p>
     </div>
 </template>

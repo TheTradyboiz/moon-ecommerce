@@ -7,23 +7,27 @@
 </script>
 
 <template>
-    <div class="prose max-w-none">
-        <h3 class="text-2xl font-bold mb-4">
-            {{ specs.title }}
-        </h3>
-        <p v-if="specs.description" class="text-gray-600 leading-relaxed">
-            {{ specs.description }}
-        </p>
+    <div class="space-y-3">
+        <h4 class="font-semibold text-lg text-purple-600">{{ specs.title }}</h4>
 
-        <ul class="space-y-2">
+        <ul>
             <li
                 v-for="item in specs.data"
                 :key="item"
                 class="flex items-start space-x-3"
             >
-                <div class="size-2 bg-purple-600 rounded-full mt-2 shrink-0" />
-                <span class="text-gray-700 dark:text-gray-300">{{ item }}</span>
+                <div
+                    class="size-2 bg-purple-600 rounded-full mt-2 flex-shrink-0"
+                />
+                <span class="text-gray-700">{{ item }}</span>
             </li>
         </ul>
+
+        <p
+            v-if="specs.description"
+            class="text-sm text-gray-600 leading-relaxed"
+        >
+            {{ specs.description }}
+        </p>
     </div>
 </template>

@@ -12,15 +12,12 @@
 </script>
 
 <template>
-    <div class="prose max-w-none">
-        <h3 class="text-2xl font-bold mb-4">
+    <div class="prose max-w-none space-y-3">
+        <h3 class="font-semibold text-lg text-purple-600">
             {{ specs.title }}
         </h3>
-        <p v-if="specs.description" class="text-gray-600 leading-relaxed">
-            {{ specs.description }}
-        </p>
 
-        <div class="px-6 py-4 border rounded-md shadow-md">
+        <div class="border rounded-md shadow">
             <Table>
                 <TableHeader class="p-4">
                     <TableRow>
@@ -45,5 +42,12 @@
                 </TableBody>
             </Table>
         </div>
+
+        <p
+            v-if="specs.description"
+            class="text-sm text-gray-600 leading-relaxed"
+        >
+            {{ specs.description }}
+        </p>
     </div>
 </template>

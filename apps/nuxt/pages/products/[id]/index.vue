@@ -123,6 +123,7 @@
                             ),
                         props: {
                             description: localizedData.value.longDescription,
+                            header: false,
                         },
                     },
                     true,
@@ -130,82 +131,19 @@
 
                 if (!localizedData.value.specs?.length) return;
 
-                localizedData.value.specs.forEach((specs) => {
-                    if (specs.type === "section") {
-                        tabs.addTab({
-                            meta: {
-                                value: useId(),
-                                label: specs.label,
-                                actomic: false,
-                            },
-                            component: () =>
-                                import(
-                                    "~/components/models/products/ProductsSpecsSection.vue"
-                                ),
-                            props: {
-                                specs,
-                            },
-                        });
-
-                        return;
-                    }
-
-                    if (specs.type === "list") {
-                        tabs.addTab({
-                            meta: {
-                                value: useId(),
-                                label: specs.label,
-                                actomic: false,
-                            },
-                            component: () =>
-                                import(
-                                    "~/components/models/products/ProductsSpecsList.vue"
-                                ),
-                            props: {
-                                specs,
-                            },
-                        });
-
-                        return;
-                    }
-
-                    if (specs.type === "table") {
-                        tabs.addTab({
-                            meta: {
-                                value: useId(),
-                                label: specs.label,
-                                actomic: false,
-                            },
-                            component: () =>
-                                import(
-                                    "~/components/models/products/ProductsSpecsTable.vue"
-                                ),
-                            props: {
-                                specs,
-                            },
-                        });
-
-                        return;
-                    }
-
-                    if (specs.type === "chart") {
-                        tabs.addTab({
-                            meta: {
-                                value: useId(),
-                                label: specs.label,
-                                actomic: false,
-                            },
-                            component: () =>
-                                import(
-                                    "~/components/models/products/ProductsSpecsChart.vue"
-                                ),
-                            props: {
-                                specs,
-                            },
-                        });
-
-                        return;
-                    }
+                tabs.addTab({
+                    meta: {
+                        label: "Especificaciones Detalladas",
+                        value: "specs",
+                        actomic: false,
+                    },
+                    component: () =>
+                        import(
+                            "~/components/models/products/ProductsSpecs.vue"
+                        ),
+                    props: {
+                        specs: localizedData.value.specs,
+                    },
                 });
             },
             { immediate: true, once: true, flush: "post" },
@@ -436,28 +374,24 @@
         </section>
 
         <section class="py-8">
-            <Tabs
+            <Accordion
                 v-if="tabs.tabs.value && tabs.activeTabValue.value"
-                :model-value="tabs.activeTabValue.value!"
                 class="container max-w-6xl mx-auto"
+                collapsible
             >
-                <TabsList class="flex flex-wrap w-full px-2">
-                    <TabsTrigger
-                        v-for="tab in tabs.tabs.value"
-                        :key="tab.meta.value"
-                        :value="tab.meta.value"
-                        @click="tabs.setActiveTab(tab.meta.value)"
-                    >
-                        {{ safeT(tab.meta.label) }}
-                    </TabsTrigger>
-                </TabsList>
-                <TabsContent :value="tabs.activeTabValue.value!" class="mt-8">
-                    <component
-                        :is="tabs.component.value"
-                        v-bind="tabs.props.value"
-                    />
-                </TabsContent>
-            </Tabs>
+                <AccordionItem
+                    v-for="item in tabs.components"
+                    :key="item.meta.value"
+                    :value="item.meta.value"
+                >
+                    <AccordionTrigger class="text-xl font-semibold">
+                        {{ safeT(item.meta.label) }}
+                    </AccordionTrigger>
+                    <AccordionContent class="pt-4">
+                        <component :is="item.component" v-bind="item.props" />
+                    </AccordionContent>
+                </AccordionItem>
+            </Accordion>
         </section>
 
         <div class="mt-64 flex justify-end">
