@@ -207,6 +207,27 @@
             "buttons": {
                 "add": "Agregar al carrito",
                 "see": "Ver en el carrito"
+            },
+            "shipping": {
+                "title": "Envío a coordinar",
+                "body": "El costo y método de envío no están incluidos en el total mostrado arriba. Una vez realices tu pedido, nuestro equipo se pondrá en contacto contigo para coordinar la entrega y definir el valor exacto del envío según tu ubicación y la disponibilidad de transportadoras.",
+                "how": {
+                    "title": "¿Cómo funciona?",
+                    "body": "Al finalizar tu compra, recibirás una confirmación y posteriormente te contactaremos por WhatsApp, correo electrónico o llamada telefónica para acordar los detalles del despacho. El valor del envío puede variar dependiendo de la ciudad, el peso y el volumen de los productos adquiridos."
+                },
+                "important": {
+                    "title": "Importante",
+                    "body": "El pago del envío se realiza de manera independiente al valor de los productos y puede ser gestionado directamente con la transportadora o mediante un acuerdo previo con nuestro equipo. Si tienes alguna preferencia de transportadora o método de entrega, por favor háznoslo saber durante la coordinación."
+                },
+                "currency": {
+                    "title": "Moneda",
+                    "body": "Todos los valores están expresados en {currency}. Si tu carrito contiene productos en diferentes monedas, deberás realizar pedidos separados para cada moneda."
+                },
+                "questions": {
+                    "title": "¿Dudas?",
+                    "body": "Si tienes preguntas sobre el proceso de envío, tiempos de entrega o cualquier otro aspecto de tu compra, no dudes en contactarnos. Estamos aquí para ayudarte a tener la mejor experiencia posible."
+                },
+                "place_order": "Realizar pedido"
             }
         },
         "products": {

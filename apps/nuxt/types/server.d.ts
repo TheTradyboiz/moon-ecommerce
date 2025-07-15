@@ -180,6 +180,14 @@ declare global {
         namespace ShoppingBag {
             type Insert = InferInsertModel<typeof tables.shoppingBag>;
         }
+
+        namespace User {
+            namespace Address {
+                type Insert = InferInsertModel<typeof tables.userAddresses>;
+                
+                type Select = InferSelectModel<typeof tables.userAddresses>;
+            }
+        }
     }
 }
 

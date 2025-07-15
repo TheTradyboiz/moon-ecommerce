@@ -205,6 +205,27 @@
             "buttons": {
                 "add": "Add to Cart",
                 "see": "View in the cart"
+            },
+            "shipping": {
+                "title": "Shipping to be arranged",
+                "body": "The shipping cost and method are not included in the total shown above. Once you place your order, our team will contact you to coordinate delivery and determine the exact shipping cost based on your location and carrier availability.",
+                "how": {
+                    "title": "How does it work?",
+                    "body": "After completing your purchase, you will receive a confirmation and we will then contact you via WhatsApp, email, or phone call to arrange the shipping details. The shipping cost may vary depending on the city, weight, and volume of the purchased products."
+                },
+                "important": {
+                    "title": "Important",
+                    "body": "The shipping payment is made independently from the value of the products and can be managed directly with the carrier or through a prior agreement with our team. If you have a preferred carrier or delivery method, please let us know during the coordination process."
+                },
+                "currency": {
+                    "title": "Currency",
+                    "body": "All values are expressed in {currency}. If your cart contains products in different currencies, you must place separate orders for each currency."
+                },
+                "questions": {
+                    "title": "Questions?",
+                    "body": "If you have any questions about the shipping process, delivery times, or any other aspect of your purchase, please do not hesitate to contact us. We are here to help you have the best possible experience."
+                },
+                "place_order": "Place Order"
             }
         },
         "products": {
