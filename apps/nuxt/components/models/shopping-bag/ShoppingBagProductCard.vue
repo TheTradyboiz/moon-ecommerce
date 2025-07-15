@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { Trash } from "lucide-vue-next";
-    import currency from "currency.js";
 
     interface Props {
         product: Prettify<
@@ -12,7 +11,7 @@
         productQuantities: Map<number, number>;
     }
 
-    const { product } = defineProps<Props>();
+    const { product, productQuantities } = defineProps<Props>();
 
     const { locale } = useI18n();
     const { deleteProduct } = useShoppingBag();
@@ -43,8 +42,11 @@
             .filter((c) => c !== undefined);
     });
 
-    const fullPrice = computed(() => currency(product.fullPrice));
-    const discount = computed(() => currency(product.discount));
+    const fullPrice = computed(() =>
+        useCurrency(product.fullPrice, product.currency),
+    );
+
+    const discount = computed(() => Number(product.discount));
 </script>
 
 <template>
@@ -58,8 +60,8 @@
 
         <div class="flex-1 p-4 flex flex-col items-start space-y-3">
             <div class="w-full flex items-start justify-between">
-                <div class="flex flex-col space-y-1">
-                    <h3 class="text-lg font-semibold">
+                <div class="flex flex-col space-y-2">
+                    <h3 class="text-xl font-bold text-purple-600">
                         {{ translations?.name }}
                     </h3>
 
@@ -67,8 +69,7 @@
                         <Badge
                             v-for="category in categories"
                             :key="category.id"
-                            variant="secondary"
-                            class="bg-purple-100 text-purple-700"
+                            variant="outline"
                         >
                             {{ category.translations.name }}
                         </Badge>
@@ -85,31 +86,33 @@
                 </Button>
             </div>
 
-            <div class="flex items-center space-x-2">
-                <template v-if="discount.value !== 0">
-                    <span
-                        class="font-bold text-lg group-hover:text-purple-600 transition-colors"
-                    >
-                        {{ fullPrice.multiply(1 - discount.value).format() }}
-                    </span>
-                </template>
+            <div class="w-full flex justify-between items-center space-x-2">
+                <div class="flex items-center space-x-2">
+                    <template v-if="discount !== 0">
+                        <span class="font-bold text-lg text-purple-600">
+                            {{ fullPrice.multiply(1 - discount).format() }}
+                        </span>
 
-                <template v-else>
-                    <span class="font-semibold text-lg">
-                        {{ fullPrice.format() }}
-                    </span>
-                </template>
+                        <span class="text-sm text-gray-500 line-through">
+                            {{ fullPrice.format() }}
+                        </span>
 
-                <div class="font-semibold">
-                    {{ product.currency }}
+                        <Badge class="bg-rose-500">
+                            -
+                            {{ (discount * 100).toFixed(0) }}%
+                        </Badge>
+                    </template>
+
+                    <template v-else>
+                        <span class="font-semibold text-lg">
+                            {{ fullPrice.format() }}
+                        </span>
+                    </template>
+
+                    <div class="font-semibold">
+                        {{ product.currency }}
+                    </div>
                 </div>
-
-                <template v-if="discount.value !== 0">
-                    <Badge class="bg-rose-500">
-                        -
-                        {{ discount.multiply(100).value.toFixed(0) }}%
-                    </Badge>
-                </template>
             </div>
 
             <div class="w-full flex items-center justify-between space-x-2">

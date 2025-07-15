@@ -1,5 +1,9 @@
 import type { ServerResponseCodes } from "~/types/server-response-codes";
-import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
+import type {
+    InferEnum,
+    InferInsertModel,
+    InferSelectModel,
+} from "drizzle-orm";
 import type currency from "currency.js";
 
 declare global {
@@ -43,6 +47,10 @@ declare global {
             average: number;
             count: number;
         };
+
+        namespace Currency {
+            type Types = InferEnum<typeof tables.currency>;
+        }
 
         namespace Collection {
             type Translation = Pick<

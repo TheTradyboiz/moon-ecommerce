@@ -26,6 +26,8 @@ export const productStatus = pgEnum("product_status", [
     "soon",
 ]);
 
+export const currency = pgEnum("currency", ["COP", "USD"]);
+
 // ! --------------------------------------------------------------------------------------------|>
 
 export const products = pgTable("products", {
@@ -34,7 +36,7 @@ export const products = pgTable("products", {
     discount: decimal("discount", { precision: 3, scale: 2 })
         .notNull()
         .default("0"),
-    currency: varchar("currency", { length: 3 }).default("COP").notNull(),
+    currency: currency("currency").default("COP").notNull(),
     sku: text("sku").notNull(),
     status: productStatus("status").default("in-stock").notNull(),
     quantityInInventory: integer("quantity_in_inventory").notNull().default(1),
