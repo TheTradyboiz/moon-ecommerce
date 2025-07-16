@@ -19,9 +19,7 @@
         key: "shopping-bag:products",
     });
 
-    const multistep = useMultistep<{
-        addressId: Models.User.Address.Select["id"];
-    }>("shopping-bag:stepper", [
+    const multistep = useMultistep([
         {
             loader: () =>
                 import(

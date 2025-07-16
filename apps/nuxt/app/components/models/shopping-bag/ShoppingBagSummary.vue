@@ -1,4 +1,10 @@
 <script setup lang="ts">
+    interface Emits {
+        valid: [];
+    }
+
+    defineEmits<Emits>();
+
     const { data } = useFetch("/api/data/shopping-bag/products", {
         method: "get",
         key: "shopping-bag:products",

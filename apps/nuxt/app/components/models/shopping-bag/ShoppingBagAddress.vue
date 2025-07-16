@@ -5,12 +5,18 @@
         valid: [];
     }
 
-    const { data } = useFetch("/api/data/users/address", {
+    defineEmits<Emits>();
+
+    const { $eventBus } = useNuxtApp();
+
+    const { data, refresh } = useFetch("/api/data/users/address", {
         method: "get",
         key: "user:address",
     });
 
     const modal = useModal();
+
+    const store = usePlaceOrderStore();
 
     function openAddAddressModal() {
         modal.loadComponent({
@@ -21,6 +27,14 @@
 
         modal.open.value = true;
     }
+
+    onMounted(() => {
+        $eventBus.on("user:address:refresh", () => refresh());
+    });
+
+    onBeforeUnmount(() => {
+        $eventBus.off("user:address:refresh");
+    });
 </script>
 
 <template>

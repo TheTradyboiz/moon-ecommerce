@@ -13,12 +13,9 @@ interface InitialStep<C extends Component> extends Modal.Args<C> {
 
 type StepState = "valid" | "error" | "iddle";
 
-export default function <T extends object, C extends Component = Component>(
-    stateKey: string,
+export default function <C extends Component>(
     initialSteps: InitialStep<C>[],
 ) {
-    const data = useState<T>(stateKey, () => ({} as T));
-
     const steps = useState<FormStep<C>[]>("use-multistep-form:steps", () => []);
     const currentIndex = useState<number>(
         "use-multistep-form:current-index",
@@ -71,7 +68,6 @@ export default function <T extends object, C extends Component = Component>(
     }
 
     return {
-        data,
         state,
         steps,
         current,

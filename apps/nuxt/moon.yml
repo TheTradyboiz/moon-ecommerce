@@ -20,6 +20,12 @@ tasks:
         options:
             cache: false
 
+    nuxi:
+        command: npx nuxi
+        toolchain: node
+        options:
+            cache: false
+
     drizzle-push:
         command: npx drizzle-kit push
         toolchain: node

@@ -316,7 +316,10 @@
                         "description": "Si hay otra dirección almacenada marcada como predeterminada, será sobrescrita. Si no hay direcciones almacenadas, esta será marcada."
                     }
                 },
-                "submit": "Enviar"
+                "submit": "Enviar",
+                "success": {
+                    "title": "Direccion agregada"
+                }
             }
         }
     },

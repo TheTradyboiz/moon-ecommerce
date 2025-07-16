@@ -28,6 +28,7 @@ export default defineNuxtConfig({
         "nuxt-auth-utils",
         "@vee-validate/nuxt",
         "nuxt-prepare",
+        "@pinia/nuxt",
     ],
     i18n: {
         baseUrl: process.env.BASE_URL,

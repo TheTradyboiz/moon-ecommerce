@@ -313,7 +313,10 @@
                         "description": "If there's another address stored marked as default, it will be overwritten. If no addresses are stored, this one will be marked."
                     }
                 },
-                "submit": "Submit"
+                "submit": "Submit",
+                "success": {
+                    "title": "Address Added"
+                }
             }
         }
     },
