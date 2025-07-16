@@ -36,36 +36,37 @@ export default defineWrappedResponseHandler(
 
         const data = await readValidatedBody(event, Schema.parse);
 
-        if (data.isDefault) {
-            const [existingDefault] = await useDrizzle()
-                .select()
-                .from(tables.userAddresses)
+        const [existingDefault] = await useDrizzle()
+            .select()
+            .from(tables.userAddresses)
+            .where(
+                and(
+                    eq(tables.userAddresses.userId, user.id),
+                    eq(tables.userAddresses.isDefault, true),
+                ),
+            );
+
+        if (data.isDefault && existingDefault) {
+            await useDrizzle()
+                .update(tables.userAddresses)
+                .set({ isDefault: false })
                 .where(
                     and(
                         eq(tables.userAddresses.userId, user.id),
                         eq(tables.userAddresses.isDefault, true),
                     ),
                 );
-
-            if (existingDefault) {
-                await useDrizzle()
-                    .update(tables.userAddresses)
-                    .set({ isDefault: false })
-                    .where(
-                        and(
-                            eq(tables.userAddresses.userId, user.id),
-                            eq(tables.userAddresses.isDefault, true),
-                        ),
-                    );
-            }
         }
 
-        await useDrizzle()
-            .insert(tables.userAddresses)
-            .values({
-                userId: user.id,
-                ...data,
-            });
+        if (!data.isDefault && !existingDefault) {
+            await useDrizzle()
+                .insert(tables.userAddresses)
+                .values({
+                    ...data,
+                    userId: user.id,
+                    isDefault: true,
+                });
+        }
 
         return {
             code: "address-added",
