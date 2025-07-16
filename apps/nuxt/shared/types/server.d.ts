@@ -1,4 +1,4 @@
-import type { ServerResponseCodes } from "~/types/server-response-codes";
+import type { ServerResponseCodes } from "#shared/types/server-response-codes";
 import type {
     InferEnum,
     InferInsertModel,
@@ -182,9 +182,13 @@ declare global {
         }
 
         namespace User {
+            type Insert = InferInsertModel<typeof tables.users>;
+
+            type Select = InferSelectModel<typeof tables.users>;
+
             namespace Address {
                 type Insert = InferInsertModel<typeof tables.userAddresses>;
-                
+
                 type Select = InferSelectModel<typeof tables.userAddresses>;
             }
         }

@@ -1,0 +1,68 @@
+import { z } from "zod";
+import type { User } from "nuxt-auth-utils";
+
+type SuccessCode = "address-added";
+
+const Schema = z.object({
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
+    phone: z
+        .string()
+        .min(1)
+        .refine((value) => /^\+[0-9]{10,}$/.test(value)),
+    country: z.string().min(1),
+    state: z.string().min(1),
+    city: z.string().min(1),
+    addressLine: z.string().min(1),
+    complementaryAddressLine: z.string().optional(),
+    company: z.string().optional(),
+    postalCode: z.string().optional(),
+    isDefault: z.boolean(),
+});
+
+export default defineWrappedResponseHandler(
+    async (event): ServerResponse.Async<SuccessCode> => {
+        const session = await Users.getSession(event);
+
+        const user = await Users.get({
+            id: (session.user as User).id,
+        });
+
+        const data = await readValidatedBody(event, Schema.parse);
+
+        if (data.isDefault) {
+            const [existingDefault] = await useDrizzle()
+                .select()
+                .from(tables.userAddresses)
+                .where(
+                    and(
+                        eq(tables.userAddresses.userId, user.id),
+                        eq(tables.userAddresses.isDefault, true),
+                    ),
+                );
+
+            if (existingDefault) {
+                await useDrizzle()
+                    .update(tables.userAddresses)
+                    .set({ isDefault: false })
+                    .where(
+                        and(
+                            eq(tables.userAddresses.userId, user.id),
+                            eq(tables.userAddresses.isDefault, true),
+                        ),
+                    );
+            }
+        }
+
+        await useDrizzle()
+            .insert(tables.userAddresses)
+            .values({
+                userId: user.id,
+                ...data,
+            });
+
+        return {
+            code: "address-added",
+        };
+    },
+);

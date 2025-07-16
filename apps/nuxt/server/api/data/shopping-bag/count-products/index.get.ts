@@ -10,16 +10,12 @@ interface Schema {
 
 export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode, Schema> => {
-        const session = await getUserSession(event);
+        const session = await Users.getSession(event);
 
-        if (!session || !(session.user as User | undefined))
-            throw createError({
-                statusCode: 401,
-                statusMessage: "unauthorized",
-            });
+        const user = await Users.get({ id: (session.user as User).id });
 
         const shoppingBag = await ShoppingBag.getOrCreate({
-            userId: (session.user as User).id,
+            userId: user.id,
         });
 
         const [countResult] = await useDrizzle()

@@ -9,13 +9,11 @@ const QuerySchema = z.object({
 
 export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode> => {
-        const session = await getUserSession(event);
+        const session = await Users.getSession(event);
 
-        if (!session || (session.user as User | undefined)?.role !== "admin")
-            throw createError({
-                statusCode: 401,
-                statusMessage: "unauthorized",
-            });
+        await Users.get({ id: (session.user as User).id });
+
+        // TODO: add permissions to this (role-based)
 
         const query = getQuery(event);
         const { id } = QuerySchema.parse(query);

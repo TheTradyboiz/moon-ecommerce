@@ -8,18 +8,14 @@ interface Schema {
 
 export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode, Schema> => {
-        const session = await getUserSession(event);
+        const session = await Users.getSession(event);
 
-        if (!session || !(session.user as User | undefined))
-            throw createError({
-                statusCode: 401,
-                statusMessage: "unauthorized",
-            });
+        const user = await Users.get({ id: (session.user as User).id });
 
         const data = await useDrizzle()
             .select()
             .from(tables.userAddresses)
-            .where(eq(tables.userAddresses.userId, (session.user as User).id));
+            .where(eq(tables.userAddresses.userId, user.id));
 
         return {
             code: "address-sent",

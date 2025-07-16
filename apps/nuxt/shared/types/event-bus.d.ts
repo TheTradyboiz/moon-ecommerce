@@ -5,6 +5,7 @@ declare global {
             "images:refresh";
             "shopping-bag:product-count:refresh";
             "shopping-bag:update";
+            "user:address:refresh";
         };
     }
 }

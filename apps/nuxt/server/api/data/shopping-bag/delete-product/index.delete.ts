@@ -9,18 +9,14 @@ const BodySchema = z.object({
 
 export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode> => {
-        const session = await getUserSession(event);
+        const session = await Users.getSession(event);
 
-        if (!session || !(session.user as User | undefined))
-            throw createError({
-                statusCode: 401,
-                statusMessage: "unauthorized",
-            });
+        const user = await Users.get({ id: (session.user as User).id });
 
         const { productId } = await readValidatedBody(event, BodySchema.parse);
 
         const shoppingBag = await ShoppingBag.getOrCreate({
-            userId: (session.user as User).id,
+            userId: user.id,
         });
 
         const [deleted] = await useDrizzle()
