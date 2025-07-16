@@ -38,4 +38,7 @@ export const Users = {
 
         return session;
     },
+
+    hasPermission,
+    filterByPermission,
 };

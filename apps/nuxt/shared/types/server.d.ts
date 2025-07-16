@@ -186,6 +186,8 @@ declare global {
 
             type Select = InferSelectModel<typeof tables.users>;
 
+            type Roles = InferEnum<typeof tables.userRole>;
+
             namespace Address {
                 type Insert = InferInsertModel<typeof tables.userAddresses>;
 

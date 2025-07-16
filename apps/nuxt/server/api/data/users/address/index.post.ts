@@ -28,6 +28,12 @@ export default defineWrappedResponseHandler(
             id: (session.user as User).id,
         });
 
+        if (!Users.hasPermission(user, "create", "user-address"))
+            throw createError({
+                statusCode: 401,
+                statusMessage: "unauthorized",
+            });
+
         const data = await readValidatedBody(event, Schema.parse);
 
         if (data.isDefault) {

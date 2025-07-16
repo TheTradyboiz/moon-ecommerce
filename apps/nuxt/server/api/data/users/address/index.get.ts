@@ -17,9 +17,16 @@ export default defineWrappedResponseHandler(
             .from(tables.userAddresses)
             .where(eq(tables.userAddresses.userId, user.id));
 
+        const filteredData = Users.filterByPermission(
+            user,
+            "view",
+            "user-address",
+            data,
+        );
+
         return {
             code: "address-sent",
-            data,
+            data: filteredData,
         };
     },
 );

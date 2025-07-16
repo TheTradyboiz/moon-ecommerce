@@ -7,9 +7,15 @@ export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode> => {
         const session = await Users.getSession(event);
 
-        await Users.get({ id: (session.user as User).id });
+        const user = await Users.get({ id: (session.user as User).id });
 
         const form = await readMultipartFormData(event);
+
+        if (!Users.hasPermission(user, "create", "images"))
+            throw createError({
+                statusCode: 401,
+                statusMessage: "unauthorized",
+            });
 
         if (!form)
             throw createError({

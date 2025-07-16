@@ -11,9 +11,13 @@ export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode> => {
         const session = await Users.getSession(event);
 
-        await Users.get({ id: (session.user as User).id });
+        const user = await Users.get({ id: (session.user as User).id });
 
-        // TODO: add permissions to this (role-based)
+        if (!Users.hasPermission(user, "delete", "images"))
+            throw createError({
+                statusCode: 401,
+                statusMessage: "unauthorized",
+            });
 
         const query = getQuery(event);
         const { id } = QuerySchema.parse(query);
