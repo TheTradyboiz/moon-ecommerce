@@ -11,7 +11,7 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { count } from "drizzle-orm";
 import { consola } from "consola";
-import * as schema from "../server/database/index";
+import * as schema from "../database/index";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
 

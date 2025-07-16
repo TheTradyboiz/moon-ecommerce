@@ -25,7 +25,7 @@
         "lucide-vue-next": "^0.525.0",
         "mitt": "^3.0.1",
         "nodemailer": "^7.0.4",
-        "nuxt": "^3.17.4",
+        "nuxt": "^4.0.0",
         "nuxt-auth-utils": "^0.5.20",
         "nuxt-prepare": "^2.3.1",
         "pg": "^8.16.3",

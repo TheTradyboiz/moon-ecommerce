@@ -6,8 +6,7 @@ export default defineNuxtModule({
         name: "devtools",
         configKey: "layerOptions",
         compatibility: {
-            nuxt: "^3.0.0",
-            bridge: false,
+            nuxt: "^4.0.0",
         },
     },
     defaults: {},

@@ -1,6 +1,6 @@
 import { defineNuxtPrepareHandler } from "nuxt-prepare/config";
 import { createError } from "h3";
-import { seed } from "./utils/seed";
+import { seed } from "./server/utils/seed";
 import { consola } from "consola";
 import { z } from "zod";
 
