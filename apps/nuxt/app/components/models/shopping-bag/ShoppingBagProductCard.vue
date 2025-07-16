@@ -129,6 +129,7 @@
 
                 <ModelsProductsAddToCartButton
                     v-if="
+                        productQuantities.size > 0 &&
                         product.quantity !== productQuantities.get(product.id)
                     "
                     class="h-full"

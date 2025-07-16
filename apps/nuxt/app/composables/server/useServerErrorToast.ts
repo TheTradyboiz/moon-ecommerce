@@ -1,4 +1,4 @@
-import { ServerResponseCodes } from "~/types/server-response-codes";
+import { ServerResponseCodes } from "#shared/types/server-response-codes";
 import type { ExternalToast } from "vue-sonner";
 import type { H3Error } from "h3";
 
