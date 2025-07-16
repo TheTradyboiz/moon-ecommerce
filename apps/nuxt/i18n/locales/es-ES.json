@@ -250,6 +250,74 @@
         },
         "categories": {
             "label": "Categories"
+        },
+        "users": {
+            "add_address": {
+                "title": "Añadir Dirección",
+                "fields": {
+                    "first_name": {
+                        "label": "Nombre",
+                        "placeholder": "Juan",
+                        "required_error": "El nombre es requerido"
+                    },
+                    "last_name": {
+                        "label": "Apellido",
+                        "placeholder": "Pérez",
+                        "required_error": "El apellido es requerido"
+                    },
+                    "phone": {
+                        "label": "Teléfono",
+                        "placeholder": "+571234567890",
+                        "description": "Por favor incluya el código de país. El predeterminado es +57.",
+                        "required_error": "El número de teléfono es requerido",
+                        "valid": "Por favor ingrese un número de teléfono válido"
+                    },
+                    "country": {
+                        "label": "País",
+                        "placeholder": "ej. España",
+                        "description": "Ingresa el nombre completo de tu país",
+                        "required_error": "El país es requerido"
+                    },
+                    "state": {
+                        "label": "Estado/Provincia",
+                        "placeholder": "ej. Madrid",
+                        "description": "Ingresa tu estado, provincia o región",
+                        "required_error": "El estado o provincia es requerido"
+                    },
+                    "city": {
+                        "label": "Ciudad",
+                        "placeholder": "ej. Madrid",
+                        "description": "Ingresa el nombre de tu ciudad o localidad",
+                        "required_error": "La ciudad es requerida"
+                    },
+                    "address_line": {
+                        "label": "Dirección",
+                        "placeholder": "ej. Calle Mayor 123, Piso 4B",
+                        "description": "Ingresa tu dirección incluyendo número, calle y piso/apartamento si corresponde",
+                        "required_error": "La dirección es requerida"
+                    },
+                    "complementary_address_line": {
+                        "label": "Dirección Complementaria",
+                        "placeholder": "ej. Cerca del Parque Central, Edificio B",
+                        "description": "Cualquier información adicional para ayudar a localizar tu dirección"
+                    },
+                    "company": {
+                        "label": "Empresa",
+                        "placeholder": "ej. Empresa ABC",
+                        "description": "Si es una dirección comercial, ingresa el nombre de la empresa"
+                    },
+                    "postal_code": {
+                        "label": "Código Postal",
+                        "placeholder": "ej. 28001",
+                        "description": "Ingresa tu código postal"
+                    },
+                    "is_default": {
+                        "label": "Marcar como Predeterminada",
+                        "description": "Si hay otra dirección almacenada marcada como predeterminada, será sobrescrita. Si no hay direcciones almacenadas, esta será marcada."
+                    }
+                },
+                "submit": "Enviar"
+            }
         }
     },
     "user": {

@@ -123,8 +123,6 @@
                         v-bind="multistep.current.value.props"
                     >
                         <template #controls>
-                            {{ multistep.hasPrev }}
-                            {{ multistep.hasNext.value }}
                             <template
                                 v-if="
                                     multistep.currentIndex.value !==

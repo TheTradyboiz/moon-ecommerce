@@ -6,7 +6,7 @@
 
     const mainCurrency = computed(() => {
         if (!data.value) return;
-        return data.value.data[0].currency;
+        return data.value.data?.[0]?.currency;
     });
 
     const summary = computed(() => {

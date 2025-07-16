@@ -247,6 +247,74 @@
         },
         "categories": {
             "label": "Categories"
+        },
+        "users": {
+            "add_address": {
+                "title": "Add Address",
+                "fields": {
+                    "first_name": {
+                        "label": "First Name",
+                        "placeholder": "John",
+                        "required_error": "First name is required"
+                    },
+                    "last_name": {
+                        "label": "Last Name",
+                        "placeholder": "Doe",
+                        "required_error": "Last name is required"
+                    },
+                    "phone": {
+                        "label": "Phone",
+                        "placeholder": "+571234567890",
+                        "description": "Please include your Country Code. Default one is +57.",
+                        "required_error": "Phone number is required",
+                        "valid": "Please enter a valid phone number"
+                    },
+                    "country": {
+                        "label": "Country",
+                        "placeholder": "e.g. United States",
+                        "description": "Enter the full name of your country",
+                        "required_error": "Country is required"
+                    },
+                    "state": {
+                        "label": "State/Province",
+                        "placeholder": "e.g. California",
+                        "description": "Enter your state, province or region",
+                        "required_error": "State is required"
+                    },
+                    "city": {
+                        "label": "City",
+                        "placeholder": "e.g. San Francisco",
+                        "description": "Enter your city or town name",
+                        "required_error": "City is required"
+                    },
+                    "address_line": {
+                        "label": "Address Line",
+                        "placeholder": "e.g. 123 Main Street, Apt 4B",
+                        "description": "Enter your street address including building number, street name, and apartment/unit if applicable",
+                        "required_error": "Address is required"
+                    },
+                    "complementary_address_line": {
+                        "label": "Complementary Address Line",
+                        "placeholder": "e.g. Near Central Park, Building B",
+                        "description": "Any additional information to help locate your address"
+                    },
+                    "company": {
+                        "label": "Company",
+                        "placeholder": "e.g. Acme Corporation",
+                        "description": "If this is a business address, enter company name"
+                    },
+                    "postal_code": {
+                        "label": "Postal Code",
+                        "placeholder": "e.g. 10001",
+                        "description": "Enter your postal or ZIP code"
+                    },
+                    "is_default": {
+                        "label": "Mark as Default",
+                        "description": "If there's another address stored marked as default, it will be overwritten. If no addresses are stored, this one will be marked."
+                    }
+                },
+                "submit": "Submit"
+            }
         }
     },
     "user": {
