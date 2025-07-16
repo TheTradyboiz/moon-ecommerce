@@ -15,7 +15,7 @@ export default defineNuxtConfig({
         { path: "~/components/emails/", prefix: "", pathPrefix: false },
     ],
     imports: {
-        dirs: ["composables/**"],
+        dirs: ["composables/**", "./shared/utils/**"],
         imports: [{ from: "vue-sonner", name: "toast" }],
     },
     modules: [
@@ -91,6 +91,9 @@ export default defineNuxtConfig({
         autoImports: false,
     },
     nitro: {
+        imports: {
+            dirs: ["./shared/utils/**"],
+        },
         experimental: {
             websocket: true,
         },
