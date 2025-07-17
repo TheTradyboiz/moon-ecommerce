@@ -21,6 +21,8 @@
     const socketId = useSocketId();
     const modal = useModal();
 
+    const runtimeConfig = useRuntimeConfig();
+
     const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
         () => [
             {
@@ -141,8 +143,9 @@
                                 >
                                     <template #trigger>
                                         <SidebarMenuButton
+                                            size="lg"
+                                            class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                                             :class="{ 'h-12': loggedIn }"
-                                            :as-child="loggedIn"
                                         >
                                             <template v-if="!loggedIn">
                                                 <User />
