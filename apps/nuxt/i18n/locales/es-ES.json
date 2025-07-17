@@ -329,6 +329,26 @@
                     }
                 }
             }
+        },
+        "orders": {
+            "created": {
+                "title": "Pedido Creado Exitosamente",
+                "description": "Tu pedido ha sido realizado con éxito. Recibirás actualizaciones por correo electrónico en breve."
+            },
+            "errors": {
+                "address_not_found": {
+                    "title": "Dirección No Encontrada",
+                    "description": "No se pudo encontrar la dirección seleccionada. Por favor, inténtalo de nuevo o selecciona una dirección diferente."
+                },
+                "empty_cart": {
+                    "title": "Carrito Vacío",
+                    "description": "Tu carrito de compras está vacío. Agrega algunos productos antes de realizar un pedido."
+                },
+                "invalid_currency": {
+                    "title": "Incompatibilidad de Moneda",
+                    "description": "Tu carrito contiene productos con diferentes monedas. Por favor, realiza pedidos separados para cada moneda."
+                }
+            }
         }
     },
     "user": {

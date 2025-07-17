@@ -21,4 +21,10 @@ export const ShoppingBag = {
 
         return createdShoppingBag;
     },
+
+    async clear({ id }: Pick<Models.ShoppingBag.Select, "id">) {
+        await useDrizzle()
+            .delete(tables.shoppingBagProducts)
+            .where(eq(tables.shoppingBagProducts.shoppingBagId, id));
+    },
 };

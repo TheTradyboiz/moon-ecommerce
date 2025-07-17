@@ -55,7 +55,7 @@
                 );
 
                 if (defaultAddress) {
-                    addressId.value = defaultAddress.id;
+                    store.addressId = defaultAddress.id;
 
                     nextTick(() => {
                         stopWatcher();

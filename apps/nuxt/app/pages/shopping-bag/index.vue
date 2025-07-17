@@ -15,6 +15,8 @@
     });
 
     const { $eventBus } = useNuxtApp();
+    const { createOrder } = useOrder();
+    const { loading } = useLoading();
 
     const { data, refresh } = useFetch("/api/data/shopping-bag/products", {
         method: "get",
@@ -63,8 +65,6 @@
             ratings: { ...product.ratings },
         }));
     });
-
-    // TODO: place order function
 
     onMounted(() => {
         watchEffect(() => {
@@ -171,8 +171,16 @@
                                     </Button>
 
                                     <Button
+                                        :disabled="loading"
                                         class="grow bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 transition-colors"
+                                        @click="createOrder"
                                     >
+                                        <template v-if="loading">
+                                            <div
+                                                class="animate-spin rounded-full size-4 border-b-2 border-white mr-2"
+                                            />
+                                        </template>
+
                                         {{
                                             $t(
                                                 "models.shopping_bag.shipping.place_order",

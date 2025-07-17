@@ -14,8 +14,6 @@ export default function () {
     }) {
         loading.value = true;
 
-        await new Promise((resolve) => setTimeout(resolve, 10000));
-
         $fetch("/api/data/shopping-bag/add-product", {
             method: "POST",
             body: {

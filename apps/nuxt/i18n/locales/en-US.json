@@ -326,6 +326,26 @@
                     }
                 }
             }
+        },
+        "orders": {
+            "created": {
+                "title": "Order Successfully Created",
+                "description": "Your order has been placed successfully. You will receive updates via email shortly."
+            },
+            "errors": {
+                "address_not_found": {
+                    "title": "Address Not Found",
+                    "description": "The selected address could not be found. Please try again or select a different address."
+                },
+                "empty_cart": {
+                    "title": "Cart is Empty",
+                    "description": "Your shopping cart is empty. Add some products before placing an order."
+                },
+                "invalid_currency": {
+                    "title": "Currency Mismatch",
+                    "description": "Your cart contains products with different currencies. Please place separate orders for each currency."
+                }
+            }
         }
     },
     "user": {

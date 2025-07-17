@@ -16,6 +16,9 @@ export const ServerResponseCodes = {
         ObjectNotFound: "object_not_found",
         ImageInUse: "image_in_use",
         InternalServerError: "internal_server_error",
+        OrderMixedCurrencies: "order_mixed_currencies",
+        AddressNotFound: "address_not_found",
+        EmptyCart: "empty_cart",
     },
     MiddlewareRouteError: {
         NotEnoughPermissions: "not_enough_permissions",
