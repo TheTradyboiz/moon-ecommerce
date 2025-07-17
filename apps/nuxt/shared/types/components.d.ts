@@ -135,6 +135,14 @@ declare global {
                 iconColor: string;
             }
         }
+
+        namespace Stepper {
+            interface Emits {
+                valid: [];
+                iddle: [];
+                forceBack: [];
+            }
+        }
     }
 }
 

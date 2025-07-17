@@ -1,6 +1,4 @@
 <script setup lang="ts">
-    // TODO: when clicked it should redirect to /shopping-bag
-
     import { ShoppingBag } from "lucide-vue-next";
 
     const { $eventBus } = useNuxtApp();

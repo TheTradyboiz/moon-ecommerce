@@ -2,13 +2,7 @@
     import { MapPin, Plus, Check, Edit } from "lucide-vue-next";
     import type { WatchStopHandle } from "vue";
 
-    interface Emits {
-        valid: [];
-        iddle: [];
-        forceBack: [];
-    }
-
-    const emit = defineEmits<Emits>();
+    const emit = defineEmits<Components.Stepper.Emits>();
 
     const { $eventBus } = useNuxtApp();
 

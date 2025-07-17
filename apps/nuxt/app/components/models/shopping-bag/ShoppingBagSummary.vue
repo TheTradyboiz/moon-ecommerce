@@ -1,13 +1,7 @@
 <script setup lang="ts">
     // TODO: i18n
 
-    interface Emits {
-        valid: [];
-        iddle: [];
-        forceBack: [];
-    }
-
-    const emit = defineEmits<Emits>();
+    const emit = defineEmits<Components.Stepper.Emits>();
 
     const { data } = useFetch("/api/data/shopping-bag/products", {
         method: "get",
