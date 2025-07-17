@@ -1,4 +1,4 @@
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
     pgTable,
     serial,
@@ -76,10 +76,9 @@ export const userAddresses = pgTable(
             .notNull(),
     },
     (table) => [
-        uniqueIndex("user_addresses_default_idx").on(
-            table.userId,
-            table.isDefault,
-        ),
+        uniqueIndex("user_addresses_default_idx")
+            .on(table.userId)
+            .where(sql`${table.isDefault} = true`),
     ],
 );
 

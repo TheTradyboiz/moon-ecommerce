@@ -25,6 +25,8 @@
         },
     });
 
+    const errorToast = useServerErrorToast();
+
     const onSubmit = handleSubmit((values) => {
         $fetch("/api/data/users/address", {
             method: "POST",
@@ -38,7 +40,7 @@
                 $eventBus.emit("user:address:refresh");
                 toast.success(t("models.users.add_address.success.title"));
             })
-            .catch((error) => useServerErrorToast().handle(error));
+            .catch((error) => errorToast.handle(error));
     });
 </script>
 

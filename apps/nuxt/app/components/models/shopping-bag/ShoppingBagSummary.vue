@@ -1,14 +1,20 @@
 <script setup lang="ts">
+    // TODO: i18n
+
     interface Emits {
         valid: [];
+        iddle: [];
+        forceBack: [];
     }
 
-    defineEmits<Emits>();
+    const emit = defineEmits<Emits>();
 
     const { data } = useFetch("/api/data/shopping-bag/products", {
         method: "get",
         key: "shopping-bag:products",
     });
+
+    const store = usePlaceOrderStore();
 
     const mainCurrency = computed(() => {
         if (!data.value) return;
@@ -37,6 +43,10 @@
             total: useCurrency(total, mainCurrency.value),
             itemCount: data.value.data.length,
         };
+    });
+
+    onMounted(() => {
+        if (!store.addressId) emit("forceBack");
     });
 </script>
 

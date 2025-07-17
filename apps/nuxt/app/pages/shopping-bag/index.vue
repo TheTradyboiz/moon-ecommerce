@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    // TODO: i18n
+
     import { ArrowLeft, ArrowRight } from "lucide-vue-next";
 
     definePageMeta({
@@ -62,6 +64,8 @@
         }));
     });
 
+    // TODO: place order function
+
     onMounted(() => {
         watchEffect(() => {
             if (parsedData.value) {
@@ -119,6 +123,16 @@
                     <component
                         :is="multistep.current.value.component"
                         v-bind="multistep.current.value.props"
+                        @valid="multistep.state.value = 'valid'"
+                        @iddle="multistep.state.value = 'iddle'"
+                        @force-back="
+                            () => {
+                                if (multistep.hasPrev.value) {
+                                    multistep.prev();
+                                    multistep.state.value = 'error';
+                                }
+                            }
+                        "
                     >
                         <template #controls>
                             <template
@@ -131,12 +145,14 @@
                                     class="flex items-center justify-end space-x-2"
                                 >
                                     <Button
+                                        variant="outline"
                                         :disabled="!multistep.hasPrev.value"
                                         @click="multistep.prev"
                                     >
                                         <ArrowLeft />
                                     </Button>
                                     <Button
+                                        variant="outline"
                                         :disabled="!multistep.hasNext.value"
                                         @click="multistep.next"
                                     >
@@ -145,8 +161,9 @@
                                 </div>
                             </template>
                             <template v-else>
-                                <div class="flex items-center space-x-0">
+                                <div class="flex items-center space-x-2">
                                     <Button
+                                        variant="outline"
                                         :disabled="!multistep.hasPrev.value"
                                         @click="multistep.prev"
                                     >
@@ -154,7 +171,7 @@
                                     </Button>
 
                                     <Button
-                                        class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 transition-colors"
+                                        class="grow bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 transition-colors"
                                     >
                                         {{
                                             $t(

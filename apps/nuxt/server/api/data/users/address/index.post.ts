@@ -44,29 +44,40 @@ export default defineWrappedResponseHandler(
                     eq(tables.userAddresses.userId, user.id),
                     eq(tables.userAddresses.isDefault, true),
                 ),
-            );
+            )
+            .limit(1);
 
         if (data.isDefault && existingDefault) {
             await useDrizzle()
                 .update(tables.userAddresses)
                 .set({ isDefault: false })
-                .where(
-                    and(
-                        eq(tables.userAddresses.userId, user.id),
-                        eq(tables.userAddresses.isDefault, true),
-                    ),
-                );
+                .where(eq(tables.userAddresses.id, existingDefault.id));
+
+            await useDrizzle()
+                .insert(tables.userAddresses)
+                .values({ ...data, userId: user.id });
+
+            return {
+                code: "address-added",
+            };
         }
 
         if (!data.isDefault && !existingDefault) {
             await useDrizzle()
                 .insert(tables.userAddresses)
-                .values({
-                    ...data,
-                    userId: user.id,
-                    isDefault: true,
-                });
+                .values({ ...data, userId: user.id, isDefault: true });
+
+            return {
+                code: "address-added",
+            };
         }
+
+        await useDrizzle()
+            .insert(tables.userAddresses)
+            .values({
+                ...data,
+                userId: user.id,
+            });
 
         return {
             code: "address-added",
