@@ -1,8 +1,14 @@
 <script setup lang="ts">
-    import { MapPin, Plus, Check, Edit } from "lucide-vue-next";
+    import { MapPin, Plus } from "lucide-vue-next";
     import type { WatchStopHandle } from "vue";
 
-    const emit = defineEmits<Components.Stepper.Emits>();
+    interface Emits {
+        valid: [];
+        iddle: [];
+        forceBack: [];
+    }
+
+    const emit = defineEmits<Emits>();
 
     const { $eventBus } = useNuxtApp();
 
@@ -134,90 +140,21 @@
                     </div>
 
                     <div class="grid gap-3">
-                        <div
+                        <ModelsUsersAddress
                             v-for="address in data.data"
                             :key="address.id"
-                            class="border rounded-lg p-4 cursor-pointer hover:border-purple-300 hover:bg-purple-50 transition-colors"
-                        >
-                            <div class="flex items-start flex-col gap-2">
-                                <div class="flex-1">
-                                    <div
-                                        class="flex items-center space-x-2 mb-1"
-                                    >
-                                        <span class="font-medium">{{
-                                            address.firstName
-                                        }}</span>
-                                        <template v-if="address.isDefault">
-                                            <Badge
-                                                variant="secondary"
-                                                class="text-xs"
-                                            >
-                                                Por Defecto
-                                            </Badge>
-                                        </template>
-                                    </div>
-                                    <ModelsUsersAddressDetails
-                                        :address="address"
-                                    />
-                                </div>
-
-                                <Button
-                                    class="cursor-pointer"
-                                    variant="outline"
-                                    size="sm"
-                                    @click="addressId = address.id"
-                                >
-                                    Seleccionar
-                                </Button>
-                            </div>
-                        </div>
+                            :address="address"
+                            @click="addressId = address.id"
+                        />
                     </div>
                 </div>
             </template>
 
             <template v-if="data?.data && addressId && selectedAddress">
                 <div class="space-y-4">
-                    <div
-                        class="bg-green-50 border border-green-200 rounded-lg p-4"
-                    >
-                        <div class="flex items-start flex-col gap-2">
-                            <div class="flex-1">
-                                <div class="flex items-center space-x-2 mb-2">
-                                    <Check class="size-4 text-green-600" />
-                                    <span class="text-green-700 font-medium"
-                                        >Direccion Seleccionada</span
-                                    >
-                                </div>
-
-                                <div class="flex items-center space-x-2 mb-1">
-                                    <span class="font-medium">{{
-                                        selectedAddress.firstName
-                                    }}</span>
-                                    <template v-if="selectedAddress.isDefault">
-                                        <Badge
-                                            variant="secondary"
-                                            class="text-xs"
-                                        >
-                                            Por Defecto
-                                        </Badge>
-                                    </template>
-                                </div>
-
-                                <ModelsUsersAddressDetails
-                                    :address="selectedAddress"
-                                />
-                            </div>
-
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                @click="addressId = null"
-                            >
-                                <Edit class="mr-1 size-3" />
-                                Cambiar
-                            </Button>
-                        </div>
-                    </div>
+                    <ModelsUsersAddressSelected
+                        :selected-address="selectedAddress"
+                    />
                 </div>
             </template>
 

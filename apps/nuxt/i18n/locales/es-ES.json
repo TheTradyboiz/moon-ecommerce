@@ -320,6 +320,14 @@
                 "success": {
                     "title": "Direccion agregada"
                 }
+            },
+            "delete_address": {
+                "errors": {
+                    "unauthorized": {
+                        "title": "No se pudo eliminar",
+                        "description": "Si es la direccion por defecto, deberas agregar una nueva por defecto para poder eliminarla"
+                    }
+                }
             }
         }
     },

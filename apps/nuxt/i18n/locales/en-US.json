@@ -317,6 +317,14 @@
                 "success": {
                     "title": "Address Added"
                 }
+            },
+            "delete_address": {
+                "errors": {
+                    "unauthorized": {
+                        "title": "Could not delete",
+                        "description": "If this is the default address, you must add a new default address before deleting it."
+                    }
+                }
             }
         }
     },
