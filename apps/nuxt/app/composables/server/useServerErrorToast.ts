@@ -22,6 +22,8 @@ export default function () {
         const { ErrorCode } = ServerResponseCodes;
         const { title, handler, ...options } = props ?? {};
 
+        // TODO: refactor
+
         switch (error.statusMessage) {
             case ErrorCode.TooManyRequests:
                 toast.error(
@@ -174,6 +176,45 @@ export default function () {
                     },
                 );
                 break;
+            case ErrorCode.AddressNotFound:
+                toast.error(
+                    handler?.[ErrorCode.AddressNotFound]?.title ||
+                        title ||
+                        t("models.orders.errors.address_not_found.title"),
+                    {
+                        description:
+                            handler?.[ErrorCode.AddressNotFound]?.description ||
+                            t(
+                                "models.orders.errors.address_not_found.description",
+                            ),
+                    },
+                );
+            case ErrorCode.EmptyCart:
+                toast.error(
+                    handler?.[ErrorCode.EmptyCart]?.title ||
+                        title ||
+                        t("models.orders.errors.empty_cart.title"),
+                    {
+                        description:
+                            handler?.[ErrorCode.EmptyCart]?.description ||
+                            t("models.orders.errors.empty_cart.description"),
+                    },
+                );
+            case ErrorCode.OrderMixedCurrencies:
+                toast.error(
+                    handler?.[ErrorCode.OrderMixedCurrencies]?.title ||
+                        title ||
+                        t("models.orders.errors.invalid_currency.title"),
+                    {
+                        description:
+                            handler?.[ErrorCode.OrderMixedCurrencies]
+                                ?.description ||
+                            t(
+                                "models.orders.errors.invalid_currency.description",
+                            ),
+                    },
+                );
+
             default:
                 console.error(error);
         }
