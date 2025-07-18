@@ -33,9 +33,6 @@ export const orders = pgTable("orders", {
 
     currency: varchar("currency", { length: 3 }).default("COP").notNull(),
 
-    notes: text("notes"),
-    annotations: text("annotations"),
-
     firstName: varchar("first_name", { length: 100 }).notNull(),
     lastName: varchar("last_name", { length: 100 }),
     company: varchar("company", { length: 100 }),
@@ -65,7 +62,36 @@ export const ordersRelations = relations(orders, ({ one, many }) => ({
         references: [users.id],
     }),
     products: many(ordersProducts),
+    annotationsTranslations: many(orderAnnotationsTranslations),
 }));
+
+export const orderAnnotationsTranslations = pgTable(
+    "order_annotations_translations",
+    {
+        id: serial("id").primaryKey(),
+        orderId: integer("order_id").references(() => orders.id, {
+            onDelete: "cascade",
+            onUpdate: "cascade",
+        }),
+        author: varchar("author", { length: 255 }).notNull(),
+        title: varchar("title", { length: 255 }).notNull(),
+        description: text("description"),
+        locale: varchar("locale", { length: 5 }).notNull(),
+        createdAt: timestamp("created_at", { withTimezone: true })
+            .defaultNow()
+            .notNull(),
+    },
+);
+
+export const orderAnnotationsTranslationsRelations = relations(
+    orderAnnotationsTranslations,
+    ({ one }) => ({
+        order: one(orders, {
+            fields: [orderAnnotationsTranslations.orderId],
+            references: [orders.id],
+        }),
+    }),
+);
 
 // ! --------------------------------------------------------------------------------------------|>
 
