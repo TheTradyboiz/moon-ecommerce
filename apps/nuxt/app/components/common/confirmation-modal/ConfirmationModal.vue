@@ -61,18 +61,29 @@
             <DialogDescription>{{ modalMeta.description }}</DialogDescription>
         </DialogHeader>
 
-        <DialogFooter>
-            <DialogClose as-child>
-                <Button variant="outline" :disabled="loading" @click="execute">
-                    {{ modalMeta.confirmText }}
-                </Button>
-            </DialogClose>
+        <div class="px-6 pb-4">
+            <div class="flex space-x-2 justify-end">
+                <DialogClose as-child>
+                    <Button class="px-6" @click="execute">
+                        {{ modalMeta.confirmText }}
+                    </Button>
+                </DialogClose>
 
-            <DialogClose as-child>
-                <Button>
-                    {{ modalMeta.cancelText }}
-                </Button>
-            </DialogClose>
-        </DialogFooter>
+                <DialogClose as-child>
+                    <Button variant="outline" class="px-6 bg-transparent">
+                        {{ modalMeta.cancelText }}
+                    </Button>
+                </DialogClose>
+            </div>
+        </div>
+
+        <Separator />
+
+        <div class="px-6">
+            <div class="flex items-center justify-end space-x-2">
+                <SettingsLocale />
+                <SettingsColorMode />
+            </div>
+        </div>
     </DialogContent>
 </template>
