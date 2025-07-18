@@ -2,7 +2,7 @@
     import type { H3Error } from "h3";
 
     interface Props {
-        action: () => () => Promise<void> | void;
+        action: () => Promise<void> | void;
         meta?: {
             title?: string;
             description?: string;
@@ -45,7 +45,7 @@
         loading.value = true;
 
         try {
-            await props.action()();
+            await props.action();
         } catch (error) {
             errorToast.handle(error as H3Error);
         } finally {
@@ -62,9 +62,11 @@
         </DialogHeader>
 
         <DialogFooter>
-            <Button variant="outline" :disabled="loading" @click="execute">
-                {{ modalMeta.confirmText }}
-            </Button>
+            <DialogClose as-child>
+                <Button variant="outline" :disabled="loading" @click="execute">
+                    {{ modalMeta.confirmText }}
+                </Button>
+            </DialogClose>
 
             <DialogClose as-child>
                 <Button>

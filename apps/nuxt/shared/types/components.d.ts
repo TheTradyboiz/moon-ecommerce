@@ -126,6 +126,18 @@ declare global {
             }
         }
 
+        namespace ConfirmModal {
+            interface Props {
+                action: () => Promise<void> | void;
+                meta?: {
+                    title?: string;
+                    description?: string;
+                    confirmText?: string;
+                    cancelText?: string;
+                };
+            }
+        }
+
         namespace Home {
             interface Feature {
                 icon: FunctionalComponent<LucideProps>;
