@@ -57,6 +57,14 @@
                 "title": "Devoluciones Faciles",
                 "description": "30 dias para devolver cualquier producto"
             }
+        },
+        "confirmation_modal": {
+            "title": "Estas seguro?",
+            "description": "Seguro que deseas continuar? Esta accion no se puede deshacer",
+            "buttons": {
+                "confirm": "Confirmar",
+                "cancel": "Cancelar"
+            }
         }
     },
     "auth": {

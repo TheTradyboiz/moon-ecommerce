@@ -55,6 +55,14 @@
                 "title": "Easy Returns",
                 "description": "30 days to return any product"
             }
+        },
+        "confirmation_modal": {
+            "title": "Are you sure?",
+            "description": "Are sure you wanna continue?. This action cannot be undone.",
+            "buttons": {
+                "confirm": "Confirm",
+                "cancel": "Cancel"
+            }
         }
     },
     "auth": {
