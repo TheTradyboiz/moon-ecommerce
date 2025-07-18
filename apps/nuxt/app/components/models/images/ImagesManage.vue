@@ -25,7 +25,7 @@
     const { stop } = useIntersectionObserver(
         sentinel,
         ([entry]) => {
-            if (entry.isIntersecting) loadNextPage();
+            if (entry?.isIntersecting) loadNextPage();
         },
         { threshold: 0.1, rootMargin: "200px" },
     );
