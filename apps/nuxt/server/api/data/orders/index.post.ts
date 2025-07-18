@@ -14,8 +14,6 @@ export default defineWrappedResponseHandler(
 
         const user = await Users.get({ id: (session.user as User).id });
 
-        console.log(await readBody(event));
-
         const { addressId } = await readValidatedBody(event, BodySchema.parse);
 
         const shoppingBag = await ShoppingBag.getOrCreate({ userId: user.id });

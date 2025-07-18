@@ -4,6 +4,9 @@
             "title": "Inicio"
         },
         "admin": {
+            "images": {
+                "title": "Imagenes"
+            },
             "title": "Administrador"
         },
         "auth": {

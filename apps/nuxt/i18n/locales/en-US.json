@@ -4,6 +4,9 @@
             "title": "Home"
         },
         "admin": {
+            "images": {
+                "title": "Images"
+            },
             "title": "Admin"
         },
         "auth": {

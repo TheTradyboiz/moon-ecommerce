@@ -58,9 +58,9 @@ export default defineNuxtConfig({
         },
         customRoutes: "config",
         pages: {
-            admin: {
-                "en-US": "/admin",
-                "es-ES": "/administrador",
+            "admin-images": {
+                "en-US": "/admin/images",
+                "es-ES": "/administrador/imagenes",
             },
             collections: {
                 "en-US": "/collections",

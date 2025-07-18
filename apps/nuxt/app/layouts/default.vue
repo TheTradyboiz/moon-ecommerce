@@ -15,28 +15,17 @@
     const isMobile = useMediaQuery("(max-width: 768px)");
 
     const { breadcrumbs } = useBreadcrumb();
-    const { user, loggedIn, clear, fetch } = useUserSession();
+    const { user, loggedIn, clear } = useUserSession();
     const { safeT } = useSafeTranslation();
 
     const socketId = useSocketId();
     const modal = useModal();
-
-    const runtimeConfig = useRuntimeConfig();
 
     const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
         () => [
             {
                 groupName: "components.sidebar.application.group_name",
                 items: [
-                    {
-                        type: "link",
-                        to: "admin",
-                        label: "pages.admin.title",
-                        tooltip: "pages.admin.title",
-                        icon: UserCog,
-                        hidden:
-                            (user.value as UserType | null)?.role !== "admin",
-                    },
                     {
                         type: "link",
                         to: "index",
@@ -50,6 +39,20 @@
                         label: "pages.collections.title",
                         tooltip: "pages.collections.title",
                         icon: Archive,
+                    },
+                ],
+            },
+            {
+                groupName: "pages.admin.title",
+                items: [
+                    {
+                        type: "link",
+                        to: "admin-images",
+                        label: "pages.admin.images.title",
+                        tooltip: "pages.admin.images.title",
+                        icon: UserCog,
+                        hidden:
+                            (user.value as UserType | null)?.role !== "admin",
                     },
                 ],
             },
@@ -91,10 +94,7 @@
                     label: "auth.misc.logout",
                     icon: LogOut,
                     disabled: !loggedIn.value,
-                    action: () => {
-                        clear();
-                        fetch();
-                    },
+                    action: () => clear(),
                 },
             ],
         ],
@@ -144,7 +144,7 @@
                                     <template #trigger>
                                         <SidebarMenuButton
                                             size="lg"
-                                            class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                                            class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-8"
                                             :class="{ 'h-12': loggedIn }"
                                         >
                                             <template v-if="!loggedIn">
