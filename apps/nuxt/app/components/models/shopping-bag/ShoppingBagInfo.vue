@@ -7,7 +7,9 @@
 </script>
 
 <template>
-    <div class="mt-4 space-y-2 text-gray-700 text-sm leading-relaxed">
+    <div
+        class="mt-4 space-y-2 text-gray-700 dark:text-gray-400 text-sm leading-relaxed"
+    >
         <p>
             <span class="font-bold"
                 >{{ $t("models.shopping_bag.shipping.title") }}:</span

@@ -14,10 +14,12 @@
 
 <template>
     <div class="flex flex-col gap-1">
-        <p class="text-gray-600">
+        <p class="text-gray-600 dark:text-gray-300">
             {{ address.addressLine }}
         </p>
-        <div class="text-gray-500 flex flex-col gap-1 text-sm">
+        <div
+            class="text-gray-500 dark:text-gray-400 flex flex-col gap-1 text-sm"
+        >
             <span v-if="address.complementaryAddressLine">
                 {{ address.complementaryAddressLine }}
             </span>

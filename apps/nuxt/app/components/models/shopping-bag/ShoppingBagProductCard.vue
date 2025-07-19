@@ -15,6 +15,7 @@
 
     const { locale } = useI18n();
     const { deleteProduct } = useShoppingBag();
+    const confirmation = useConfirmationModal();
 
     const translations = computed(() => {
         const translation = product.translations.find(
@@ -47,6 +48,12 @@
     );
 
     const discount = computed(() => Number(product.discount));
+
+    function handleDelete() {
+        confirmation.show({
+            action: () => deleteProduct({ id: product.id }),
+        });
+    }
 </script>
 
 <template>
@@ -80,7 +87,7 @@
                     variant="ghost"
                     size="icon"
                     class="hover:text-red-500 transition-colors hover:bg-gray-100/10 cursor-pointer"
-                    @click="deleteProduct({ id: product.id })"
+                    @click="handleDelete"
                 >
                     <Trash class="size-4" />
                 </Button>

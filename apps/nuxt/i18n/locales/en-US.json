@@ -237,6 +237,11 @@
                     "body": "If you have any questions about the shipping process, delivery times, or any other aspect of your purchase, please do not hesitate to contact us. We are here to help you have the best possible experience."
                 },
                 "place_order": "Place Order"
+            },
+            "summary": {
+                "title": "Summary of the Order",
+                "subtotal": "SubTotal ({count} products)",
+                "savings": "Savings"
             }
         },
         "products": {

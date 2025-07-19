@@ -239,6 +239,11 @@
                     "body": "Si tienes preguntas sobre el proceso de envío, tiempos de entrega o cualquier otro aspecto de tu compra, no dudes en contactarnos. Estamos aquí para ayudarte a tener la mejor experiencia posible."
                 },
                 "place_order": "Realizar pedido"
+            },
+            "summary": {
+                "title": "Resumen del Pedido",
+                "subtotal": "SubTotal ({count} productos)",
+                "savings": "Ahorros"
             }
         },
         "products": {

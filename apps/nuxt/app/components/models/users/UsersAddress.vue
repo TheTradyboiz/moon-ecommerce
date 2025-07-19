@@ -11,12 +11,13 @@
         >;
     }
 
-    defineProps<Props>();
+    const props = defineProps<Props>();
     defineEmits(["click"]);
 
     const { $eventBus } = useNuxtApp();
     const { t } = useI18n();
     const errorToast = useServerErrorToast();
+    const confirmation = useConfirmationModal();
 
     function deleteAddress({ id }: Pick<Models.User.Address.Select, "id">) {
         $fetch("/api/data/users/address", {
@@ -45,11 +46,17 @@
                 }),
             );
     }
+
+    function handleDelete() {
+        confirmation.show({
+            action: () => deleteAddress({ id: props.address.id }),
+        });
+    }
 </script>
 
 <template>
     <div
-        class="border rounded-lg p-4 cursor-pointer hover:border-purple-300 hover:bg-purple-50 transition-colors"
+        class="border rounded-lg p-4 cursor-pointer hover:border-purple-300 dark:hover:border-purple-600 hover:bg-purple-50 dark:hover:bg-gray-950 transition-colors"
     >
         <div class="flex items-start flex-col gap-2">
             <div class="flex-1">
@@ -77,7 +84,7 @@
                     variant="destructive"
                     size="icon"
                     class="cursor-pointer"
-                    @click="deleteAddress({ id: address.id })"
+                    @click="handleDelete"
                 >
                     <Trash class="size-4" />
                 </Button>

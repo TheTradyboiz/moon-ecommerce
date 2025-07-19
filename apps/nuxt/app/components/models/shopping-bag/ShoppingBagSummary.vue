@@ -53,12 +53,16 @@
 <template>
     <Card v-if="summary">
         <CardHeader>
-            <CardTitle>Resumen del Pedido</CardTitle>
+            <CardTitle>{{ $t("models.shopping_bag.summary.title") }}</CardTitle>
         </CardHeader>
         <CardContent class="space-y-2">
             <div class="space-y-3">
                 <div class="flex justify-between">
-                    <span>SubTotal ({{ summary.itemCount }} productos)</span>
+                    <span>{{
+                        $t("models.shopping_bag.summary.subtotal", {
+                            count: summary.itemCount,
+                        })
+                    }}</span>
                     <span>{{ summary.subTotal.format() }}</span>
                 </div>
 
@@ -66,7 +70,9 @@
                     v-if="summary.discounts.value > 0"
                     class="flex justify-between text-green-600"
                 >
-                    <span class="font-medium">Ahorros</span>
+                    <span class="font-medium">
+                        {{ $t("models.shopping_bag.summary.savings") }}
+                    </span>
                     <span>{{ summary.discounts.multiply(-1).format() }}</span>
                 </div>
 
