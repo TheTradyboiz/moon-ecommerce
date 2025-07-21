@@ -255,6 +255,7 @@
                 "unavailable": "Agotado",
                 "coming_soon": "Próximamente"
             },
+            "description": "Descripcion",
             "long_description": "Descripcion Detallada",
             "quantity": "Cantidad",
             "buttons": {
@@ -262,6 +263,14 @@
                 "coming_soon": "Proximamente Disponible",
                 "continue": "Continuar Viendo",
                 "details": "Ver detalles"
+            },
+            "marked_favorite": {
+                "added": {
+                    "title": "Producto añadido a favoritos"
+                },
+                "removed": {
+                    "title": "Producto eliminado de favoritos"
+                }
             }
         },
         "categories": {

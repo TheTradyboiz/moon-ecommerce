@@ -48,6 +48,7 @@
     },
     "devDependencies": {
         "@nuxt/eslint": "^1.5.2",
+        "@types/node": "^24.0.15",
         "@types/nodemailer": "^6.4.17",
         "@types/sanitize-html": "^2.16.0",
         "drizzle-kit": "^0.31.4",

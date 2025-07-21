@@ -1,20 +1,6 @@
-/**
- * TODO
- *
- * optimaize this
- *
- * the code luks uggly af
- *
- * why procesing all the images when only gonna return the mainImage??????
- * makes no sense dumbass
- *
- *
- *
- *
- */
-
 import { z } from "zod";
 import { pipe } from "effect";
+import { User } from "nuxt-auth-utils";
 
 type SuccesscCode = "products-sent";
 
@@ -23,6 +9,7 @@ interface Schema {
         Models.Product.Base & {
             mainImage: Models.Image.Base;
             imageCount: number;
+            favorite: boolean;
         }
     >[];
     meta: Models.PaginationMeta;
@@ -39,6 +26,14 @@ const QuerySchema = z.object({
 
 export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccesscCode, Schema> => {
+        const session = await Users.getSession(event, {
+            throwIfNotExists: false,
+        });
+
+        const user = (session.user as User | undefined)
+            ? await Users.get({ id: (session.user as User).id })
+            : null;
+
         const params = getRouterParams(event);
         const query = getQuery(event);
 
@@ -78,6 +73,22 @@ export default defineWrappedResponseHandler(
             },
             where: inArray(tables.products.id, productIds),
         });
+
+        const favoriteProductsId = user
+            ? await useDrizzle()
+                  .select({ productId: tables.productsFavorites.productId })
+                  .from(tables.productsFavorites)
+                  .where(eq(tables.productsFavorites.userId, user.id))
+                  .then(
+                      (favorites) =>
+                          new Map(
+                              favorites.map((favorite) => [
+                                  favorite.productId,
+                                  true,
+                              ]),
+                          ),
+                  )
+            : new Map<Models.Product.Base["id"], boolean>();
 
         const imageIds = Array.from(
             new Set(
@@ -173,6 +184,7 @@ export default defineWrappedResponseHandler(
                     fullPrice: product.fullPrice,
                     discount: product.discount,
                     currency: product.currency,
+                    favorite: favoriteProductsId.get(product.id) || false,
                     quantityInInventory: product.quantityInInventory,
                     translations: Products.Translations.toSpecs(
                         product.translations,

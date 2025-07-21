@@ -171,6 +171,7 @@ declare global {
                     Models.Product.Base & {
                         mainImage: Models.Image.Base;
                         imageCount: number;
+                        favorite: boolean;
                     },
                     { fullPrice: currency; discount: currency }
                 >

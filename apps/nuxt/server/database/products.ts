@@ -13,6 +13,7 @@ import {
     primaryKey,
 } from "drizzle-orm/pg-core";
 import {
+    users,
     collectionsProducts,
     images,
     shoppingBagProducts,
@@ -58,6 +59,7 @@ export const productsRelations = relations(products, ({ many }) => ({
     shoppingBag: many(shoppingBagProducts),
     orders: many(ordersProducts),
     ratings: many(productsRatings),
+    favorites: many(productsFavorites),
 }));
 
 // ! --------------------------------------------------------------------------------------------|>
@@ -195,3 +197,34 @@ export const productCategoriesRelations = relations(
 );
 
 // ! --------------------------------------------------------------------------------------------|>
+
+export const productsFavorites = pgTable(
+    "products_saved",
+    {
+        productId: integer("product_id")
+            .notNull()
+            .references(() => products.id, {
+                onDelete: "cascade",
+                onUpdate: "cascade",
+            }),
+
+        userId: integer("user_id")
+            .notNull()
+            .references(() => users.id),
+    },
+    (t) => [primaryKey({ columns: [t.productId, t.userId] })],
+);
+
+export const productsFavoritesRelations = relations(
+    productsFavorites,
+    ({ one }) => ({
+        product: one(products, {
+            fields: [productsFavorites.productId],
+            references: [products.id],
+        }),
+        user: one(users, {
+            fields: [productsFavorites.userId],
+            references: [users.id],
+        }),
+    }),
+);

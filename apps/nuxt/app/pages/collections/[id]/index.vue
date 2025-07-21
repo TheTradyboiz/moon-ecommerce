@@ -6,7 +6,7 @@
     const { t } = useI18n({ useScope: "local" });
 
     const route = useRoute();
-    const id = z.coerce.number().parse(route.params.id.toString());
+    const id = z.coerce.number().parse(route.params.id?.toString());
 
     useSetI18nParams()({
         "en-US": { id },

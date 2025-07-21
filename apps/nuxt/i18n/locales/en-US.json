@@ -249,9 +249,11 @@
                 "title": "Availability",
                 "available": "In Stock",
                 "limited": "Only {count} left",
+                "limited_short": "{count} left!",
                 "unavailable": "Out of Stock",
                 "coming_soon": "Coming Soon"
             },
+            "description": "Description",
             "long_description": "Detailed Description",
             "quantity": "Quantity",
             "buttons": {
@@ -259,6 +261,14 @@
                 "coming_soon": "Coming Soon",
                 "continue": "Continue Shopping",
                 "details": "See details"
+            },
+            "marked_favorite": {
+                "added": {
+                    "title": "Product added to favorites"
+                },
+                "removed": {
+                    "title": "Product removed from favorites"
+                }
             }
         },
         "categories": {

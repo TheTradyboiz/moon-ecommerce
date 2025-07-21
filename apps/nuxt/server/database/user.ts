@@ -16,6 +16,7 @@ import {
     socketUsers,
     collectionsRatings,
     productsRatings,
+    productsFavorites,
 } from "./index";
 
 export const userRole = pgEnum("user_role", ["user", "admin"]);
@@ -44,7 +45,10 @@ export const usersRelations = relations(users, ({ many, one }) => ({
     socket: many(socketUsers),
     collectionsRatings: many(collectionsRatings),
     productsRatings: many(productsRatings),
+    favorites: many(productsFavorites),
 }));
+
+// ! --------------------------------------------------------------------------------------------|>
 
 export const userAddresses = pgTable(
     "user_addresses",

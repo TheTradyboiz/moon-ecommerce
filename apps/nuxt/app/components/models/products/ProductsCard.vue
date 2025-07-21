@@ -70,6 +70,12 @@
                 class="absolute bottom-2 left-2"
                 >- {{ product.discount.multiply(100).value.toFixed(0) }}%</Badge
             >
+
+            <ModelsProductsFavoriteButton
+                :product-id="product.id"
+                :initial-favorite="product.favorite"
+                class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+            />
         </div>
 
         <CardContent class="p-4">

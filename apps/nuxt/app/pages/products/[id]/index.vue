@@ -4,7 +4,7 @@
 
     const { $localeRoute } = useNuxtApp();
     const route = useRoute();
-    const id = z.coerce.number().parse(route.params.id.toString());
+    const id = z.coerce.number().parse(route.params.id?.toString());
 
     await $fetch("/api/data/products/exists", {
         method: "GET",
@@ -315,7 +315,9 @@
                             </div>
 
                             <div class="space-y-2">
-                                <h3 class="font-semibold">Description</h3>
+                                <h3 class="font-semibold">
+                                    {{ $t("models.products.description") }}
+                                </h3>
                                 <p class="text-gray-600">
                                     {{ localizedData?.description }}
                                 </p>
@@ -354,6 +356,12 @@
                                     :status="product.status"
                                     :product-id="product.id"
                                     :quantity="quantity"
+                                />
+
+                                <ModelsProductsFavoriteButton
+                                    :initial-favorite="product.favorite"
+                                    :product-id="product.id"
+                                    class="size-12"
                                 />
 
                                 <Button

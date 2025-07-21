@@ -27,10 +27,14 @@ export const Users = {
         return existingUser;
     },
 
-    async getSession(event: H3Event) {
+    async getSession(event: H3Event, options?: Options) {
+        const { throwIfNotExists = true } = options ?? {};
         const session = await getUserSession(event);
 
-        if (!session || !(session.user as User | undefined))
+        if (
+            (!session || !(session.user as User | undefined)) &&
+            throwIfNotExists
+        )
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",

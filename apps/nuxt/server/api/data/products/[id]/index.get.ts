@@ -1,5 +1,6 @@
 import { pipe } from "effect";
-import z from "zod";
+import { z } from "zod";
+import type { User } from "nuxt-auth-utils";
 
 type SuccessCode = "product-sent";
 
@@ -8,6 +9,7 @@ interface Schema {
         Models.Product.Base & {
             mainImage: Models.Image.Base;
             images: Models.Image.Base[];
+            favorite: boolean;
         }
     >;
 }
@@ -18,6 +20,14 @@ const Parameters = z.object({
 
 export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode, Schema> => {
+        const session = await Users.getSession(event, {
+            throwIfNotExists: false,
+        });
+
+        const user = (session.user as User | undefined)
+            ? await Users.get({ id: (session.user as User).id })
+            : null;
+
         const params = getRouterParams(event);
         const { id } = Parameters.parse(params);
 
@@ -58,6 +68,19 @@ export default defineWrappedResponseHandler(
             }),
         ]);
 
+        const markedFavorite = user
+            ? await useDrizzle()
+                  .select({ productId: tables.productsFavorites.productId })
+                  .from(tables.productsFavorites)
+                  .where(
+                      and(
+                          eq(tables.productsFavorites.productId, product.id),
+                          eq(tables.productsFavorites.userId, user.id),
+                      ),
+                  )
+                  .limit(1)
+            : false;
+
         const processedImages = await Promise.all(
             images.map(async (image) => processImage(image, "card")),
         );
@@ -96,6 +119,7 @@ export default defineWrappedResponseHandler(
             code: "product-sent",
             data: {
                 ...product,
+                favorite: !!markedFavorite || false,
                 translations: product.translations.map((translation) => ({
                     ...translation,
                     specs: translation.specs as Models.Product.Specs.Union[],
