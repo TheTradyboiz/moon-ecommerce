@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    // TODO: i18n
     import { ShoppingBag, ArrowRight } from "lucide-vue-next";
 </script>
 

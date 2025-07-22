@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    // TODO: i18n
+    // TODO i18n
 
     import { Eye, Clock } from "lucide-vue-next";
 
@@ -96,7 +96,7 @@
                         size="sm"
                         class="cursor-pointer"
                     >
-                        <!-- TODO -->
+                        <!-- TODO i18n -->
                         <NuxtLink>
                             <Eye class="mr-2 size-3" />
                             Ver Detalles

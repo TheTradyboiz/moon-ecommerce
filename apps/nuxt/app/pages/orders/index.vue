@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    // TODO: i18n
+
     import {
         Search,
         Package,
@@ -162,12 +164,12 @@
 </script>
 
 <template>
-    <div class="container mx-auto h-full flex flex-col">
-        <div class="px-4 py-6">
+    <div class="container mx-auto px-4 h-full flex flex-col">
+        <div class="py-6">
             <h1 class="text-2xl font-bold">Mis Pedidos</h1>
         </div>
 
-        <div class="px-4 py-8">
+        <div class="py-8">
             <div class="flex flex-col md:flex-row gap-4 mb-8">
                 <div class="relative flex-1">
                     <Search
@@ -191,7 +193,6 @@
             @load-page="loadPage"
             class="space-y-4"
         >
-            <!-- TODO: i18n -->
             <template #empty>
                 <div
                     class="grow h-full flex flex-col items-center justify-center"
