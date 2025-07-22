@@ -3,14 +3,14 @@ import type { Options } from "currency.js";
 
 const currencyConfigs: Record<Models.Currency.Types, Options> = {
     COP: {
-        symbol: "$",
+        symbol: "COP",
         separator: ".",
         decimal: ",",
         precision: 0,
         pattern: "! #",
     },
     USD: {
-        symbol: "$",
+        symbol: "USD",
         separator: ",",
         decimal: ".",
         precision: 2,

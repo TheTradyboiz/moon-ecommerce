@@ -47,6 +47,9 @@ export const orders = pgTable("orders", {
     trackingNumber: varchar("tracking_number", { length: 100 }),
     shippingMethod: varchar("shipping_method", { length: 100 }),
 
+    // deliveredAt
+    // estimatedDelivery
+
     createdAt: timestamp("created_at", { withTimezone: true })
         .defaultNow()
         .notNull(),

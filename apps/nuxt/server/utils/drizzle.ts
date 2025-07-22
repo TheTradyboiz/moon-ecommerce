@@ -21,4 +21,5 @@ export {
     gte,
     inArray,
     lt,
+    sum,
 } from "drizzle-orm";

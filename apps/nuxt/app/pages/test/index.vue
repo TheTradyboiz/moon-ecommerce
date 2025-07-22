@@ -18,7 +18,6 @@
     <code>
         <pre>
             {{ data }}
-
         </pre>
     </code>
 </template>

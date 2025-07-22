@@ -5,6 +5,8 @@ import type {
     InferSelectModel,
 } from "drizzle-orm";
 import type currency from "currency.js";
+import type { FunctionalComponent, HTMLAttributes } from "vue";
+import type { LucideProps } from "lucide-vue-next";
 
 declare global {
     namespace ServerResponse {
@@ -204,6 +206,27 @@ declare global {
             }
 
             type Select = InferSelectModel<typeof tables.orders>;
+
+            interface StatusInformation {
+                label: string;
+                color: HTMLAttributes["class"];
+                bgColor: HTMLAttributes["class"];
+                icon: FunctionalComponent<LucideProps>;
+            }
+
+            type CardOrder = Prettify<
+                Models.Order.Select & {
+                    product: Prettify<
+                        Omit<Models.Product.Base, "categories" | "ratings"> & {
+                            mainImage: Models.Image.Base;
+                        }
+                    >;
+                    itemCount: number;
+                    total: currency;
+                    currency: Models.Currency.Types;
+                    statusInfo: Models.Order.StatusInformation;
+                }
+            >;
         }
     }
 }

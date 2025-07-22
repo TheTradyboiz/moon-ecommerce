@@ -12,6 +12,9 @@ interface Schema {
                     mainImage: Models.Image.Base;
                 }
             >;
+            itemCount: number;
+            total: string;
+            currency: Models.Currency.Types;
         }
     >[];
     meta: Models.PaginationMeta;
@@ -59,19 +62,34 @@ export default defineWrappedResponseHandler(
             };
         }
 
-        const orderProducts = await useDrizzle()
-            .select()
-            .from(tables.ordersProducts)
-            .where(inArray(tables.ordersProducts.orderId, orderIds))
-            .orderBy(
-                asc(tables.ordersProducts.orderId),
-                desc(tables.ordersProducts.createdAt),
-            );
+        const [orderProducts, orderItemCounts] = await Promise.all([
+            useDrizzle()
+                .select()
+                .from(tables.ordersProducts)
+                .where(inArray(tables.ordersProducts.orderId, orderIds))
+                .orderBy(
+                    asc(tables.ordersProducts.orderId),
+                    desc(tables.ordersProducts.createdAt),
+                ),
+
+            useDrizzle()
+                .select({
+                    orderId: tables.ordersProducts.orderId,
+                    itemCount: count().as("itemCount"),
+                })
+                .from(tables.ordersProducts)
+                .where(inArray(tables.ordersProducts.orderId, orderIds))
+                .groupBy(tables.ordersProducts.orderId),
+        ]);
 
         const orderProductMap = new Map<
             Models.Order.Select["id"],
             Models.Order.Product.Select["productId"]
         >(orderProducts.map((entry) => [entry.orderId, entry.productId]));
+
+        const orderItemCountMap = new Map(
+            orderItemCounts.map((item) => [item.orderId, item.itemCount]),
+        );
 
         const products = await useDrizzle().query.products.findMany({
             with: {
@@ -113,6 +131,17 @@ export default defineWrappedResponseHandler(
                         "card",
                     );
 
+                    const products = orderProducts.filter(
+                        (orderProduct) => orderProduct.orderId === order.id,
+                    );
+
+                    const total = products.reduce((acc, current) => {
+                        const price = Number(current.priceAtTime);
+                        const discount = Number(current.discountAtTime);
+
+                        return acc + price * (1 - discount) * current.quantity;
+                    }, 0);
+
                     const translations =
                         product.translations.map<Models.Product.Translation.Base>(
                             (translation) => ({
@@ -126,6 +155,9 @@ export default defineWrappedResponseHandler(
 
                     return {
                         ...order,
+                        itemCount: orderItemCountMap.get(order.id) || 0,
+                        total: total.toString(),
+                        currency: product.currency,
                         product: {
                             id: product.id,
                             sku: product.sku,

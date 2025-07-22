@@ -73,7 +73,7 @@
                     <span class="font-medium">
                         {{ $t("models.shopping_bag.summary.savings") }}
                     </span>
-                    <span>{{ summary.discounts.multiply(-1).format() }}</span>
+                    <span>- {{ summary.discounts.format() }}</span>
                 </div>
 
                 <div class="flex justify-between text-lg font-bold">

@@ -66,6 +66,10 @@ export default defineNuxtConfig({
                 "en-US": "/collections",
                 "es-ES": "/colecciones",
             },
+            orders: {
+                "en-US": "/my-orders",
+                "es-ES": "/mis-pedidos",
+            },
             "collections-id": {
                 "en-US": "/collection/[id]",
                 "es-ES": "/coleccion/[id]",

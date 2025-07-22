@@ -22,6 +22,9 @@
         },
         "shopping_bag": {
             "title": "Carrito de Compras"
+        },
+        "orders": {
+            "title": "Mis Pedidos"
         }
     },
     "components": {
@@ -373,6 +376,14 @@
                     "title": "Incompatibilidad de Moneda",
                     "description": "Tu carrito contiene productos con diferentes monedas. Por favor, realiza pedidos separados para cada moneda."
                 }
+            },
+            "statuses": {
+                "delivered": "Entregado",
+                "shipped": "Enviado",
+                "processing": "Procesando",
+                "cancelled": "Cancelado",
+                "refunded": "Devuelto",
+                "pending": "Pendiente"
             }
         }
     },

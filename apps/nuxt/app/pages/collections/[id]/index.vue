@@ -92,6 +92,7 @@
                     </h2>
                 </div>
 
+                <!-- TODO refactor: could use a single reference (using just products, instead of parsedProducts) see /orders/index.vue -->
                 <PaginationRoot
                     :items="parsedProducts"
                     index="id"

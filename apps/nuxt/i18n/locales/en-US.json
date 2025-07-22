@@ -22,6 +22,9 @@
         },
         "shopping_bag": {
             "title": "Shopping Cart"
+        },
+        "orders": {
+            "title": "My Orders"
         }
     },
     "components": {
@@ -371,6 +374,14 @@
                     "title": "Currency Mismatch",
                     "description": "Your cart contains products with different currencies. Please place separate orders for each currency."
                 }
+            },
+            "statuses": {
+                "delivered": "Delivered",
+                "shipped": "Shipped",
+                "processing": "Processing",
+                "cancelled": "Cancelled",
+                "refunded": "Refunded",
+                "pending": "Pending"
             }
         }
     },

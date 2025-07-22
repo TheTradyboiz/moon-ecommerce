@@ -45,7 +45,7 @@
     const totalPages = computed(() => toValue(props.meta.totalPages));
 
     const itemsToRender = computed(() => {
-        if (!props.items) return;
+        if (!props.items?.length) return;
 
         return props.items.slice(
             (currentPage.value - 1) * (pageSize.value || 10),
@@ -60,6 +60,10 @@
     });
 
     const hasPrevious = computed(() => currentPage.value > 1);
+
+    const isEmpty = computed(
+        () => !loading.value && (!props.items || props.items.length === 0),
+    );
 
     const paginationItems = computed<PaginationItem[]>(() => {
         if (!totalPages.value) return [];
@@ -205,15 +209,19 @@
 </script>
 
 <template>
-    <section class="w-full">
+    <section class="w-full h-full">
         <div
             ref="content:container"
-            class="relative transition-all duration-300 w-full"
+            class="relative transition-all duration-300 w-full h-full"
         >
             <div v-if="loading" class="py-4 flex justify-center">
                 <div
                     class="animate-spin h-5 w-5 border-2 border-primary rounded-full border-t-transparent"
                 />
+            </div>
+
+            <div v-if="isEmpty" class="w-full h-full">
+                <slot name="empty" />
             </div>
 
             <div v-if="itemsToRender" v-bind="$attrs" class="w-full">

@@ -132,28 +132,9 @@ export default defineWrappedResponseHandler(
 
         const data = await Promise.all(
             products.map(async (product) => {
-                const primaryImage = await pipe(
-                    product.images.find((image) => image.isPrimary),
-                    (banner) => {
-                        if (!banner)
-                            return Images.toSorted(
-                                ...product.images
-                                    .map((item) => imagesMap.get(item.imageId))
-                                    .filter((v) => v !== undefined),
-                            )[0];
-
-                        const image = imagesMap.get(banner.imageId);
-
-                        if (!image)
-                            return Images.toSorted(
-                                ...product.images
-                                    .map((item) => imagesMap.get(item.imageId))
-                                    .filter((v) => v !== undefined),
-                            )[0];
-
-                        return image;
-                    },
-                    async (image) => await processImage(image, "card"),
+                const mainImage = await processImage(
+                    Images.getMainImage(product.images, imagesMap),
+                    "card",
                 );
 
                 const processedCategories = pipe(
@@ -190,7 +171,6 @@ export default defineWrappedResponseHandler(
                         product.translations,
                     ),
                     categories: processedCategories,
-                    mainImage: primaryImage,
                     imageCount: product.images.length,
                     ratings: {
                         average: calculateAverage(
@@ -201,6 +181,7 @@ export default defineWrappedResponseHandler(
                         count: product.ratings.length,
                     },
                     reservedQuantity: product.reservedQuantity,
+                    mainImage,
                 } satisfies ArrayType<Schema["data"]>;
             }),
         );
