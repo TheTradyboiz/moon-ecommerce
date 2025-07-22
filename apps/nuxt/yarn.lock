@@ -3339,6 +3339,13 @@
     "@vueuse/metadata" "13.5.0"
     local-pkg "^1.1.1"
 
+"@vueuse/router@^13.5.0":
+  version "13.5.0"
+  resolved "https://registry.yarnpkg.com/@vueuse/router/-/router-13.5.0.tgz#72dfffc3e25cd2fa776a6c68c954b97b2687742f"
+  integrity sha512-QI735rn3FPMnEAqiwJKdYN2byMn1orRBcBq9YuZS/QSYUNV7tR8jhU99s7Vix+BL0YEIk/nU7lUZA0IOCarGzg==
+  dependencies:
+    "@vueuse/shared" "13.5.0"
+
 "@vueuse/shared@12.8.2", "@vueuse/shared@^12.5.0":
   version "12.8.2"
   resolved "https://registry.yarnpkg.com/@vueuse/shared/-/shared-12.8.2.tgz#b9e4611d0603629c8e151f982459da394e22f930"

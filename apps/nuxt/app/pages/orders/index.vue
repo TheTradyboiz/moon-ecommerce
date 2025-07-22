@@ -1,7 +1,6 @@
 <script setup lang="ts">
     import {
         Search,
-        Filter,
         Package,
         CheckCircle,
         Truck,
@@ -26,24 +25,36 @@
         "get:orders:pagination-meta",
         () => ({ page: 1, pageSize: 10, total: 0, totalPages: 0 }),
     );
-    const searchTerm = useState("get:orders:search-term", () => "");
     const errorToast = useServerErrorToast();
     const { safeT } = useSafeTranslation();
 
-    const filteredOrders = computed(() => {
-        if (!searchTerm.value.trim()) return orders.value;
+    const searchTerm = shallowRef("");
+    const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
-        const term = searchTerm.value.toLocaleLowerCase().trim();
+    const store = useOrderFiltersStore();
+    const { byId, byStatus, byTranslation } = storeToRefs(store);
+    const filteredOrders = computed(() => {
+        if (
+            !searchTerm.value.trim() ||
+            (!byId.value && !byStatus.value && !byTranslation.value)
+        )
+            return orders.value;
+
+        const term = debouncedSearchTerm.value;
 
         return orders.value.filter((order) => {
-            if (order.id.toString().includes(term)) return true;
+            if (byId.value && order.id.toString().includes(term)) return true;
 
-            const hasMatchInTranslations = order.product.translations.some(
-                (translation) => translation.name.toLowerCase().includes(term),
-            );
-            if (hasMatchInTranslations) return true;
+            if (byTranslation.value) {
+                const hasMatchInTranslations = order.product.translations.some(
+                    (translation) =>
+                        translation.name.toLowerCase().includes(term),
+                );
+                if (hasMatchInTranslations) return true;
+            }
 
             if (
+                byStatus.value &&
                 safeT(`models.orders.statuses.${order.status}`)
                     ?.toLocaleLowerCase()
                     .includes(term)
@@ -169,10 +180,7 @@
                     />
                 </div>
 
-                <Button variant="outline">
-                    <Filter class="mr-2 size-4" />
-                    Filtros
-                </Button>
+                <ModelsOrdersFiltersPopover />
             </div>
         </div>
 

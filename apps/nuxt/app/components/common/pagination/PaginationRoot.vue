@@ -31,12 +31,11 @@
     const route = useRoute();
     const router = useRouter();
 
-    const initialPage: number =
-        props.url && route.query[props.queryParam]
-            ? parseInt((route.query[props.queryParam] || "1").toString())
-            : 1;
+    const currentPage = useRouteQuery("page", 1, {
+        transform: Number,
+        mode: "replace",
+    });
 
-    const currentPage = ref(initialPage);
     const loading = ref(false);
     const contentHeigth = ref<number | null>(null);
     const scrollPosition = ref(0);
@@ -109,29 +108,6 @@
         return result;
     });
 
-    function updateUrlQuery(page: number) {
-        if (!props.url) return;
-
-        const query = new Map(Object.entries(route.query));
-
-        if (page === 1) {
-            query.delete(props.queryParam);
-
-            router.replace({
-                path: route.path,
-                query: Object.fromEntries(query),
-            });
-
-            return;
-        }
-
-        query.set(props.queryParam, page.toString());
-        router.replace({
-            path: route.path,
-            query: Object.fromEntries(query),
-        });
-    }
-
     async function changePage(newPage: number) {
         if (newPage === currentPage.value || loading.value) return;
         if (newPage < 1 || (totalPages.value && newPage > totalPages.value))
@@ -146,8 +122,6 @@
 
         loading.value = true;
         currentPage.value = newPage;
-
-        updateUrlQuery(newPage);
 
         try {
             await props.onLoadPage(newPage);
@@ -191,19 +165,6 @@
             emit("load-page", currentPage.value);
         } finally {
             loading.value = false;
-        }
-    });
-
-    onBeforeUnmount(() => {
-        if (props.url && route.query[props.queryParam]) {
-            const query = new Map(Object.entries(route.query));
-
-            query.delete(props.queryParam);
-
-            router.replace({
-                path: route.path,
-                query: Object.fromEntries(query),
-            });
         }
     });
 </script>
