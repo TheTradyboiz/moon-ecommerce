@@ -68,7 +68,7 @@
         <div class="flex-1 p-4 flex flex-col items-start space-y-3">
             <div class="w-full flex items-start justify-between">
                 <div class="flex flex-col space-y-2">
-                    <h3 class="text-xl font-bold text-purple-600">
+                    <h3 class="text-xl font-bold">
                         {{ translations?.name }}
                     </h3>
 
@@ -96,7 +96,7 @@
             <div class="w-full flex justify-between items-center space-x-2">
                 <div class="flex items-center space-x-2">
                     <template v-if="discount !== 0">
-                        <span class="font-bold text-lg text-purple-600">
+                        <span class="font-bold text-lg">
                             {{ fullPrice.multiply(1 - discount).format() }}
                         </span>
 
@@ -104,7 +104,7 @@
                             {{ fullPrice.format() }}
                         </span>
 
-                        <Badge class="bg-rose-500">
+                        <Badge class="bg-red-500 dark:text-slate-50">
                             -
                             {{ (discount * 100).toFixed(0) }}%
                         </Badge>

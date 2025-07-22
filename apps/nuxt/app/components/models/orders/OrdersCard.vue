@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    // TODO i18n
+    // TODO i18n, responsive
 
     import { Eye, Clock } from "lucide-vue-next";
 
@@ -33,7 +33,7 @@
                         </h3>
                         <p
                             v-if="order.itemCount > 1"
-                            class="text-xs text-gray-500"
+                            class="text-xs text-gray-500 dark:text-gray-300"
                         >
                             {{ `+${order.itemCount - 1} productos` }}
                         </p>
@@ -45,7 +45,7 @@
                         <p class="text-sm font-medium">
                             Pedido #{{ order.id }}
                         </p>
-                        <p class="text-xs text-gray-500">
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
                             {{ order.createdAt.toLocaleString() }}
                         </p>
                     </div>
@@ -53,7 +53,7 @@
                         <p class="text-lg font-bold text-purple-600">
                             {{ order.total.format() }}
                         </p>
-                        <p class="text-xs text-gray-500">
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
                             {{ order.itemCount }} Productos
                         </p>
                     </div>
@@ -62,7 +62,7 @@
                 <div class="space-y-2">
                     <Badge
                         :class="[
-                            'border-0',
+                            'border-0 cursor-default',
                             order.statusInfo.color,
                             order.statusInfo.bgColor,
                         ]"
@@ -97,7 +97,14 @@
                         class="cursor-pointer"
                     >
                         <!-- TODO i18n -->
-                        <NuxtLink>
+                        <NuxtLink
+                            :to="
+                                $localeRoute({
+                                    name: 'orders-id',
+                                    params: { id: order.id },
+                                })
+                            "
+                        >
                             <Eye class="mr-2 size-3" />
                             Ver Detalles
                         </NuxtLink>

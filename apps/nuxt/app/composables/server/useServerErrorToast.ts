@@ -18,7 +18,10 @@ type Props = ExternalToast & { title?: string } & {
 export default function () {
     const { t } = useI18n();
 
-    function handle(error: H3Error, props?: Props) {
+    function handle<T extends { statusMessage: H3Error["statusMessage"] }>(
+        error: H3Error | T,
+        props?: Props,
+    ) {
         const { ErrorCode } = ServerResponseCodes;
         const { title, handler, ...options } = props ?? {};
 
@@ -189,6 +192,7 @@ export default function () {
                             ),
                     },
                 );
+                break;
             case ErrorCode.EmptyCart:
                 toast.error(
                     handler?.[ErrorCode.EmptyCart]?.title ||
@@ -200,6 +204,7 @@ export default function () {
                             t("models.orders.errors.empty_cart.description"),
                     },
                 );
+                break;
             case ErrorCode.OrderMixedCurrencies:
                 toast.error(
                     handler?.[ErrorCode.OrderMixedCurrencies]?.title ||
@@ -214,7 +219,7 @@ export default function () {
                             ),
                     },
                 );
-
+                break;
             default:
                 console.error(error);
         }

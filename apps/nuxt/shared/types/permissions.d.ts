@@ -12,6 +12,7 @@ declare global {
         type PermissionsWithModels = ABAC.MakePermissionsWithModels<{
             images: Models.Image.Base;
             "user-address": Models.User.Address.Select;
+            orders: Models.Order.Select;
         }>;
 
         type CheckPermissionArgs<DataType extends object> = {

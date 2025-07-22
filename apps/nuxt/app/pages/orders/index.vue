@@ -42,7 +42,7 @@
         )
             return orders.value;
 
-        const term = debouncedSearchTerm.value;
+        const term = debouncedSearchTerm.value.toLowerCase();
 
         return orders.value.filter((order) => {
             if (byId.value && order.id.toString().includes(term)) return true;

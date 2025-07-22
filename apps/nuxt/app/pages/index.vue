@@ -8,10 +8,21 @@
     });
 
     const { on } = useRouteError();
+    const { safeT } = useSafeTranslation();
 
     onMounted(() => {
         on("not_enough_permissions", () => {
             toast.warning("Not Enough Permissions");
+        });
+
+        on("object_not_found", () => {
+            toast.error("Resource does not exists");
+        });
+
+        on("unauthorized", ({ title, description }) => {
+            toast.warning(safeT(title, "Unauthorized"), {
+                description: safeT(description),
+            });
         });
     });
 </script>

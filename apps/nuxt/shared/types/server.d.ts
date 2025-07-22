@@ -23,8 +23,10 @@ declare global {
             Schema extends object = object,
         > = Promise<Response<SuccessCode, Schema>>;
 
-        type MiddlewareRouteError =
-            (typeof ServerResponseCodes.MiddlewareRouteError)[keyof typeof ServerResponseCodes.MiddlewareRouteError];
+        type MiddlewareRouteError = Prettify<
+            | (typeof ServerResponseCodes.MiddlewareRouteError)[keyof typeof ServerResponseCodes.MiddlewareRouteError]
+            | ServerResponse.ErrorType
+        >;
     }
 
     namespace Models {

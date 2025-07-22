@@ -20,11 +20,21 @@ const ROLES = {
                 return user.id === data.userId && !data.isDefault;
             },
         },
+        orders: {
+            create: true,
+            view: ({ user, data }) => {
+                if (!data) return false;
+                return user.id === data.userId;
+            },
+        },
     },
     admin: {
         images: {
             create: true,
             delete: true,
+        },
+        orders: {
+            view: true,
         },
     },
 } as const satisfies ABAC.PermissionsWithRoles;
@@ -45,14 +55,19 @@ export function hasPermission<
     const applicableRoles = [user.role, ...getRoleHierarchy(user.role)];
 
     return applicableRoles.some((role) => {
-        const permission =
-            ROLES[role]?.[model as keyof (typeof ROLES)[typeof role]]?.[action];
+        const rolePermissions = ROLES[role];
 
-        if (!permission) return false;
+        const modelPermissions =
+            rolePermissions[model as keyof typeof rolePermissions];
 
-        if (typeof permission === "boolean") return permission;
+        const actionPermission =
+            modelPermissions[action as keyof typeof modelPermissions];
 
-        return (permission as Function)({ data, user });
+        if (!actionPermission) return false;
+
+        if (typeof actionPermission === "boolean") return actionPermission;
+
+        return (actionPermission as Function)({ data, user });
     });
 }
 

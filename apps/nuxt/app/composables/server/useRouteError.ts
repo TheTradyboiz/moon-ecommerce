@@ -1,5 +1,10 @@
 import type { WatchStopHandle } from "vue";
 
+interface Args {
+    title: string;
+    description: string;
+}
+
 export default function () {
     const watchers = useState<Set<WatchStopHandle>>(
         "use-route-error:watchers",
@@ -7,11 +12,12 @@ export default function () {
     );
 
     const { $localeRoute } = useNuxtApp();
+
     const route = useRoute();
 
     function on<T extends ServerResponse.MiddlewareRouteError>(
         error: T,
-        cb: () => unknown,
+        cb: (args: Partial<Args>) => unknown,
         path?: string,
     ) {
         const stopWatcher = watch(
@@ -19,19 +25,20 @@ export default function () {
             (generatedError) => {
                 if ((generatedError as T) !== error) return;
 
-                cb();
-
                 const query = new Map(Object.entries(route.query));
                 query.delete("error");
 
                 const targetPath = path ?? route.path;
 
-                navigateTo(
-                    $localeRoute({
-                        path: targetPath,
-                        query: Object.fromEntries(query),
-                    }),
-                );
+                cb({
+                    title: query.get("title")?.toString(),
+                    description: query.get("description")?.toString(),
+                });
+
+                navigateTo({
+                    path: targetPath,
+                    query: Object.fromEntries(query),
+                });
             },
             { immediate: true },
         );
