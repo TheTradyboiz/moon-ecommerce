@@ -1,3 +1,10 @@
+import { pipe } from "effect";
+
+interface ImageRelationLike {
+    isPrimary: boolean;
+    imageId: Models.Image.Base["id"];
+}
+
 export const Images = {
     getById({
         id,
@@ -18,6 +25,34 @@ export const Images = {
 
     getCount() {
         return useDrizzle().select({ count: count() }).from(tables.images);
+    },
+
+    getMainImage<T extends ImageRelationLike>(
+        images: T[],
+        map: Map<Models.Image.Base["id"], Models.Image.Select>,
+    ) {
+        return pipe(
+            images.find((image) => image.isPrimary),
+            (image) => {
+                if (!image)
+                    return this.toSorted(
+                        ...images
+                            .map((item) => map.get(item.imageId))
+                            .filter((v) => v !== undefined),
+                    )[0];
+
+                const img = map.get(image.imageId);
+
+                if (!img)
+                    return this.toSorted(
+                        ...images
+                            .map((item) => map.get(item.imageId))
+                            .filter((v) => v !== undefined),
+                    )[0];
+
+                return img;
+            },
+        );
     },
 
     insert(values: Models.Image.Insert | Models.Image.Insert[]) {

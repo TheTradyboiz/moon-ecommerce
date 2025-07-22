@@ -200,7 +200,10 @@ declare global {
         namespace Order {
             namespace Product {
                 type Insert = InferInsertModel<typeof tables.ordersProducts>;
+                type Select = InferSelectModel<typeof tables.ordersProducts>;
             }
+
+            type Select = InferSelectModel<typeof tables.orders>;
         }
     }
 }

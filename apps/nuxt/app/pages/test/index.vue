@@ -8,14 +8,17 @@
         middleware: ["dev-only"],
     });
 
-    const { data } = useFetch("/api/data/shopping-bag/products", {
+    const { data } = useFetch("/api/data/orders", {
         method: "get",
-        key: "shopping-bag:products",
+        key: "get:orders",
     });
 </script>
 
 <template>
     <code>
-        {{ data }}
+        <pre>
+            {{ data }}
+
+        </pre>
     </code>
 </template>

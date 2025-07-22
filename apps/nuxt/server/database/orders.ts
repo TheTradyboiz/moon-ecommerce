@@ -118,6 +118,9 @@ export const ordersProducts = pgTable(
             .notNull()
             .default("0"),
         quantity: integer("quantity").notNull().default(1),
+        createdAt: timestamp("created_at", { withTimezone: true })
+            .defaultNow()
+            .notNull(),
     },
     (table) => [primaryKey({ columns: [table.orderId, table.productId] })],
 );

@@ -1,5 +1,3 @@
-import { pipe } from "effect";
-
 type SuccessCode = "collections-sent";
 
 interface Schema {
@@ -30,32 +28,9 @@ export default defineWrappedResponseHandler(
         const data = await Promise.all(
             collections.map(
                 async (collection): Promise<ArrayType<Schema["data"]>> => {
-                    const primaryImage = await pipe(
-                        collection.banners.find((banner) => banner.isPrimary),
-                        (banner) => {
-                            if (!banner)
-                                return Images.toSorted(
-                                    ...collection.banners
-                                        .map((item) =>
-                                            imagesMap.get(item.imageId),
-                                        )
-                                        .filter((v) => v !== undefined),
-                                )[0];
-
-                            const image = imagesMap.get(banner.imageId);
-
-                            if (!image)
-                                return Images.toSorted(
-                                    ...collection.banners
-                                        .map((item) =>
-                                            imagesMap.get(item.imageId),
-                                        )
-                                        .filter((v) => v !== undefined),
-                                )[0];
-
-                            return image;
-                        },
-                        async (image) => await processImage(image, "full"),
+                    const mainImage = await processImage(
+                        Images.getMainImage(collection.banners, imagesMap),
+                        "full",
                     );
 
                     const translations =
@@ -83,7 +58,7 @@ export default defineWrappedResponseHandler(
                             ),
                             count: collection.ratings.length,
                         },
-                        mainImage: primaryImage,
+                        mainImage,
                         translations,
                     };
                 },
