@@ -43,7 +43,7 @@
                 "description": "Descubre nuestras colecciones más vendidas y encuentra exactamente lo que buscas",
                 "products_label": "Productos"
             },
-            "suscribe": {
+            "subscribe": {
                 "title": "Mantente al día con las últimas ofertas",
                 "description": "Suscríbete a nuestro newsletter y recibe descuentos exclusivos, nuevos productos y ofertas especiales.",
                 "placeholder": "Tu email aquí...",
