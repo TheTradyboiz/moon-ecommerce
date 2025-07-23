@@ -8,7 +8,6 @@
     defineProps<Props>();
 
     const { $eventBus } = useNuxtApp();
-    const { t } = useI18n();
     const { open } = useModal();
 
     function deleteImage(id: Models.Image.Base["id"]) {
@@ -23,7 +22,7 @@
 
                 $eventBus.emit("images:deleted", { id });
 
-                toast.success(t("models.images.delete.success.image_deleted"));
+                toast.success($t("models.images.delete.success.image_deleted"));
 
                 open.value = false;
             })

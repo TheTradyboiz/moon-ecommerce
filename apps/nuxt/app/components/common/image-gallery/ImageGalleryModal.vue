@@ -3,7 +3,6 @@
         images: MaybeRefOrGetter<Models.Image.Base[] | undefined>;
     }
 
-    const { t } = useI18n({ useScope: "local" });
     const props = defineProps<Props>();
 
     const imageList = computed(() => toValue(props.images));
@@ -24,7 +23,7 @@
     >
         <DialogHeader class="px-6 py-4 border-b flex-shrink-0">
             <DialogTitle class="text-xl font-semibold">{{
-                t("title")
+                $t("models.images.gallery.title")
             }}</DialogTitle>
             <DialogDescription />
         </DialogHeader>
@@ -65,7 +64,7 @@
                 >
                     <p class="text-sm text-muted-foreground">
                         {{
-                            t("image_of", {
+                            $t("models.images.gallery.image_of", {
                                 image: selectedImage.index + 1,
                                 of: imageList?.length,
                             })
@@ -96,13 +95,3 @@
         border-radius: 0.2rem;
     }
 </style>
-
-<i18n lang="yaml">
-en-US:
-    title: "Image Gallery"
-    image_of: "Image {image} of {of}"
-
-es-ES:
-    title: "Galeria de Imagenes"
-    image_of: "Imagen {image} of {of}"
-</i18n>

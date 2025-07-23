@@ -8,27 +8,26 @@
     });
 
     const { on } = useRouteError();
-    const { t } = useI18n();
     const { safeT } = useSafeTranslation();
 
     onMounted(() => {
         on("object_not_found", ({ title, description }) => {
             toast.error(
-                safeT(title, t("server.errors.object_not_found.title")),
+                safeT(title, $t("server.errors.object_not_found.title")),
                 {
                     description: safeT(
                         description,
-                        t("server.errors.object_not_found.description"),
+                        $t("server.errors.object_not_found.description"),
                     ),
                 },
             );
         });
 
         on("unauthorized", ({ title, description }) => {
-            toast.error(safeT(title, t("server.errors.unauthorized.title")), {
+            toast.error(safeT(title, $t("server.errors.unauthorized.title")), {
                 description: safeT(
                     description,
-                    t("server.errors.unauthorized.description"),
+                    $t("server.errors.unauthorized.description"),
                 ),
             });
         });

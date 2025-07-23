@@ -4,7 +4,6 @@
     import { useForm } from "vee-validate";
 
     const { $eventBus } = useNuxtApp();
-    const { t } = useI18n();
 
     const { AddAddressSchema } = useAddAddressSchema();
 
@@ -40,7 +39,7 @@
                 if (modal.open.value) modal.open.value = false;
 
                 $eventBus.emit("user:address:refresh");
-                toast.success(t("models.users.add_address.success.title"));
+                toast.success($t("models.users.add_address.success.title"));
             })
             .catch((error) => errorToast.handle(error));
     });

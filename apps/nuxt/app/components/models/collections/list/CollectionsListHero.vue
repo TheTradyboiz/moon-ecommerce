@@ -1,7 +1,5 @@
 <script setup lang="ts">
     import { Sparkles } from "lucide-vue-next";
-
-    const { t } = useI18n({ useScope: "local" });
 </script>
 
 <template>
@@ -14,32 +12,18 @@
                     class="bg-purple-100 text-purple-700 hover:bg-purple-200 mb-4"
                 >
                     <Sparkles class="size-3 mr-1" />
-                    {{ t("badge.label") }}
+                    {{ $t("models.collections.list_hero.badge.label") }}
                 </Badge>
                 <h1 class="text-4xl md:text-6xl font-bold tracking-tight">
-                    {{ t("title.main") }}
+                    {{ $t("models.collections.list_hero.title.main") }}
                     <span
                         class="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent"
-                        >{{ t("title.highlight") }}</span
+                        >{{
+                            $t("models.collections.list_hero.title.highlight")
+                        }}</span
                     >
                 </h1>
             </div>
         </div>
     </section>
 </template>
-
-<i18n lang="yaml">
-es-ES:
-    badge:
-        label: "Colecciones Exclusivas"
-    title:
-        main: "Descubre Nuestras"
-        highlight: "Colecciones Únicas"
-
-en-US:
-    badge:
-        label: "Exclusive Collections"
-    title:
-        main: "Discover Our"
-        highlight: "Unique Collections"
-</i18n>

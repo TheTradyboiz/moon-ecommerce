@@ -15,7 +15,6 @@
     defineEmits(["click"]);
 
     const { $eventBus } = useNuxtApp();
-    const { t } = useI18n();
     const errorToast = useServerErrorToast();
     const confirmation = useConfirmationModal();
 
@@ -35,10 +34,10 @@
                 errorToast.handle(error, {
                     handler: {
                         unauthorized: {
-                            title: t(
+                            title: $t(
                                 "models.users.delete_address.errors.unauthorized.title",
                             ),
-                            description: t(
+                            description: $t(
                                 "models.users.delete_address.errors.unauthorized.description",
                             ),
                         },

@@ -28,6 +28,36 @@
         }
     },
     "components": {
+        "home": {
+            "hero": {
+                "badge": "New at ShopFlow",
+                "title_pre": "Discover your",
+                "title_highlight": "unique style",
+                "description": "Explore thousands of carefully selected products. From fashion to technology, find everything you need in one place.",
+                "explore_products": "Explore Products",
+                "view_collections": "View Collections",
+                "image_alt": "Hero Product"
+            },
+            "popular_collections": {
+                "title": "Popular Collections",
+                "description": "Discover our best-selling collections and find exactly what you're looking for",
+                "products_label": "Products"
+            },
+            "suscribe": {
+                "title": "Stay up to date with the latest deals",
+                "description": "Subscribe to our newsletter and receive exclusive discounts, new products, and special offers.",
+                "placeholder": "Your email here...",
+                "button": "Subscribe",
+                "note": "No spam. You can unsubscribe at any time."
+            },
+            "cta": {
+                "title": "Can't find what you're looking for?",
+                "description": "Our team of curators is constantly creating new collections. Subscribe to be the first to discover upcoming unique experiences.",
+                "button": {
+                    "explore_all_products": "Explore All Products"
+                }
+            }
+        },
         "sidebar": {
             "application": {
                 "group_name": "Application"
@@ -66,6 +96,10 @@
                 "confirm": "Confirm",
                 "cancel": "Cancel"
             }
+        },
+        "star_ratings": {
+            "review": "Review",
+            "reviews": "Reviews"
         }
     },
     "auth": {
@@ -199,6 +233,10 @@
                 "success": {
                     "image_deleted": "Image was deleted succesfully"
                 }
+            },
+            "gallery": {
+                "title": "Image Gallery",
+                "image_of": "Imagen {image} of {of}"
             }
         },
         "shopping_bag": {
@@ -382,6 +420,39 @@
                 "cancelled": "Cancelled",
                 "refunded": "Refunded",
                 "pending": "Pending"
+            }
+        },
+        "collections": {
+            "gallery": {
+                "products": "{count} Products",
+                "see_gallery": "View Gallery ({count})"
+            },
+            "buttons": {
+                "explore_collection": "Explore Collection"
+            },
+            "created_at": "Created on {date}",
+            "list_hero": {
+                "badge": {
+                    "label": "Exclusive Collections"
+                },
+                "title": {
+                    "main": "Discover Our",
+                    "highlight": "Unique Collections"
+                }
+            },
+            "rest_section": {
+                "title": "All Collections",
+                "description": "Explore our full range of collections, each with its own personality and unique style.",
+                "button": {
+                    "view_more": "View More"
+                },
+                "badge": {
+                    "product_count": "{count} products"
+                }
+            },
+            "index": {
+                "share": "Share",
+                "products_title": "Collection Products"
             }
         }
     },

@@ -8,7 +8,6 @@
 
     const props = defineProps<Props>();
 
-    const { t } = useI18n();
     const errorToast = useServerErrorToast();
 
     const markedFavorite = useState(
@@ -29,7 +28,7 @@
                     markedFavorite.value = false;
 
                     toast.success(
-                        t("models.products.marked_favorite.removed.title"),
+                        $t("models.products.marked_favorite.removed.title"),
                     );
                 })
                 .catch((error) => errorToast.handle(error));
@@ -47,7 +46,9 @@
                 if (response.code !== "product-set") return;
                 markedFavorite.value = true;
 
-                toast.success(t("models.products.marked_favorite.added.title"));
+                toast.success(
+                    $t("models.products.marked_favorite.added.title"),
+                );
             })
             .catch((error) => errorToast.handle(error));
     }

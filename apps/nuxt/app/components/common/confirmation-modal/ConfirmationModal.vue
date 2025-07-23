@@ -11,7 +11,6 @@
         };
     }
 
-    const { t } = useI18n();
     const { safeT } = useSafeTranslation();
 
     const { loading } = useLoading();
@@ -25,19 +24,19 @@
     const modalMeta = computed(() => ({
         title: safeT(
             props.meta.title,
-            t("components.confirmation_modal.title"),
+            $t("components.confirmation_modal.title"),
         ),
         description: safeT(
             props.meta.description,
-            t("components.confirmation_modal.description"),
+            $t("components.confirmation_modal.description"),
         ),
         confirmText: safeT(
             props.meta.confirmText,
-            t("components.confirmation_modal.buttons.confirm"),
+            $t("components.confirmation_modal.buttons.confirm"),
         ),
         cancelText: safeT(
             props.meta.cancelText,
-            t("components.confirmation_modal.buttons.cancel"),
+            $t("components.confirmation_modal.buttons.cancel"),
         ),
     }));
 

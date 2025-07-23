@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import { ChevronRight } from "lucide-vue-next";
 
-    const { locale, t } = useI18n({ useScope: "local" });
+    const { locale } = useI18n();
     const { getGradient } = useGradients();
 
     const { data } = useFetch("/api/data/collections/popular", {
@@ -31,10 +31,10 @@
         <div class="container px-4">
             <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                    {{ t("popular_collections.title") }}
+                    {{ $t("components.home.popular_collections.title") }}
                 </h2>
                 <p class="text-gray-600 max-w-2xl mx-auto">
-                    {{ t("popular_collections.description") }}
+                    {{ $t("components.home.popular_collections.description") }}
                 </p>
             </div>
 
@@ -56,7 +56,9 @@
                         <p class="text-sm opacity-90">
                             {{ collection.productCount }}
                             <span>{{
-                                t("popular_collections.products_label")
+                                $t(
+                                    "components.home.popular_collections.products_label",
+                                )
                             }}</span>
                         </p>
                     </div>
@@ -65,17 +67,3 @@
         </div>
     </section>
 </template>
-
-<i18n lang="yaml">
-es-ES:
-    popular_collections:
-        title: "Colecciones Populares"
-        description: "Descubre nuestras colecciones más vendidas y encuentra exactamente lo que buscas"
-        products_label: "Productos"
-
-en-US:
-    popular_collections:
-        title: "Popular Collections"
-        description: "Discover our best-selling collections and find exactly what you're looking for"
-        products_label: "Products"
-</i18n>

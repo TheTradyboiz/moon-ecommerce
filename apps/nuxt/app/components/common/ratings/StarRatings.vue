@@ -7,8 +7,6 @@
     }
 
     defineProps<Props>();
-
-    const { t } = useI18n({ useScope: "local" });
 </script>
 
 <template>
@@ -32,19 +30,14 @@
             <span class="text-sm font-medium text-gray-700">
                 {{ average.toFixed(1) }}
             </span>
-            <span class="text-xs text-gray-500 dark:text-gray-400  ml-1">
-                ({{ count }} {{ count === 1 ? t("review") : t("reviews") }})
+            <span class="text-xs text-gray-500 dark:text-gray-400 ml-1">
+                ({{ count }}
+                {{
+                    count === 1
+                        ? $t("components.star_ratings.review")
+                        : $t("components.star_ratings.reviews")
+                }})
             </span>
         </div>
     </div>
 </template>
-
-<i18n lang="yaml">
-en-US:
-    review: "Review"
-    reviews: "Reviews"
-
-es-ES:
-    review: "Reseña"
-    reviews: "Reseñas"
-</i18n>

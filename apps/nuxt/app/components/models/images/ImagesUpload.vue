@@ -7,11 +7,10 @@
     const { $eventBus } = useNuxtApp();
 
     const { open } = useModal();
-    const { t } = useI18n();
 
     const Schema = z.object({
         image: z.instanceof(FileList, {
-            message: t("models.images.create.fields.image.valid"),
+            message: $t("models.images.create.fields.image.valid"),
         }),
     });
 
@@ -113,7 +112,7 @@
                 if (response.code !== "image-saved") return;
 
                 toast.success(
-                    t("models.images.create.success.image_saved.title"),
+                    $t("models.images.create.success.image_saved.title"),
                 );
 
                 open.value = false;

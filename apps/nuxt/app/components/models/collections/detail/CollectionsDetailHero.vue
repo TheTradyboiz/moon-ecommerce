@@ -1,7 +1,6 @@
 <script setup lang="ts">
     import { ZoomIn } from "lucide-vue-next";
 
-    const { t } = useI18n({ useScope: "local" });
     const injection = useInjectionKeys();
 
     const id = injection.get("collection:id");
@@ -55,7 +54,7 @@
 
                         <div class="flex items-center space-x-6 cursor-default">
                             <Badge variant="outline" class="text-white">{{
-                                t("badge.products", {
+                                $t("models.collections.gallery.products", {
                                     count: collection.data.productCount,
                                 })
                             }}</Badge>
@@ -72,7 +71,7 @@
             >
                 <ZoomIn class="mr-2 h-4 w-4" />
                 {{
-                    t("button.see_gallery", {
+                    $t("models.collections.gallery.see_gallery", {
                         count: allImages?.length,
                     })
                 }}
@@ -80,17 +79,3 @@
         </div>
     </section>
 </template>
-
-<i18n lang="yaml">
-en-US:
-    badge:
-        products: "{count} Products"
-    button:
-        see_gallery: "View Gallery ({count})"
-
-es-ES:
-    badge:
-        products: "{count} Productos"
-    button:
-        see_gallery: "Ver Galeria ({count})"
-</i18n>

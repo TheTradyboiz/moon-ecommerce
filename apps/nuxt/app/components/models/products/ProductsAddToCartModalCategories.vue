@@ -4,7 +4,7 @@
     }
 
     const { product } = defineProps<Props>();
-    const { locale, t } = useI18n({ useScope: "local" });
+    const { locale } = useI18n();
 
     const localizedCategories = computed<Models.Category.Localized[]>(() =>
         product.categories
@@ -23,7 +23,7 @@
 
 <template>
     <div class="space-y-2">
-        <Label>{{ t("models.categories.label") }}</Label>
+        <Label>{{ $t("models.categories.label") }}</Label>
         <div class="flex flex-wrap gap-2">
             <Badge
                 v-for="category in localizedCategories"

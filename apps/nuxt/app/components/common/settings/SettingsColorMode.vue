@@ -31,7 +31,7 @@
     const currentMode = computed(
         () =>
             modes.find((mode) => mode.value === colorMode.preference) ||
-            modes[0],
+            modes[0]!,
     );
 
     function getNextMode(
@@ -39,7 +39,7 @@
     ): Components.ColorModeOption["value"] {
         const currentIndex = modes.findIndex((mode) => mode.value === current);
         const nextIndex = (currentIndex + 1) % modes.length;
-        return modes[nextIndex].value;
+        return modes[nextIndex]?.value ?? modes[0]!.value;
     }
 
     function updateColorMode() {

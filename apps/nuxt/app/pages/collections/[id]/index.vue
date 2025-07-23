@@ -3,7 +3,6 @@
     import { z } from "zod";
 
     const { $localeRoute } = useNuxtApp();
-    const { t } = useI18n({ useScope: "local" });
 
     const route = useRoute();
     const id = z.coerce.number().parse(route.params.id?.toString());
@@ -82,7 +81,7 @@
                     <div class="flex items-center space-x-2">
                         <Button variant="outline" @click="handleShare">
                             <Share2 class="mr-2 h-4 w-4" />
-                            {{ t("share") }}
+                            {{ $t("models.collections.index.share") }}
                         </Button>
                     </div>
                 </div>
@@ -95,7 +94,7 @@
                     class="flex flex-col md:flex-row justify-between items-center mb-8 space-y-4 md:space-y-0"
                 >
                     <h2 class="text-2xl font-bold">
-                        {{ t("products_title") }}
+                        {{ $t("models.collections.index.products_title") }}
                     </h2>
                 </div>
 
@@ -118,13 +117,3 @@
         </section>
     </div>
 </template>
-
-<i18n lang="yaml">
-en-US:
-    share: "Share"
-    products_title: "Collection Products"
-
-es-ES:
-    share: "Compartir"
-    products_title: "Productos de la Collecion"
-</i18n>

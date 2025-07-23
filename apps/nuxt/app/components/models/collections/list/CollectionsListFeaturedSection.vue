@@ -7,7 +7,6 @@
 
     import { ArrowRight } from "lucide-vue-next";
 
-    const { t } = useI18n({ useScope: "local" });
     const { featuredCollections } = useCollections();
 </script>
 
@@ -40,7 +39,7 @@
                         <div class="absolute top-6 right-6">
                             <Badge class="font-semibold">
                                 {{
-                                    t("badge.created_at", {
+                                    $t("models.collections.created_at", {
                                         date: new Date(
                                             collection.createdAt,
                                         ).toDateString(),
@@ -52,7 +51,7 @@
                         <div class="absolute left-6 bottom-6">
                             <Badge class="font-semibold">
                                 {{
-                                    t("badge.product_count", {
+                                    $t("models.collections.gallery.products", {
                                         count: collection.productCount,
                                     })
                                 }}
@@ -89,7 +88,11 @@
                                             })
                                         "
                                     >
-                                        {{ t("button.explore_collection") }}
+                                        {{
+                                            $t(
+                                                "models.collections.buttons.explore_collection",
+                                            )
+                                        }}
                                         <ArrowRight class="ml-2 h-4 w-4" />
                                     </NuxtLink>
                                 </Button>
@@ -101,19 +104,3 @@
         </div>
     </section>
 </template>
-
-<i18n lang="yaml">
-es-ES:
-    button:
-        explore_collection: "Explorar Colección"
-    badge:
-        product_count: "{count} Productos"
-        created_at: "Creado el {date}"
-
-en-US:
-    button:
-        explore_collection: "Explore Collection"
-    badge:
-        product_count: "{count} Products"
-        created_at: "Created on {date}"
-</i18n>

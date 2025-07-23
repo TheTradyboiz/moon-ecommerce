@@ -29,8 +29,6 @@
         "es-ES": { id },
     });
 
-    const { t } = useI18n();
-
     const {
         product,
         localizedData,
@@ -59,18 +57,18 @@
 
         if (product.value.status === "in-stock") {
             if (product.value.quantityInInventory <= 10) {
-                return t("models.products.stock_status.limited", {
+                return $t("models.products.stock_status.limited", {
                     count: product.value.quantityInInventory,
                 });
             }
-            return t("models.products.stock_status.available");
+            return $t("models.products.stock_status.available");
         }
 
         if (product.value.status === "out-stock") {
-            return t("models.products.stock_status.unavailable");
+            return $t("models.products.stock_status.unavailable");
         }
 
-        return t("models.products.stock_status.coming_soon");
+        return $t("models.products.stock_status.coming_soon");
     });
 
     function openGalleryModal() {

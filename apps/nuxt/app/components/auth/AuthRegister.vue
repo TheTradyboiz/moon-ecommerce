@@ -2,7 +2,6 @@
     import { useForm } from "vee-validate";
     import type { H3Error } from "h3";
 
-    const { t } = useI18n();
     const modal = useModal();
 
     const { RegisterSchema } = useRegisterSchema();
@@ -27,9 +26,9 @@
             .then((response) => {
                 if (response.code === "user-created") {
                     toast.success(
-                        t("auth.register.success.user_created.title"),
+                        $t("auth.register.success.user_created.title"),
                         {
-                            description: t(
+                            description: $t(
                                 "auth.register.success.user_created.description",
                             ),
                             position: "top-left",

@@ -41,7 +41,6 @@ export default defineNuxtConfig({
         },
         defaultLocale: "en-US",
         strategy: "prefix",
-        lazy: false,
         locales: [
             {
                 code: "en-US",
@@ -54,9 +53,6 @@ export default defineNuxtConfig({
                 file: "es-ES.json",
             },
         ],
-        bundle: {
-            optimizeTranslationDirective: true,
-        },
         customRoutes: "config",
         pages: {
             "admin-images": {
@@ -97,7 +93,7 @@ export default defineNuxtConfig({
         classSuffix: "",
         storageKey: `${process.env.PAGE_NAME}-color-mode`,
     },
-    "vee-validate": {
+    veeValidate: {
         autoImports: false,
     },
     nitro: {
