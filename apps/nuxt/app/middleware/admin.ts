@@ -13,7 +13,7 @@ export default defineNuxtRouteMiddleware(() => {
             $localeRoute({
                 path: "/",
                 query: {
-                    error: "not_enough_permissions" satisfies ServerResponse.MiddlewareRouteError,
+                    error: "unauthorized" satisfies ServerResponse.ErrorType,
                 },
             }),
         );

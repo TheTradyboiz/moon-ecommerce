@@ -387,5 +387,17 @@
     },
     "user": {
         "display": "User"
+    },
+    "server": {
+        "errors": {
+            "object_not_found": {
+                "title": "Resource not found",
+                "description": "The resource you tried to access does not exist or is not available"
+            },
+            "unauthorized": {
+                "title": "Unauthorized",
+                "description": "You don't have permission to access this resource"
+            }
+        }
     }
 }

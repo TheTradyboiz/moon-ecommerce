@@ -8,20 +8,28 @@
     });
 
     const { on } = useRouteError();
+    const { t } = useI18n();
     const { safeT } = useSafeTranslation();
 
     onMounted(() => {
-        on("not_enough_permissions", () => {
-            toast.warning("Not Enough Permissions");
-        });
-
-        on("object_not_found", () => {
-            toast.error("Resource does not exists");
+        on("object_not_found", ({ title, description }) => {
+            toast.error(
+                safeT(title, t("server.errors.object_not_found.title")),
+                {
+                    description: safeT(
+                        description,
+                        t("server.errors.object_not_found.description"),
+                    ),
+                },
+            );
         });
 
         on("unauthorized", ({ title, description }) => {
-            toast.warning(safeT(title, "Unauthorized"), {
-                description: safeT(description),
+            toast.error(safeT(title, t("server.errors.unauthorized.title")), {
+                description: safeT(
+                    description,
+                    t("server.errors.unauthorized.description"),
+                ),
             });
         });
     });

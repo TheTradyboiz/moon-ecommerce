@@ -19,6 +19,7 @@ export default defineNuxtConfig({
         imports: [{ from: "vue-sonner", name: "toast" }],
     },
     modules: [
+        "@nuxt/devtools",
         "@nuxt/eslint",
         "@nuxt/image",
         "@nuxtjs/i18n",

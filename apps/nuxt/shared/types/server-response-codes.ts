@@ -20,7 +20,4 @@ export const ServerResponseCodes = {
         AddressNotFound: "address_not_found",
         EmptyCart: "empty_cart",
     },
-    MiddlewareRouteError: {
-        NotEnoughPermissions: "not_enough_permissions",
-    },
 } as const;

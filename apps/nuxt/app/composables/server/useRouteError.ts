@@ -11,11 +11,9 @@ export default function () {
         () => new Set<WatchStopHandle>(),
     );
 
-    const { $localeRoute } = useNuxtApp();
-
     const route = useRoute();
 
-    function on<T extends ServerResponse.MiddlewareRouteError>(
+    function on<T extends ServerResponse.ErrorType>(
         error: T,
         cb: (args: Partial<Args>) => unknown,
         path?: string,

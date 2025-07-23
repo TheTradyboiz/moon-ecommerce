@@ -19,7 +19,14 @@
             id,
         },
         onResponseError() {
-            navigateTo($localeRoute({ path: "/" }));
+            navigateTo(
+                $localeRoute({
+                    path: "/",
+                    query: {
+                        error: "unauthorized" satisfies ServerResponse.ErrorType,
+                    },
+                }),
+            );
             return;
         },
     });

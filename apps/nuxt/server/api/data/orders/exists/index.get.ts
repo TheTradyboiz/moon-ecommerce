@@ -30,8 +30,6 @@ export default defineWrappedResponseHandler(
                 statusMessage: "object_not_found",
             });
 
-        console.log(Users.hasPermission(user, "view", "orders", order));
-
         if (!Users.hasPermission(user, "view", "orders", order))
             throw createError({
                 statusCode: 401,

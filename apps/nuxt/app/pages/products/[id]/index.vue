@@ -12,7 +12,14 @@
             id,
         },
         onResponseError() {
-            navigateTo($localeRoute({ path: "/" }));
+            navigateTo(
+                $localeRoute({
+                    path: "/",
+                    query: {
+                        error: "object_not_found" satisfies ServerResponse.ErrorType,
+                    },
+                }),
+            );
             return;
         },
     });

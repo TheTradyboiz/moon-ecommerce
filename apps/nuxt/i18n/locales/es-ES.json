@@ -389,5 +389,17 @@
     },
     "user": {
         "display": "Usuario"
+    },
+    "server": {
+        "errors": {
+            "object_not_found": {
+                "title": "Recurso no encontrado",
+                "description": "El recurso que intentaste ver no existe o no está disponible"
+            },
+            "unauthorized": {
+                "title": "No autorizado",
+                "description": "No tienes permiso para acceder a este recurso"
+            }
+        }
     }
 }

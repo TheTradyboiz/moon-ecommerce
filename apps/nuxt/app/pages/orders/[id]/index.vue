@@ -1,6 +1,4 @@
 <script setup lang="ts">
-    import type { H3Error } from "h3";
-
     const { $localeRoute } = useNuxtApp();
     const id = useRouteParams("id", -1, { transform: Number });
 
@@ -8,8 +6,6 @@
         "en-US": { id },
         "es-ES": { id },
     });
-
-    const errorToast = useServerErrorToast();
 
     await $fetch("/api/data/orders/exists", {
         method: "GET",
@@ -20,7 +16,10 @@
             navigateTo(
                 $localeRoute({
                     path: "/",
-                    query: { error: error.response.statusText },
+                    query: {
+                        error: error.response
+                            .statusText as ServerResponse.ErrorType,
+                    },
                 }),
             );
 
