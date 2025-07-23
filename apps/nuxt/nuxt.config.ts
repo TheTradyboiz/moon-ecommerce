@@ -84,6 +84,7 @@ export default defineNuxtConfig({
                 "es-ES": "/pedido/[id]",
             },
         },
+        
     },
     shadcn: {
         prefix: "",

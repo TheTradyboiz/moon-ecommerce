@@ -2,6 +2,7 @@
     // TODO: Autocomplete fields
 
     import { useForm } from "vee-validate";
+    import { toTypedSchema } from "@vee-validate/zod";
 
     const { $eventBus } = useNuxtApp();
 

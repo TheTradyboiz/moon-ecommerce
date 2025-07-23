@@ -1,6 +1,7 @@
 <script setup lang="ts">
     import { z } from "zod";
     import { useForm } from "vee-validate";
+    import { toTypedSchema } from "@vee-validate/zod";
     import { X, Upload, StepBack, StepForward } from "lucide-vue-next";
     import type { H3Error } from "h3";
 
