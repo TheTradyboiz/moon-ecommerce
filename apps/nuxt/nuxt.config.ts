@@ -10,9 +10,9 @@ export default defineNuxtConfig({
     },
     components: [
         { path: "~/components" },
-        { path: "~/components/common", prefix: "", pathPrefix: false },
+        { path: "~/components/common", pathPrefix: false },
         { path: "~/components/auth/modal", pathPrefix: false },
-        { path: "~/components/emails/", prefix: "", pathPrefix: false },
+        { path: "~/components/emails/", pathPrefix: false },
     ],
     imports: {
         dirs: ["composables/**", "./shared/utils/**"],
