@@ -65,6 +65,7 @@
         });
     });
 
+    // TODO: colors has to be tested here
     function getStatusInfo(
         status: Models.Order.Select["status"],
     ): Models.Order.StatusInformation {
@@ -72,43 +73,37 @@
             case "delivered":
                 return {
                     label: "models.orders.statuses.delivered",
-                    color: "bg-green-100 text-green-700",
-                    bgColor: "bg-green-100",
+                    class: "bg-green-100 text-green-700",
                     icon: CheckCircle,
                 };
             case "shipped":
                 return {
                     label: "models.orders.statuses.shipped",
-                    color: "bg-blue-100 text-blue-700",
-                    bgColor: "bg-blue-100",
+                    class: "bg-blue-100 text-blue-700",
                     icon: Truck,
                 };
             case "processing":
                 return {
                     label: "models.orders.statuses.processing",
-                    color: "bg-yellow-100 text-yellow-700",
-                    bgColor: "bg-yellow-100",
+                    class: "bg-yellow-100 text-yellow-700",
                     icon: Package,
                 };
             case "cancelled":
                 return {
                     label: "models.orders.statuses.cancelled",
-                    color: "bg-red-100 text-red-700",
-                    bgColor: "bg-red-100",
+                    class: "bg-red-100 text-red-700",
                     icon: XCircle,
                 };
             case "refunded":
                 return {
                     label: "models.orders.statuses.refunded",
-                    color: "bg-purple-100 text-purple-700",
-                    bgColor: "bg-purple-100",
+                    class: "bg-purple-100 text-purple-700",
                     icon: RotateCcw,
                 };
             case "pending":
                 return {
                     label: "models.orders.statuses.pending",
-                    color: "bg-gray-100 text-gray-700",
-                    bgColor: "bg-gray-100",
+                    class: "bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-400",
                     icon: Clock,
                 };
         }

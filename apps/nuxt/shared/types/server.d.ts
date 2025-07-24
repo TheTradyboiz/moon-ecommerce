@@ -206,8 +206,7 @@ declare global {
 
             interface StatusInformation {
                 label: string;
-                color: HTMLAttributes["class"];
-                bgColor: HTMLAttributes["class"];
+                class: HTMLAttributes["class"];
                 icon: FunctionalComponent<LucideProps>;
             }
 

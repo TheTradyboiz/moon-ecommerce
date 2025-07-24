@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    // TODO: use alert dialog instead
+
     import type { H3Error } from "h3";
 
     interface Props {
@@ -54,35 +56,29 @@
 </script>
 
 <template>
-    <DialogContent>
-        <DialogHeader>
-            <DialogTitle>{{ modalMeta.title }}</DialogTitle>
-            <DialogDescription>{{ modalMeta.description }}</DialogDescription>
-        </DialogHeader>
+    <AlertDialogContent>
+        <AlertDialogHeader>
+            <AlertDialogTitle>{{ modalMeta.title }}</AlertDialogTitle>
+            <AlertDialogDescription>{{
+                modalMeta.description
+            }}</AlertDialogDescription>
+        </AlertDialogHeader>
 
-        <div class="px-6 pb-4">
-            <div class="flex space-x-2 justify-end">
-                <DialogClose as-child>
-                    <Button class="px-6" @click="execute">
-                        {{ modalMeta.confirmText }}
-                    </Button>
-                </DialogClose>
+        <div class="flex space-x-2 justify-end">
+            <AlertDialogAction @click="execute()">
+                {{ modalMeta.confirmText }}
+            </AlertDialogAction>
 
-                <DialogClose as-child>
-                    <Button variant="outline" class="px-6 bg-transparent">
-                        {{ modalMeta.cancelText }}
-                    </Button>
-                </DialogClose>
-            </div>
+            <AlertDialogCancel>
+                {{ modalMeta.cancelText }}
+            </AlertDialogCancel>
         </div>
 
         <Separator />
 
-        <div class="px-6">
-            <div class="flex items-center justify-end space-x-2">
-                <SettingsLocale />
-                <SettingsColorMode />
-            </div>
-        </div>
-    </DialogContent>
+        <AlertDialogFooter class="flex items-center justify-end space-x-2">
+            <SettingsLocale />
+            <SettingsColorMode />
+        </AlertDialogFooter>
+    </AlertDialogContent>
 </template>
