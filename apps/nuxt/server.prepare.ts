@@ -16,7 +16,7 @@ export default defineNuxtPrepareHandler(async () => {
             .enum(["0", "1"])
             .transform((value) => value === "1")
             .optional()
-            .default("0"),
+            .default(false),
     });
 
     const result = EnvSchema.safeParse(process.env);

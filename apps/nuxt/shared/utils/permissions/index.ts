@@ -57,8 +57,12 @@ export function hasPermission<
     return applicableRoles.some((role) => {
         const rolePermissions = ROLES[role];
 
+        if (!rolePermissions || !(model in rolePermissions)) return false;
+
         const modelPermissions =
             rolePermissions[model as keyof typeof rolePermissions];
+
+        if (!modelPermissions || !(action in modelPermissions)) return false;
 
         const actionPermission =
             modelPermissions[action as keyof typeof modelPermissions];

@@ -126,6 +126,14 @@ export default defineWrappedResponseHandler(
                     const product = productsMap.get(productId);
                     if (!product) return;
 
+                    const orderProduct = orderProducts.find(
+                        (op) =>
+                            op.orderId === order.id &&
+                            op.productId === productId,
+                    );
+
+                    if (!orderProduct) return;
+
                     const mainImage = await processImage(
                         Images.getMainImage(product.images, imagesMap),
                         "card",
@@ -162,8 +170,8 @@ export default defineWrappedResponseHandler(
                             id: product.id,
                             sku: product.sku,
                             currency: product.currency,
-                            discount: product.discount,
-                            fullPrice: product.fullPrice,
+                            discount: orderProduct.discountAtTime,
+                            fullPrice: orderProduct.priceAtTime,
                             quantityInInventory: product.quantityInInventory,
                             reservedQuantity: product.reservedQuantity,
                             status: product.status,
