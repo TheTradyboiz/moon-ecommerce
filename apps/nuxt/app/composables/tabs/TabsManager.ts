@@ -17,7 +17,7 @@ export class TabsManager<C extends Component> {
         this.#preloadComponents(initialTabs);
 
         if (initialTabs.length > 0)
-            this.#activeTabValue.value = initialTabs[0].meta.value;
+            this.#activeTabValue.value = initialTabs[0]!.meta.value;
     }
 
     async #preloadComponents(tabs: Components.TabManager.TabDefinition<C>[]) {

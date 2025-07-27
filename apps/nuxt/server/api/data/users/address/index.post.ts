@@ -9,7 +9,9 @@ const Schema = z.object({
     phone: z
         .string()
         .min(1)
-        .refine((value) => /^\+[0-9]{10,}$/.test(value)),
+        .refine((value) =>
+            CONSTANTS.VALIDATION.PHONE_WITH_COUNTRY_CODE_REGEX.test(value),
+        ),
     country: z.string().min(1),
     state: z.string().min(1),
     city: z.string().min(1),

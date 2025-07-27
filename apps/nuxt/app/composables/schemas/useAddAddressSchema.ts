@@ -22,9 +22,15 @@ export default function () {
                         "models.users.add_address.fields.phone.required_error",
                     ),
                 })
-                .refine((value) => /^\+[0-9]{10,}$/.test(value), {
-                    error: t("models.users.add_address.fields.phone.valid"),
-                }),
+                .refine(
+                    (value) =>
+                        CONSTANTS.VALIDATION.PHONE_OR_PHONE_WITH_COUNTRY_CODE_REGEX.test(
+                            value,
+                        ),
+                    {
+                        error: t("models.users.add_address.fields.phone.valid"),
+                    },
+                ),
             country: z.string().min(1, {
                 error: t(
                     "models.users.add_address.fields.country.required_error",

@@ -4,7 +4,7 @@ import { z } from "zod";
 type SuccessCode = "user-logged";
 
 const Schema = z.object({
-    email: z.string().email().max(255),
+    email: z.email().max(255),
     password: z.string().min(1).min(6),
 });
 

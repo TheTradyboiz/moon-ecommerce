@@ -1,11 +1,6 @@
 import { z } from "zod";
 
 export default function () {
-    // TODO: This should be placed into shared/
-    const MIN_PASSWORD_LENGTH = 6;
-    const PHONE_COUNTRY_CODE_REGEX = /^\+\d{1,4}$/;
-    const PHONE_NUMBER_REGEX = /^\d{6,15}$/;
-
     const { t } = useI18n();
 
     const RegisterSchema = computed(() =>
@@ -18,11 +13,10 @@ export default function () {
                 }),
                 lastName: z.string().optional(),
                 email: z
-                    .string()
+                    .email({ error: t("auth.register.fields.email.valid") })
                     .min(1, {
                         message: t("auth.register.fields.email.required_error"),
-                    })
-                    .email({ message: t("auth.register.fields.email.valid") }),
+                    }),
                 phoneCode: z
                     .string()
                     .min(1, {
@@ -30,7 +24,7 @@ export default function () {
                             "auth.register.fields.phone.code.required_error",
                         ),
                     })
-                    .regex(PHONE_COUNTRY_CODE_REGEX, {
+                    .regex(CONSTANTS.VALIDATION.PHONE_COUNTRY_CODE_REGEX, {
                         message: t("auth.register.fields.phone.code.valid"),
                     }),
                 phoneNumber: z
@@ -40,7 +34,7 @@ export default function () {
                             "auth.register.fields.phone.phone_number.required_error",
                         ),
                     })
-                    .regex(PHONE_NUMBER_REGEX, {
+                    .regex(CONSTANTS.VALIDATION.PHONE_REGEX, {
                         message: t(
                             "auth.register.fields.phone.phone_number.valid",
                         ),
@@ -52,9 +46,9 @@ export default function () {
                             "auth.register.fields.password.required_error",
                         ),
                     })
-                    .min(MIN_PASSWORD_LENGTH, {
+                    .min(CONSTANTS.VALIDATION.MIN_PASSWORD_LENGTH, {
                         message: t("auth.register.fields.password.length", {
-                            length: MIN_PASSWORD_LENGTH,
+                            length: CONSTANTS.VALIDATION.MIN_PASSWORD_LENGTH,
                         }),
                     }),
                 confirmPassword: z.string().min(1, {

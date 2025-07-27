@@ -1,9 +1,8 @@
 /**
  * TODO
  * feat: verification emails
- * 
+ *
  */
-
 
 import { z } from "zod";
 
@@ -20,16 +19,16 @@ const Schema = z.object({
         .max(100)
         .transform((str) => sanitizeString(str)),
     lastName: z.string().max(100),
-    email: z.string().email().max(255),
+    email: z.email().max(255),
     phoneCode: z
         .string()
         .min(1)
-        .regex(/^\+\d{1,4}$/),
+        .regex(CONSTANTS.VALIDATION.PHONE_COUNTRY_CODE_REGEX),
     phoneNumber: z
         .string()
         .min(1)
         .max(20)
-        .regex(/^\d{6,15}$/),
+        .regex(CONSTANTS.VALIDATION.PHONE_REGEX),
     password: z.string().min(1).min(6),
     confirmPassword: z.string().min(1),
 });

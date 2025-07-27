@@ -1,7 +1,5 @@
 import type { WatchStopHandle } from "vue";
 
-const MAX_ITEMS = 3;
-
 export default function () {
     const generatedBreadcrumbs = useState<
         Components.Breadcrumb.GeneratedItem[]
@@ -31,11 +29,15 @@ export default function () {
             };
         }) as Components.Breadcrumb.GeneratedItem[];
 
-        if (generatedItems.length > MAX_ITEMS) {
+        if (generatedItems.length > CONSTANTS.COMPONENTS.BREADCRUMB.MAX_ITEMS) {
+            const firstElement = generatedItems[0]!;
+
             generatedBreadcrumbs.value = [
-                generatedItems[0],
+                firstElement,
                 { type: "ellipsis" },
-                ...generatedItems.slice(-MAX_ITEMS + 1),
+                ...generatedItems.slice(
+                    -CONSTANTS.COMPONENTS.BREADCRUMB.MAX_ITEMS + 1,
+                ),
             ];
             return;
         }

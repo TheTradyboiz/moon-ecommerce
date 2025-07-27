@@ -1,11 +1,9 @@
 import type { ShallowRef } from "vue";
 
-const MODAL_STORAGE_LENGTH = 3;
-
 export default function () {
     const modalComponents = useState<ShallowRef<Component | null>[]>(
         "modal:components",
-        () => Array(MODAL_STORAGE_LENGTH).fill(null),
+        () => Array(CONSTANTS.COMPOSABLES.USE_MODAL.STORAGE_LENGTH).fill(null),
     );
     const currentComponentIndex = useState("modal:current-index", () => 0);
     const currentModalKey = useState<string | undefined>(
@@ -22,7 +20,7 @@ export default function () {
             const index = currentComponentIndex.value;
             if (index < 0 || index > modalComponents.value.length) return null;
 
-            return modalComponents.value[index];
+            return modalComponents.value[index] ?? null;
         },
     );
 
@@ -30,7 +28,8 @@ export default function () {
         if (!modalComponents.value) return;
 
         currentComponentIndex.value =
-            (currentComponentIndex.value + 1) % MODAL_STORAGE_LENGTH;
+            (currentComponentIndex.value + 1) %
+            CONSTANTS.COMPOSABLES.USE_MODAL.STORAGE_LENGTH;
     }
 
     function loadComponent<C extends Component>({

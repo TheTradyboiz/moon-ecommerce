@@ -7,11 +7,10 @@ export default function () {
         z
             .object({
                 email: z
-                    .string()
+                    .email({ error: t("auth.register.fields.email.valid") })
                     .min(1, {
                         message: t("auth.register.fields.email.required_error"),
-                    })
-                    .email({ message: t("auth.register.fields.email.valid") }),
+                    }),
                 password: z.string().min(1, {
                     message: t("auth.register.fields.password.required_error"),
                 }),
