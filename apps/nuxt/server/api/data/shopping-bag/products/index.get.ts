@@ -79,7 +79,7 @@ export default defineWrappedResponseHandler(
             }),
         ]);
 
-        const imagesMap = Images.toMap(...images);
+        const imagesMap = Images.toMap(images);
         const categoriesMap = new Map(
             categories.map((category) => [category.id, category]),
         );

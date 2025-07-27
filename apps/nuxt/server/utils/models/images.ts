@@ -65,7 +65,7 @@ export const Images = {
         return useDrizzle().insert(tables.images).values(values).returning();
     },
 
-    toMap(...images: Models.Image.Select[]) {
+    toMap(images: Models.Image.Select[]) {
         return new Map(images.map((image) => [image.id, image]));
     },
 

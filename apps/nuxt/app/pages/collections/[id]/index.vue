@@ -12,24 +12,6 @@
         "es-ES": { id },
     });
 
-    await $fetch("/api/data/collections/exists", {
-        method: "GET",
-        query: {
-            id,
-        },
-        onResponseError() {
-            navigateTo(
-                $localeRoute({
-                    path: "/",
-                    query: {
-                        error: "unauthorized" satisfies ServerResponse.ErrorType,
-                    },
-                }),
-            );
-            return;
-        },
-    });
-
     const { collection, localizedData, parsedProducts, productMeta, loadPage } =
         useCollection(id, 12);
 
@@ -62,6 +44,24 @@
             },
             { immediate: true, once: true },
         );
+
+        $fetch("/api/data/collections/exists", {
+            method: "GET",
+            query: {
+                id,
+            },
+            onResponseError() {
+                navigateTo(
+                    $localeRoute({
+                        path: "/",
+                        query: {
+                            error: "unauthorized" satisfies ServerResponse.ErrorType,
+                        },
+                    }),
+                );
+                return;
+            },
+        });
     });
 </script>
 

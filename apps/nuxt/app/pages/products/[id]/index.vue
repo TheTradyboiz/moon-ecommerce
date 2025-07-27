@@ -6,24 +6,6 @@
     const route = useRoute();
     const id = z.coerce.number().parse(route.params.id?.toString());
 
-    await $fetch("/api/data/products/exists", {
-        method: "GET",
-        query: {
-            id,
-        },
-        onResponseError() {
-            navigateTo(
-                $localeRoute({
-                    path: "/",
-                    query: {
-                        error: "object_not_found" satisfies ServerResponse.ErrorType,
-                    },
-                }),
-            );
-            return;
-        },
-    });
-
     useSetI18nParams()({
         "en-US": { id },
         "es-ES": { id },
@@ -153,6 +135,24 @@
             },
             { immediate: true, once: true, flush: "post" },
         );
+
+        $fetch("/api/data/products/exists", {
+            method: "GET",
+            query: {
+                id,
+            },
+            onResponseError() {
+                navigateTo(
+                    $localeRoute({
+                        path: "/",
+                        query: {
+                            error: "object_not_found" satisfies ServerResponse.ErrorType,
+                        },
+                    }),
+                );
+                return;
+            },
+        });
     });
 </script>
 

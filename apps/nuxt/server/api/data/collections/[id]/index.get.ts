@@ -38,7 +38,7 @@ export default defineWrappedResponseHandler(
 
         const images = await Images.getInArray(imagesIds);
 
-        const imagesMap = Images.toMap(...images);
+        const imagesMap = Images.toMap(images);
 
         const processedBanners = await Promise.all(
             rawCollection.banners.map(async (banner) => {

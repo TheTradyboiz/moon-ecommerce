@@ -115,7 +115,7 @@ export default defineWrappedResponseHandler(
         );
 
         const images = await Images.getInArray(imagesIds);
-        const imagesMap = Images.toMap(...images);
+        const imagesMap = Images.toMap(images);
 
         const data = pipe(
             await Promise.all(

@@ -19,5 +19,6 @@ export const ServerResponseCodes = {
         OrderMixedCurrencies: "order_mixed_currencies",
         AddressNotFound: "address_not_found",
         EmptyCart: "empty_cart",
+        NotEnoughInventory: "not_enough_inventory",
     },
 } as const;

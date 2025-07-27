@@ -66,19 +66,21 @@ declare global {
         }
 
         namespace Category {
+            type Select = InferSelectModel<typeof tables.categories>;
+
             type Translation = Pick<
                 InferSelectModel<typeof tables.categoriesTranslations>,
                 "name" | "description" | "locale"
             >;
 
             type Base = Prettify<
-                InferSelectModel<typeof tables.categories> & {
+                Models.Category.Select & {
                     translations: Models.Category.Translation[];
                 }
             >;
 
             type Localized = Prettify<
-                InferSelectModel<typeof tables.categories> & {
+                Models.Category.Select & {
                     translations: Models.Category.Translation;
                 }
             >;
@@ -200,6 +202,12 @@ declare global {
             namespace Product {
                 type Insert = InferInsertModel<typeof tables.ordersProducts>;
                 type Select = InferSelectModel<typeof tables.ordersProducts>;
+            }
+
+            namespace Annotation {
+                type Select = InferSelectModel<
+                    typeof tables.orderAnnotationsTranslations
+                >;
             }
 
             type Select = InferSelectModel<typeof tables.orders>;

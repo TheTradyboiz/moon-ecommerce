@@ -56,20 +56,34 @@ export default defineWrappedResponseHandler(
 
         const mainCurrency = currencies[0];
 
+        const notEnoughInventory = products.some((product) => {
+            if (product.status !== "in-stock") return true;
+
+            const quantity = productQuantitiesMap.get(product.id);
+
+            if (!quantity) return true;
+
+            if (
+                quantity + product.reservedQuantity >
+                product.quantityInInventory
+            )
+                return true;
+
+            return false;
+        });
+
+        if (notEnoughInventory)
+            throw createError({
+                statusCode: 400,
+                statusMessage: "not_enough_inventory",
+            });
+
         const filteredProducts = pipe(
             await Promise.all(
                 products.map(async (product) => {
                     const quantity = productQuantitiesMap.get(product.id);
 
                     if (!quantity) return;
-
-                    if (
-                        quantity + product.reservedQuantity >
-                        product.quantityInInventory
-                    )
-                        return;
-
-                    if (product.status !== "in-stock") return;
 
                     const [updatedProduct] = await useDrizzle()
                         .update(tables.products)

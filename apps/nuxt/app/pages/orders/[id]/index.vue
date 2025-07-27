@@ -7,32 +7,54 @@
         "es-ES": { id },
     });
 
-    await $fetch("/api/data/orders/exists", {
-        method: "GET",
-        query: {
-            id: id.value,
-        },
-        onResponseError(error) {
-            navigateTo(
-                $localeRoute({
-                    path: "/",
-                    query: {
-                        error: error.response
-                            .statusText as ServerResponse.ErrorType,
-                    },
-                }),
-            );
+    const breadcrumb = useBreadcrumb();
+    const route = useRoute();
+    const { data } = useFetch(`/api/data/orders/${id.value}`, {
+        method: "get",
+    });
 
-            return;
-        },
+    onMounted(() => {
+        watch(
+            data,
+            () => {
+                if (!data.value?.data) return;
+
+                breadcrumb.push({
+                    type: "item",
+                    label: `Pedido #${data.value.data.id}`,
+                    href: route.path,
+                    parent: {
+                        type: "link",
+                    },
+                });
+            },
+            { immediate: true, once: true },
+        );
+
+        $fetch("/api/data/orders/exists", {
+            method: "GET",
+            query: {
+                id: id.value,
+            },
+            onResponseError(error) {
+                navigateTo(
+                    $localeRoute({
+                        path: "/",
+                        query: {
+                            error: error.response
+                                .statusText as ServerResponse.ErrorType,
+                        },
+                    }),
+                );
+
+                return;
+            },
+        });
     });
 </script>
 
 <template>
     <div>
-        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vel hic saepe
-        ipsa consectetur, labore soluta voluptate beatae non fuga quo dolor
-        assumenda ad corporis praesentium aut similique reprehenderit. Et,
-        tenetur.
+        {{ data }}
     </div>
 </template>

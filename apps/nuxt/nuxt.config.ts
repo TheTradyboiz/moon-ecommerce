@@ -64,8 +64,8 @@ export default defineNuxtConfig({
                 "es-ES": "/colecciones",
             },
             "collections-id": {
-                "en-US": "/collection/[id]",
-                "es-ES": "/coleccion/[id]",
+                "en-US": "/collections/[id]",
+                "es-ES": "/colecciones/[id]",
             },
             "products-id": {
                 "en-US": "/product/[id]",
@@ -80,8 +80,8 @@ export default defineNuxtConfig({
                 "es-ES": "/mis-pedidos",
             },
             "orders-id": {
-                "en-US": "/order/[id]",
-                "es-ES": "/pedido/[id]",
+                "en-US": "/my-orders/[id]",
+                "es-ES": "/mis-pedidos/[id]",
             },
         },
         
