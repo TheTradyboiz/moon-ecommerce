@@ -1,16 +1,19 @@
 <script setup lang="ts" generic="T extends Record<string, any>">
-    const MAX_VISIBLE = 5;
-
     interface Props {
         items: T[] | undefined;
         index: keyof T;
+
         meta: {
             pageSize: MaybeRefOrGetter<number | undefined>;
             totalPages: MaybeRefOrGetter<number | undefined>;
         };
+
         onLoadPage: (page: number) => Promise<void> | void;
+
         url?: boolean;
         queryParam?: string;
+
+        delayOnMount?: number;
     }
 
     type PaginationItem = { type: "item"; page: number } | { type: "ellipsis" };
@@ -18,6 +21,7 @@
     const props = withDefaults(defineProps<Props>(), {
         url: true,
         queryParam: "page",
+        delayOnMount: 2000,
     });
     const emit = defineEmits<{
         "load-page": [page: number];
@@ -71,7 +75,7 @@
         const current = currentPage.value;
         const result: PaginationItem[] = [];
 
-        if (total <= MAX_VISIBLE) {
+        if (total <= CONSTANTS.COMPONENTS.PAGINATION.MAX_ITEMS) {
             Array.from({ length: total }).forEach((_, index) =>
                 result.push({ type: "item", page: index + 1 }),
             );
@@ -81,28 +85,39 @@
 
         result.push({ type: "item", page: 1 });
 
-        if (current <= 3) {
-            for (let i = 2; i <= 4; i++) result.push({ type: "item", page: i });
+        let start = Math.max(
+            2,
+            current -
+                Math.floor((CONSTANTS.COMPONENTS.PAGINATION.MAX_ITEMS - 3) / 2),
+        );
+        let end = Math.min(
+            total - 1,
+            current +
+                Math.floor((CONSTANTS.COMPONENTS.PAGINATION.MAX_ITEMS - 3) / 2),
+        );
 
-            result.push({ type: "ellipsis" });
-            result.push({ type: "item", page: total });
-
-            return result;
+        if (start <= 2) {
+            end = start + (CONSTANTS.COMPONENTS.PAGINATION.MAX_ITEMS - 3);
+            end = Math.min(end, total - 1);
         }
 
-        if (current >= total - 2) {
-            result.push({ type: "ellipsis" });
-            for (let i = total - 3; i <= total; i++) {
-                if (i > 1) result.push({ type: "item", page: i });
-            }
-            return result;
+        if (end >= total - 1) {
+            start = end - (CONSTANTS.COMPONENTS.PAGINATION.MAX_ITEMS - 3);
+            start = Math.max(start, 2);
         }
 
-        result.push({ type: "ellipsis" });
-        result.push({ type: "item", page: current - 1 });
-        result.push({ type: "item", page: current });
-        result.push({ type: "item", page: current + 1 });
-        result.push({ type: "ellipsis" });
+        if (start > 2) {
+            result.push({ type: "ellipsis" });
+        }
+
+        for (let i = start; i <= end; i++) {
+            result.push({ type: "item", page: i });
+        }
+
+        if (end < total - 1) {
+            result.push({ type: "ellipsis" });
+        }
+
         result.push({ type: "item", page: total });
 
         return result;
@@ -161,6 +176,7 @@
         loading.value = true;
 
         try {
+            await sleep(props.delayOnMount);
             await props.onLoadPage(currentPage.value);
             emit("load-page", currentPage.value);
         } finally {
@@ -175,13 +191,14 @@
             ref="content:container"
             class="relative transition-all duration-300 w-full h-full"
         >
-            <div v-if="loading" class="py-4 flex justify-center">
-                <div
-                    class="animate-spin h-5 w-5 border-2 border-primary rounded-full border-t-transparent"
-                />
+            <div
+                v-if="loading"
+                class="w-full h-full flex items-center justify-center"
+            >
+                <BarsSpinner />
             </div>
 
-            <div v-if="isEmpty" class="w-full h-full">
+            <div v-if="!loading && isEmpty" class="w-full h-full">
                 <slot name="empty" />
             </div>
 

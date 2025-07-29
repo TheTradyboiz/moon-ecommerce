@@ -6,6 +6,9 @@ export const CONSTANTS = {
         HOME: {
             FEATURED_COLLECTION_COUNT: 2,
         },
+        PAGINATION: {
+            MAX_ITEMS: 7,
+        },
     },
     COMPOSABLES: {
         USE_MODAL: {
