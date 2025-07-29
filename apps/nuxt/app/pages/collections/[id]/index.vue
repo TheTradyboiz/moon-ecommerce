@@ -28,11 +28,9 @@
     }
 
     onMounted(() => {
-        watch(
+        whenever(
             localizedData,
             () => {
-                if (!localizedData.value) return;
-
                 breadcrumbs.afterInit(() => [
                     {
                         type: "item",

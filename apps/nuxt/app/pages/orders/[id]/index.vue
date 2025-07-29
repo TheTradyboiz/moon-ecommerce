@@ -119,11 +119,9 @@
     });
 
     onMounted(() => {
-        watch(
+        whenever(
             order,
             () => {
-                if (!order.value) return;
-
                 breadcrumb.afterInit(() => [
                     {
                         type: "item",
