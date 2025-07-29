@@ -15,7 +15,7 @@
     });
 
     const { $eventBus } = useNuxtApp();
-    const { createOrder } = useOrder();
+    const { createOrder } = useOrders();
     const { loading } = useLoading();
 
     const { data, refresh } = useFetch("/api/data/shopping-bag/products", {

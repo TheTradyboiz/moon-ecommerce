@@ -76,6 +76,8 @@
                     <span>- {{ summary.discounts.format() }}</span>
                 </div>
 
+                <Separator />
+
                 <div class="flex justify-between text-lg font-bold">
                     <span>Total</span>
                     <span>{{ summary.total.format() }}</span>

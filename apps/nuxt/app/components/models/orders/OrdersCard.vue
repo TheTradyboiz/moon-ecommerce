@@ -19,21 +19,7 @@
         () => `${props.order.firstName} ${props.order.lastName}`,
     );
 
-    const fullAddress = computed(() => {
-        return [
-            `${props.order.country}, ${props.order.state}, ${props.order.city}`,
-            props.order.addressLine,
-            props.order.complementaryAddressLine,
-            props.order.company,
-            props.order.postalCode
-                ? props.order.postalCode.startsWith("#")
-                    ? props.order.postalCode
-                    : `#${props.order.postalCode}`
-                : undefined,
-        ]
-            .filter(Boolean)
-            .join(". ");
-    });
+    const fullAddress = computed(() => makeFullAddress({ ...props.order }));
 </script>
 
 <template>

@@ -10,6 +10,7 @@ interface Schema {
             products: Array<
                 Omit<Models.Product.Base, "ratings"> & {
                     mainImage: Models.Image.Base;
+                    quantity: number;
                 }
             >;
             annotations: Models.Order.Annotation.Select[];
@@ -133,6 +134,7 @@ export default defineWrappedResponseHandler(
                         mainImage,
                         translations: productTranslations,
                         categories: productCategories,
+                        quantity: orderProduct.quantity,
                     } satisfies ArrayType<Schema["data"]["products"]>;
                 }),
             ),
