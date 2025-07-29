@@ -84,18 +84,21 @@
 
     onMounted(() => {
         watch(
-            () => localizedData.value,
+            localizedData,
             () => {
                 if (!localizedData.value?.name) return;
 
-                breadcrumbs.push({
-                    type: "item",
-                    label: localizedData.value.name,
-                    href: route.path,
-                    parent: {
-                        type: "link",
+                breadcrumbs.afterInit(() => [
+                    {
+                        type: "item",
+                        label: localizedData.value?.name || "",
+                        href: route.path,
+                        key: "product: breadcrumb",
+                        parent: {
+                            type: "link",
+                        },
                     },
-                });
+                ]);
 
                 tabs.addTab(
                     {

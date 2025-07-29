@@ -1,21 +1,33 @@
-import type { WatchStopHandle } from "vue";
-
 export default function () {
-    const generatedBreadcrumbs = useState<
-        Components.Breadcrumb.GeneratedItem[]
-    >("use-breadcrumb:generated-breadcrumbs", () => []);
-
-    const routeBreadcrumbs = useState<
-        (Components.Breadcrumb.PageMeta & { href: string })[]
-    >("use-breadcrumb:route-breadcrumbs", () => []);
-
-    const watcher = useState<WatchStopHandle>("use-breadcrumb:watcher");
-
     const router = useRouter();
     const route = useRoute();
 
+    const allBreadcrumbs = useState<Components.Breadcrumb.GeneratedItem[]>(
+        "use-breadcrumb:breadcrumbs",
+        () => [],
+    );
+
+    const breadcrumbs = computed<Components.Breadcrumb.GeneratedItem[]>(() => {
+        if (
+            allBreadcrumbs.value.length >
+            CONSTANTS.COMPONENTS.BREADCRUMB.MAX_ITEMS
+        ) {
+            const firstElement = allBreadcrumbs.value[0]!;
+
+            return [
+                firstElement,
+                { type: "ellipsis", key: Math.random().toString(36).slice(2) },
+                ...allBreadcrumbs.value.slice(
+                    -CONSTANTS.COMPONENTS.BREADCRUMB.MAX_ITEMS + 1,
+                ),
+            ];
+        }
+
+        return allBreadcrumbs.value;
+    });
+
     function generateBreadcrumbs(
-        items: (Components.Breadcrumb.PageMeta & { href: string })[],
+        items: Components.Breadcrumb.ExtractedFromRoute[],
     ) {
         const generatedItems = items.map((element, index, array) => {
             const nextItem = array[index + 1];
@@ -25,27 +37,15 @@ export default function () {
             return {
                 label: element.label,
                 href: element.href,
+                key: element.key,
                 type: nextItem.parent?.type || element.type,
             };
-        }) as Components.Breadcrumb.GeneratedItem[];
+        });
 
-        if (generatedItems.length > CONSTANTS.COMPONENTS.BREADCRUMB.MAX_ITEMS) {
-            const firstElement = generatedItems[0]!;
-
-            generatedBreadcrumbs.value = [
-                firstElement,
-                { type: "ellipsis" },
-                ...generatedItems.slice(
-                    -CONSTANTS.COMPONENTS.BREADCRUMB.MAX_ITEMS + 1,
-                ),
-            ];
-            return;
-        }
-
-        generatedBreadcrumbs.value = generatedItems;
+        return generatedItems;
     }
 
-    function updateBreadcrumbs() {
+    function generateStaticRouteBreadcrumbs() {
         const routes = router.getRoutes();
         const segments = route.path.split("/").filter(Boolean);
         const paths = segments.map((_, index) => {
@@ -53,7 +53,7 @@ export default function () {
             return "/" + pathSegments.join("/");
         });
 
-        const items = paths
+        const items: Components.Breadcrumb.ExtractedFromRoute[] = paths
             .map((path) => {
                 const matchedRoute =
                     routes.find((r) => r.path === path) ||
@@ -82,36 +82,44 @@ export default function () {
                     href: path,
                     type: breadcrumb.type,
                     parent: breadcrumb.parent,
-                };
+                    key: Math.random().toString(36).slice(2),
+                } satisfies Components.Breadcrumb.ExtractedFromRoute;
             })
             .filter((item): item is NonNullable<typeof item> => item !== null);
 
-        routeBreadcrumbs.value = items;
-        generateBreadcrumbs(items);
+        return items;
     }
 
-    function push(
-        ...items: (Components.Breadcrumb.PageMeta & { href: string })[]
+    function init(
+        dynamicBreadcrumbs: Components.Breadcrumb.ExtractedFromRoute[] = [],
     ) {
-        generateBreadcrumbs([...routeBreadcrumbs.value, ...items]);
+        const routeBreadcrumbs = generateStaticRouteBreadcrumbs();
+        const generatedBreadcrumbs = generateBreadcrumbs([
+            ...routeBreadcrumbs,
+            ...dynamicBreadcrumbs,
+        ]);
+        allBreadcrumbs.value = generatedBreadcrumbs;
+    }
+
+    function afterInit(cb: () => Components.Breadcrumb.ExtractedFromRoute[]) {
+        nextTick(() => {
+            init(cb());
+        });
     }
 
     onMounted(() => {
-        const stopWatcher = watch(() => route.path, updateBreadcrumbs, {
-            immediate: true,
-        });
-
-        watcher.value = stopWatcher;
-    });
-
-    onUnmounted(() => {
-        if (watcher.value) {
-            watcher.value();
-        }
+        watch(
+            () => route.path,
+            () => {
+                init();
+            },
+            { immediate: true, flush: "pre" },
+        );
     });
 
     return {
-        breadcrumbs: readonly(generatedBreadcrumbs),
-        push,
+        allBreadcrumbs: readonly(allBreadcrumbs),
+        breadcrumbs,
+        afterInit,
     };
 }

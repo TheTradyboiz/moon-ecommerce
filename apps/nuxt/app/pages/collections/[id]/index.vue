@@ -29,20 +29,23 @@
 
     onMounted(() => {
         watch(
-            () => localizedData.value,
+            localizedData,
             () => {
-                if (!localizedData.value?.name) return;
+                if (!localizedData.value) return;
 
-                breadcrumbs.push({
-                    type: "item",
-                    label: localizedData.value.name,
-                    href: route.path,
-                    parent: {
-                        type: "link",
+                breadcrumbs.afterInit(() => [
+                    {
+                        type: "item",
+                        label: localizedData.value?.name || "",
+                        key: "collection:breadcrumb",
+                        href: route.path,
+                        parent: {
+                            type: "link",
+                        },
                     },
-                });
+                ]);
             },
-            { immediate: true, once: true },
+            { immediate: true, once: true, flush: "post" },
         );
 
         $fetch("/api/data/collections/exists", {

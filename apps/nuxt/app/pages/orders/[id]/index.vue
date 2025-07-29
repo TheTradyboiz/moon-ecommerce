@@ -18,6 +18,7 @@
 
     const breadcrumb = useBreadcrumb();
     const route = useRoute();
+
     const { data } = useFetch(`/api/data/orders/${id.value}`, {
         method: "get",
     });
@@ -123,16 +124,16 @@
             () => {
                 if (!order.value) return;
 
-                breadcrumb.push({
-                    type: "item",
-                    label: `Pedido #${order.value.id}`,
-                    href: route.path,
-                    parent: {
-                        type: "link",
+                breadcrumb.afterInit(() => [
+                    {
+                        type: "item",
+                        label: `Pedido #${order.value?.id}`,
+                        href: route.path,
+                        key: "order:breadcrumb",
                     },
-                });
+                ]);
             },
-            { immediate: true, once: true },
+            { immediate: true, once: true, flush: "post" },
         );
 
         $fetch("/api/data/orders/exists", {
@@ -282,6 +283,14 @@
                                 summary.total.format()
                             }}</span>
                         </div>
+
+                        <div>
+                            <Button
+                                class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                            >
+                                Volver a Comprar
+                            </Button>
+                        </div>
                     </div>
                 </CardContent>
             </Card>
@@ -298,57 +307,61 @@
                         :key="product.id"
                         class="flex items-center space-x-4 p-4 border rounded-lg"
                     >
-                        <div class="relative size-16 flex-shrink-0">
+                        <div class="relative size-18">
                             <NuxtImg
                                 :src="product.mainImage.image"
                                 class="object-cover rounded-lg w-full h-full"
                             />
                         </div>
-                        <div class="flex-1">
-                            <h4 class="font-semibold">
-                                {{ product.translations?.name }}
-                            </h4>
-                            <div class="flex flex-wrap gap-2 mt-1">
-                                <Badge
-                                    v-for="category in product.categories"
-                                    :key="category.id"
-                                    variant="secondary"
-                                    class="text-xs"
-                                >
-                                    {{ category.translations.name }}
-                                </Badge>
+                        <div
+                            class="flex-1 flex flex-col gap-2 md:flex-row justify-between items-start md:items-center"
+                        >
+                            <div>
+                                <h4 class="font-semibold">
+                                    {{ product.translations?.name }}
+                                </h4>
+                                <div class="flex flex-wrap gap-2 mt-1">
+                                    <Badge
+                                        v-for="category in product.categories"
+                                        :key="category.id"
+                                        variant="secondary"
+                                        class="text-xs"
+                                    >
+                                        {{ category.translations.name }}
+                                    </Badge>
+                                </div>
+                                <div class="flex items-center space-x-2 mt-2">
+                                    <span class="font-bold text-purple-600">{{
+                                        product.displayPrice.format()
+                                    }}</span>
+                                    <Badge
+                                        v-if="Number(product.discount) > 0"
+                                        variant="outline"
+                                        class="text-xs text-green-600 border-green-600"
+                                    >
+                                        -{{
+                                            Math.round(
+                                                Number(product.discount) * 100,
+                                            )
+                                        }}%
+                                    </Badge>
+                                </div>
                             </div>
-                            <div class="flex items-center space-x-2 mt-1">
-                                <span class="font-bold text-purple-600">{{
-                                    product.displayPrice.format()
-                                }}</span>
-                                <Badge
-                                    v-if="Number(product.discount) > 0"
-                                    variant="outline"
-                                    class="text-xs text-green-600 border-green-600"
-                                >
-                                    -{{
-                                        Math.round(
-                                            Number(product.discount) * 100,
-                                        )
-                                    }}%
-                                </Badge>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-600">
+                                    Cantidad: {{ product.quantity }}
+                                </p>
+                                <p class="font-semibold">
+                                    {{ product.total.format() }}
+                                </p>
                             </div>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm text-gray-600">
-                                Cantidad: {{ product.quantity }}
-                            </p>
-                            <p class="font-semibold">
-                                {{ product.total.format() }}
-                            </p>
                         </div>
                     </div>
                 </div>
             </CardContent>
         </Card>
 
-        <Card>
+        <Card v-if="localizedAnnotations.length > 0">
             <CardHeader>
                 <CardTitle class="flex items-center">
                     <MessageSquare class="mr-2 size-5 text-purple-600" />

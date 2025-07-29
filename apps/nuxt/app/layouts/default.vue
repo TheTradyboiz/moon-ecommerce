@@ -15,7 +15,7 @@
 
     const isMobile = useMediaQuery("(max-width: 768px)");
 
-    const { breadcrumbs } = useBreadcrumb();
+    const breadcrumb = useBreadcrumb();
     const { user, loggedIn, clear } = useUserSession();
     const { safeT } = useSafeTranslation();
 
@@ -195,8 +195,9 @@
                             <Breadcrumb class="border-l pl-4 px-2">
                                 <BreadcrumbList>
                                     <template
-                                        v-for="(item, index) in breadcrumbs"
-                                        :key="item.type"
+                                        v-for="(item, index) in breadcrumb
+                                            .breadcrumbs.value"
+                                        :key="item.key"
                                     >
                                         <BreadcrumbItem>
                                             <template
@@ -228,7 +229,9 @@
                                             <BreadcrumbSeparator
                                                 v-if="
                                                     index <
-                                                    breadcrumbs.length - 1
+                                                    breadcrumb.breadcrumbs.value
+                                                        .length -
+                                                        1
                                                 "
                                             />
                                         </BreadcrumbItem>

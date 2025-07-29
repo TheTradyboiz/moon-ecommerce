@@ -76,10 +76,19 @@ declare global {
                 href?: string;
             };
 
-            type GeneratedItem =
+            type ExtractedFromRoute = {
+                label: string;
+                href: string;
+                key: string;
+                type: Exclude<GeneratedItemType, "ellipsis">;
+                parent?: Components.Breadcrumb.PageMeta["parent"];
+            };
+
+            type GeneratedItem = { key: string } & (
                 | { type: "item"; label: string }
                 | { type: "ellipsis" }
-                | { type: "link"; label: string; href: string };
+                | { type: "link"; label: string; href: string }
+            );
 
             type GeneratedItemType =
                 Components.Breadcrumb.GeneratedItem["type"];
