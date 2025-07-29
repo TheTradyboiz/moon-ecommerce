@@ -55,9 +55,17 @@ export default defineNuxtConfig({
         ],
         customRoutes: "config",
         pages: {
+            admin: {
+                "en-US": "/admin",
+                "es-ES": "/administrador",
+            },
             "admin-images": {
                 "en-US": "/admin/images",
                 "es-ES": "/administrador/imagenes",
+            },
+            "admin-collections": {
+                "en-US": "/admin/collections",
+                "es-ES": "/administrador/colecciones",
             },
             collections: {
                 "en-US": "/collections",
@@ -84,7 +92,6 @@ export default defineNuxtConfig({
                 "es-ES": "/mis-pedidos/[id]",
             },
         },
-        
     },
     shadcn: {
         prefix: "",

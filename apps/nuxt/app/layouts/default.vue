@@ -10,6 +10,7 @@
         LogIn,
         LogOut,
         Archive,
+        Briefcase,
     } from "lucide-vue-next";
     import type { User as UserType } from "nuxt-auth-utils";
 
@@ -60,6 +61,15 @@
                         label: "pages.admin.images.title",
                         tooltip: "pages.admin.images.title",
                         icon: UserCog,
+                        hidden:
+                            (user.value as UserType | null)?.role !== "admin",
+                    },
+                    {
+                        type: "link",
+                        to: "admin-collections",
+                        label: "pages.collections.title",
+                        tooltip: "pages.collections.title",
+                        icon: Briefcase,
                         hidden:
                             (user.value as UserType | null)?.role !== "admin",
                     },
