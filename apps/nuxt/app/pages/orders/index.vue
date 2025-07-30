@@ -135,8 +135,8 @@
             :items="filteredOrders"
             index="id"
             :meta="meta"
-            @load-page="loadPage"
             class="space-y-4"
+            @load-page="loadPage"
         >
             <template #empty>
                 <div

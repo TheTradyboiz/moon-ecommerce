@@ -36,6 +36,12 @@ const ROLES = {
         orders: {
             view: true,
         },
+        collections: {
+            create: true,
+            view: true,
+            update: true,
+            delete: true,
+        },
     },
 } as const satisfies ABAC.PermissionsWithRoles;
 
@@ -54,7 +60,7 @@ export function hasPermission<
 ) {
     const applicableRoles = [user.role, ...getRoleHierarchy(user.role)];
 
-    return applicableRoles.some((role) => {
+    return applicableRoles.some((role: keyof typeof ROLES) => {
         const rolePermissions = ROLES[role];
 
         if (!rolePermissions || !(model in rolePermissions)) return false;

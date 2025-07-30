@@ -13,6 +13,7 @@ declare global {
             images: Models.Image.Base;
             "user-address": Models.User.Address.Select;
             orders: Models.Order.Select;
+            collections: Models.Collection.Base;
         }>;
 
         type CheckPermissionArgs<DataType extends object> = {
