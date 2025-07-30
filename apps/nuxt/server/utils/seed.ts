@@ -264,7 +264,7 @@ async function InsertCollectionsTranslations(
                             locale: Locales.en,
                         },
                         {
-                            name: `Nombre de Colleccion ${collection.id}`,
+                            name: `Nombre de Coleccion ${collection.id}`,
                             description: `Descripcion de la Collecion ${collection.id}`,
                             longDescription:
                                 "Est laboris laboris ullamco excepteur officia id aliqua velit exercitation anim ut ea. Id officia magna ipsum proident culpa labore labore nulla eiusmod et enim elit enim proident. Id anim tempor cillum fugiat veniam esse. Duis et qui qui incididunt ex nulla occaecat nostrud id. Consequat id pariatur irure do sit mollit exercitation. Sit voluptate dolore velit cupidatat ea qui.",

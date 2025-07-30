@@ -11,8 +11,19 @@
         middleware: ["admin"],
     });
 
-    const searchValue = ref<string>("");
-    useDebounce(searchValue, 300);
+    const { locale } = useI18n();
+    const _ = ref<string>("");
+    const searchValue = useDebounce(_, 2000);
+
+    const { data } = useLazyFetch("/api/admin/collections/search", {
+        method: "get",
+        key: "admin:collection:search-value",
+        query: {
+            searchValue,
+            locale,
+        },
+        watch: [searchValue, locale],
+    });
 </script>
 
 <template>
@@ -28,6 +39,10 @@
         </ul> -->
 
         <ModelsCollectionsAdminStats class="mb-8" />
-        <ModelsCollectionsAdminSearchInput v-model="searchValue" class="mb-6" />
+        <ModelsCollectionsAdminSearchInput v-model="_" class="mb-6" />
+
+        <code>
+            {{ data?.data.length }}
+        </code>
     </div>
 </template>

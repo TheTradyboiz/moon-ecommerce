@@ -38,7 +38,7 @@ const ROLES = {
         },
         collections: {
             create: true,
-            view: true,
+            view: ({ user }) => user.role === "admin",
             update: true,
             delete: true,
         },

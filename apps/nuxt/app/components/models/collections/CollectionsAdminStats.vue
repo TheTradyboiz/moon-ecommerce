@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    const { safeT } = useSafeTranslation();
+
     const { data: stats } = useFetch("/api/admin/collections/stats", {
         method: "get",
         key: "admin:collection:stats",
@@ -27,7 +29,7 @@
         <Card v-for="stat in statsFormatted" class="gap-2">
             <CardHeader>
                 <CardTitle class="text-sm font-medium text-gray-600">{{
-                    $t(stat.title)
+                    safeT(stat.title)
                 }}</CardTitle>
             </CardHeader>
             <CardContent>

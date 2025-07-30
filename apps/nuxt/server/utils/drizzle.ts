@@ -22,4 +22,6 @@ export {
     inArray,
     lt,
     sum,
+    like,
+    ilike,
 } from "drizzle-orm";
