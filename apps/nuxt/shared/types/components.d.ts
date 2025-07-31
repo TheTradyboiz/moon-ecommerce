@@ -1,5 +1,6 @@
 import type { LucideProps } from "lucide-vue-next";
 import type { FunctionalComponent, VNode } from "vue";
+import type { RouteParamsRawGeneric } from "vue-router";
 
 declare global {
     namespace Components {
@@ -13,7 +14,7 @@ declare global {
                     hidden?: boolean;
                 } & OneOf<
                     [
-                        { to: string },
+                        { to: string; params?: RouteParamsRawGeneric },
                         { action: () => unknown },
                         { sub: GenericDropdownItem[][] },
                     ]

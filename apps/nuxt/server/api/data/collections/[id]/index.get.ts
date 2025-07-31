@@ -63,6 +63,7 @@ export default defineWrappedResponseHandler(
             data: {
                 id: rawCollection.id,
                 status: rawCollection.status,
+                updatedAt: rawCollection.updatedAt,
                 createdAt: rawCollection.createdAt,
                 activeUntil: rawCollection.activeUntil,
                 productCount: rawCollection.products.length,

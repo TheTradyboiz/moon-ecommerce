@@ -7,6 +7,7 @@
 
     interface Props {
         size?: Variants["size"];
+        variant?: Variants["variant"];
     }
 
     const variants = cva("border-2 border-blue-200 rounded-full animate-spin", {
@@ -30,6 +31,7 @@
     const attrs = useAttrs();
     const props = withDefaults(defineProps<Props>(), {
         size: "default",
+        variant: "default",
     });
 
     const classes = computed(() =>

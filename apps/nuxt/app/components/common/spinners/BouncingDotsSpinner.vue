@@ -7,6 +7,7 @@
 
     interface Props {
         size?: Variants["size"];
+        variant?: Variants["variant"];
     }
 
     const variants = cva("rounded-full animate-bounce", {
@@ -33,6 +34,7 @@
     const attrs = useAttrs();
     const props = withDefaults(defineProps<Props>(), {
         size: "default",
+        variant: "default",
     });
 
     const classes = computed(() =>
@@ -41,7 +43,13 @@
 </script>
 
 <template>
-    <div class="flex space-x-1">
+    <div
+        :class="
+            cn('flex', {
+                'space-x-1': size !== 'sm',
+            })
+        "
+    >
         <div :class="[classes, '[animation-delay:-0.3s]']" />
         <div :class="[classes, '[animation-delay:-0.15s]']" />
         <div :class="classes" />

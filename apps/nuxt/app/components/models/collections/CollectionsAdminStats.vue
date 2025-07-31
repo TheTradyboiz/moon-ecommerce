@@ -1,6 +1,4 @@
 <script setup lang="ts">
-    const { safeT } = useSafeTranslation();
-
     const { data: stats } = useFetch("/api/admin/collections/stats", {
         method: "get",
         key: "admin:collection:stats",
@@ -11,14 +9,16 @@
 
         return [
             {
-                title: "Total Colecciones",
+                title: $t("models.collections.stats.total_collections"),
                 value: stats.value.data.totalCollections,
-                message: `${stats.value.data.activeCollections} activas`,
+                message: $t("models.collections.stats.active_collections", {
+                    count: stats.value.data.activeCollections,
+                }),
             },
             {
-                title: "Total de Productos",
+                title: $t("models.collections.stats.total_products"),
                 value: stats.value.data.totalProductsCount,
-                message: "En todas las colecciones",
+                message: $t("models.collections.stats.total_products_message"),
             },
         ];
     });
@@ -29,7 +29,7 @@
         <Card v-for="stat in statsFormatted" class="gap-2">
             <CardHeader>
                 <CardTitle class="text-sm font-medium text-gray-600">{{
-                    safeT(stat.title)
+                    stat.title
                 }}</CardTitle>
             </CardHeader>
             <CardContent>

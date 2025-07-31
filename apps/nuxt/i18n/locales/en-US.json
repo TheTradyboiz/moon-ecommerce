@@ -453,6 +453,30 @@
             "index": {
                 "share": "Share",
                 "products_title": "Collection Products"
+            },
+            "stats": {
+                "total_collections": "Total Collections",
+                "active_collections": "{count} active",
+                "total_products": "Total Products",
+                "total_products_message": "In all the collections"
+            },
+            "admin": {
+                "search": {
+                    "no_collections": "No collections created",
+                    "not_found": "No collections found"
+                },
+                "actions": {
+                    "view_site": "View on Site",
+                    "edit": "Edit",
+                    "delete": "Delete",
+                    "title": "Actions"
+                },
+                "headers": {
+                    "name": "Name",
+                    "status": "Status",
+                    "products": "Products",
+                    "updated": "Updated"
+                }
             }
         }
     },

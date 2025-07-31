@@ -67,7 +67,7 @@
 </script>
 
 <template>
-    <div v-if="collection?.data">
+    <div>
         <Head>
             <Title v-if="localizedData">{{ localizedData.name }}</Title>
         </Head>

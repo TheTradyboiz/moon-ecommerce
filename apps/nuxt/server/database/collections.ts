@@ -26,6 +26,10 @@ export const collections = pgTable("collections", {
     createdAt: timestamp("created_at", { withTimezone: true })
         .defaultNow()
         .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+        .defaultNow()
+        .$onUpdateFn(() => new Date())
+        .notNull(),
     activeUntil: timestamp("active_until", { withTimezone: true }),
 });
 

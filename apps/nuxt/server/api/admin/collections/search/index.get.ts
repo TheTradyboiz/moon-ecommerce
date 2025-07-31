@@ -5,7 +5,7 @@ import type { User } from "nuxt-auth-utils";
 type SuccessCode = "collections-sent";
 
 interface Schema {
-    data: Models.Collection.Base[];
+    data: Prettify<Models.Collection.Base & { productCount: number }>[];
 }
 
 const QuerySchema = z.object({
@@ -26,81 +26,84 @@ export default defineWrappedResponseHandler(
 
         const { searchValue, locale } = QuerySchema.parse(getQuery(event));
 
-        const likeQuery = `%${searchValue}%`;
         const maybeId = isNaN(Number(searchValue)) ? -1 : Number(searchValue);
-
-        if (!searchValue) {
-            const collections = pipe(
-                await useDrizzle().query.collections.findMany({
-                    with: {
-                        translations: true,
-                        ratings: { columns: { value: true } },
-                    },
-                }),
-                (items) =>
-                    items.map<Models.Collection.Base>((collection) => ({
-                        ...collection,
-                        ratings: {
-                            average: calculateAverage(
-                                collection.ratings.map(
-                                    (rating) => rating.value,
-                                ),
-                                1,
-                                0,
-                            ),
-                            count: collection.ratings.length,
-                        },
-                    })),
-            );
-
-            return {
-                code: "collections-sent",
-                data: collections,
-            };
-        }
 
         const collections = pipe(
             await useDrizzle().query.collections.findMany({
                 with: {
-                    translations: {
-                        where: and(
-                            eq(tables.collectionsTranslations.locale, locale),
-                            or(
-                                ilike(
-                                    tables.collectionsTranslations.name,
-                                    likeQuery,
-                                ),
-                                ilike(
-                                    tables.collectionsTranslations.description,
-                                    likeQuery,
-                                ),
-                                ilike(
-                                    tables.collectionsTranslations
-                                        .longDescription,
-                                    likeQuery,
-                                ),
-                            ),
-                        ),
-                    },
+                    translations: true,
                     ratings: { columns: { value: true } },
+                    products: true,
                 },
-                where: or(
-                    eq(tables.collections.id, maybeId),
-                    ilike(sql`${tables.collections.status}::text`, likeQuery),
-                ),
             }),
             (items) =>
-                items.map<Models.Collection.Base>((collection) => ({
-                    ...collection,
-                    ratings: {
-                        average: calculateAverage(
-                            collection.ratings.map((rating) => rating.value),
-                            1,
-                            0,
-                        ),
-                        count: collection.ratings.length,
-                    },
-                })),
+                items
+                    .map<ArrayType<Schema["data"]> | undefined>(
+                        (collection) => {
+                            if (!searchValue)
+                                return {
+                                    id: collection.id,
+                                    activeUntil: collection.activeUntil,
+                                    createdAt: collection.createdAt,
+                                    updatedAt: collection.updatedAt,
+                                    productCount: collection.products.length,
+                                    status: collection.status,
+                                    translations: collection.translations,
+                                    ratings: {
+                                        average: calculateAverage(
+                                            collection.ratings.map(
+                                                (rating) => rating.value,
+                                            ),
+                                            1,
+                                            0,
+                                        ),
+                                        count: collection.ratings.length,
+                                    },
+                                };
+
+                            const match = collection.translations.find(
+                                (t) =>
+                                    (t.name
+                                        .toLowerCase()
+                                        .includes(searchValue.toLowerCase()) ||
+                                        t.description
+                                            ?.toLowerCase()
+                                            .includes(
+                                                searchValue.toLowerCase(),
+                                            ) ||
+                                        t.longDescription
+                                            ?.toLowerCase()
+                                            .includes(
+                                                searchValue.toLowerCase(),
+                                            )) &&
+                                    t.locale === locale,
+                            );
+
+                            if (!match && collection.id !== maybeId)
+                                return undefined;
+
+                            return {
+                                id: collection.id,
+                                activeUntil: collection.activeUntil,
+                                createdAt: collection.createdAt,
+                                updatedAt: collection.updatedAt,
+                                productCount: collection.products.length,
+                                status: collection.status,
+                                translations: collection.translations,
+                                ratings: {
+                                    average: calculateAverage(
+                                        collection.ratings.map(
+                                            (rating) => rating.value,
+                                        ),
+                                        1,
+                                        0,
+                                    ),
+                                    count: collection.ratings.length,
+                                },
+                            };
+                        },
+                    )
+                    .filter((item) => item !== undefined),
         );
 
         return {

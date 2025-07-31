@@ -23,6 +23,7 @@ export default defineWrappedResponseHandler(
             .map((collection) => ({
                 id: collection.id,
                 status: collection.status,
+                updatedAt: collection.updatedAt,
                 createdAt: collection.createdAt,
                 activeUntil: collection.activeUntil,
                 productCount: collection.products.length,

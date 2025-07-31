@@ -455,6 +455,30 @@
             "index": {
                 "share": "Compartir",
                 "products_title": "Productos de la Collecion"
+            },
+            "stats": {
+                "total_collections": "Total de Colecciones",
+                "active_collections": "{count} activas",
+                "total_products": "Total de Productos",
+                "total_products_message": "En todas las colecciones"
+            },
+            "admin": {
+                "search": {
+                    "no_collections": "No hay colecciones creadas",
+                    "not_found": "No se encontraron colecciones"
+                },
+                "actions": {
+                    "view_site": "Ver en el Sitio",
+                    "edit": "Editar",
+                    "delete": "Eliminar",
+                    "title": "Acciones"
+                },
+                "headers": {
+                    "name": "Nombre",
+                    "status": "Estado",
+                    "products": "Productos",
+                    "updated": "Actualizada"
+                }
             }
         }
     },
