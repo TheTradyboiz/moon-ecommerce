@@ -174,7 +174,7 @@ declare global {
                         imageCount: number;
                         favorite: boolean;
                     },
-                    { fullPrice: currency; discount: currency }
+                    { discount: number }
                 >
             >;
         }

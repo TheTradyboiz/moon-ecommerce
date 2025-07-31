@@ -12,8 +12,10 @@
         "es-ES": { id },
     });
 
-    const { localizedData, parsedProducts, productMeta, loadPage } =
-        useCollection(id, 12);
+    const { localizedData, products, productMeta, loadPage } = useCollection(
+        id,
+        12,
+    );
 
     const breadcrumbs = useBreadcrumb();
     const injection = useInjectionKeys();
@@ -99,9 +101,8 @@
                     </h2>
                 </div>
 
-                <!-- TODO refactor: could use a single reference (using just products, instead of parsedProducts) see /orders/index.vue -->
                 <PaginationRoot
-                    :items="parsedProducts"
+                    :items="products"
                     index="id"
                     :meta="{
                         pageSize: productMeta?.pageSize,

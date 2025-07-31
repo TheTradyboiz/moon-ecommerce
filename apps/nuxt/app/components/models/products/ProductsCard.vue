@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import currency from "currency.js";
     import { ShoppingBag } from "lucide-vue-next";
 
     interface Props {
@@ -34,6 +35,17 @@
             .filter((category) => category !== undefined),
     );
 
+    const discountPrice = computed(() => {
+        return useCurrency(
+            currency(product.fullPrice).multiply(1 - product.discount).value,
+            product.currency,
+        );
+    });
+
+    const normalPrice = computed(() => {
+        return useCurrency(currency(product.fullPrice).value, product.currency);
+    });
+
     function openAddToCardModal() {
         nextTick(() => {
             modal.loadComponent({
@@ -65,10 +77,10 @@
             />
 
             <Badge
-                v-if="product.discount.value !== 0"
+                v-if="product.discount !== 0"
                 variant="destructive"
                 class="absolute bottom-2 left-2"
-                >- {{ product.discount.multiply(100).value.toFixed(0) }}%</Badge
+                >- {{ (product.discount * 100).toFixed(0) }}%</Badge
             >
 
             <ModelsProductsFavoriteButton
@@ -143,24 +155,20 @@
 
             <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                    <template v-if="product.discount.value !== 0">
+                    <template v-if="product.discount !== 0">
                         <span
                             class="font-bold text-lg group-hover:text-purple-600 transition-colors"
                         >
-                            {{
-                                product.fullPrice
-                                    .multiply(1 - product.discount.value)
-                                    .format()
-                            }}
+                            {{ discountPrice.format() }}
                         </span>
                         <span class="text-sm text-gray-500 line-through">
-                            {{ product.fullPrice.format() }}
+                            {{ normalPrice.format() }}
                         </span>
                     </template>
 
                     <template v-else>
                         <span class="font-semibold text-lg">
-                            {{ product.fullPrice.format() }}
+                            {{ normalPrice.format() }}
                         </span>
                     </template>
 

@@ -24,7 +24,7 @@
                     class="group cursor-pointer border-0 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden relative h-64 basis-64 grow"
                 >
                     <div
-                        class="absolute inset-0 bg-gradient-to-$t z-0"
+                        class="absolute inset-0 bg-gradient-to-t z-0"
                         :class="getGradient(index)"
                     />
 
