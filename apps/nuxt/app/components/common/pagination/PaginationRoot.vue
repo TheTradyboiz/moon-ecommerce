@@ -44,8 +44,7 @@
     const contentHeigth = ref<number | null>(null);
     const scrollPosition = ref(0);
 
-    const pageSize = computed(() => toValue(props.meta.pageSize));
-    const totalPages = computed(() => toValue(props.meta.totalPages));
+    const { pageSize, totalPages } = useReactiveProps(props.meta);
 
     const itemsToRender = computed(() => {
         if (!props.items?.length) return;

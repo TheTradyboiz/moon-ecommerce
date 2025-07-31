@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import currency from "currency.js";
     import { ShoppingBag } from "lucide-vue-next";
+    import currency from "currency.js";
 
     interface Props {
         product: Models.Product.CardProduct;

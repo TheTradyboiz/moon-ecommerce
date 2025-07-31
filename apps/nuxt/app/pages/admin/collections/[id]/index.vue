@@ -10,18 +10,26 @@
 
     const route = useRoute();
 
+    const { localizedData } = useCollection(id.value, 12);
+
     onMounted(() => {
-        breadcrumb.afterInit(() => [
-            {
-                type: "item",
-                label: "Collection",
-                href: route.path,
-                key: "collection:collection",
-                parent: {
-                    type: "link",
-                },
+        whenever(
+            localizedData,
+            () => {
+                breadcrumb.afterInit(() => [
+                    {
+                        type: "item",
+                        label: localizedData.value?.name || "",
+                        href: route.path,
+                        key: "collection:collection",
+                        parent: {
+                            type: "link",
+                        },
+                    },
+                ]);
             },
-        ]);
+            { immediate: true, once: true, flush: "post" },
+        );
 
         $fetch("/api/data/collections/exists", {
             method: "GET",
@@ -43,4 +51,12 @@
     });
 </script>
 
-<template><div>Hola limdo</div></template>
+<template>
+    <div>
+        <Head>
+            <Title v-if="localizedData">{{ localizedData.name }}</Title>
+        </Head>
+
+        Hola limdo
+    </div>
+</template>

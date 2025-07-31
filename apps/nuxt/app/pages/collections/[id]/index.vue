@@ -12,15 +12,17 @@
         "es-ES": { id },
     });
 
-    const { localizedData, products, productMeta, loadPage } = useCollection(
-        id,
-        12,
-    );
+    const {
+        collection,
+        localizedData,
+        products,
+        productMeta,
+        loadPage,
+        mainImage,
+        allImages,
+    } = useCollection(id, 12);
 
     const breadcrumbs = useBreadcrumb();
-    const injection = useInjectionKeys();
-
-    injection.put("collection:id", id);
 
     function handleShare() {
         navigator.clipboard
@@ -74,7 +76,12 @@
             <Title v-if="localizedData">{{ localizedData.name }}</Title>
         </Head>
 
-        <ModelsCollectionsDetailHero />
+        <ModelsCollectionsDetailHero
+            :main-image="mainImage"
+            :all-images="allImages ?? []"
+            :translations="localizedData"
+            :product-count="collection?.data.productCount ?? 0"
+        />
 
         <section class="py-8 border-y">
             <div class="container px-4">
@@ -103,6 +110,7 @@
 
                 <PaginationRoot
                     :items="products"
+                    :delay-on-mount="200"
                     index="id"
                     :meta="{
                         pageSize: productMeta?.pageSize,

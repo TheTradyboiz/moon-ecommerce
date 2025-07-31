@@ -11,7 +11,7 @@
     }
 
     const props = defineProps<Props>();
-    const selected = computed(() => toValue(props.selectedAddress));
+    const { selectedAddress } = useReactiveProps(props);
 
     const store = usePlaceOrderStore();
     const { addressId } = storeToRefs(store);
@@ -32,15 +32,17 @@
                 </div>
 
                 <div class="flex items-center space-x-2 mb-1">
-                    <span class="font-medium">{{ selected.firstName }}</span>
-                    <template v-if="selected.isDefault">
+                    <span class="font-medium">{{
+                        selectedAddress.firstName
+                    }}</span>
+                    <template v-if="selectedAddress.isDefault">
                         <Badge variant="secondary" class="text-xs">
                             Por Defecto
                         </Badge>
                     </template>
                 </div>
 
-                <ModelsUsersAddressDetails :address="selected" />
+                <ModelsUsersAddressDetails :address="selectedAddress" />
             </div>
 
             <Button

@@ -12,13 +12,13 @@
     const { locale } = useI18n();
     const props = defineProps<Props>();
 
-    const searchValue = computed(() => toValue(props.searchValue));
+    const { searchValue, collections } = useReactiveProps(props);
+
     const emptyMessage = computed<string>(() => {
         if (!searchValue.value) return "No hay colecciones creadas";
         return "No se encontraron colecciones";
     });
 
-    const collections = computed(() => toValue(props.collections));
     const localizedData = computed(() => {
         if (!collections.value) return;
 

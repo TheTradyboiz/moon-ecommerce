@@ -5,7 +5,7 @@
 
     const props = defineProps<Props>();
 
-    const imageList = computed(() => toValue(props.images));
+    const { images: imageList } = useReactiveProps(props);
 
     const selectedImage = useState<{
         image: Models.Image.Base | undefined;
