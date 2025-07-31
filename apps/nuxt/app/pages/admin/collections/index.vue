@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { Plus, Upload } from "lucide-vue-next";
-    import type { AsyncDataRequestStatus } from "#app";
 
     definePageMeta({
         title: "pages.collections.title",
@@ -15,6 +14,9 @@
     });
 
     const { locale } = useI18n();
+    const { on } = useRouteError();
+    const { safeT } = useSafeTranslation();
+
     const _ = ref<string>("");
     const searchValue = useDebounce(_, 2000);
 
@@ -44,6 +46,20 @@
     const showLoader = computed(
         () => _.value !== searchValue.value || status.value === "pending",
     );
+
+    onMounted(() => {
+        on("object_not_found", ({ title, description }) => {
+            toast.error(
+                safeT(title, $t("server.errors.object_not_found.title")),
+                {
+                    description: safeT(
+                        description,
+                        $t("server.errors.object_not_found.description"),
+                    ),
+                },
+            );
+        });
+    });
 </script>
 
 <template>

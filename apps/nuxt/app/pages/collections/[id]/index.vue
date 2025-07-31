@@ -12,7 +12,7 @@
         "es-ES": { id },
     });
 
-    const { collection, localizedData, parsedProducts, productMeta, loadPage } =
+    const { localizedData, parsedProducts, productMeta, loadPage } =
         useCollection(id, 12);
 
     const breadcrumbs = useBreadcrumb();
@@ -56,7 +56,7 @@
                     $localeRoute({
                         path: "/",
                         query: {
-                            error: "unauthorized" satisfies ServerResponse.ErrorType,
+                            error: "object_not_found" satisfies ServerResponse.ErrorType,
                         },
                     }),
                 );

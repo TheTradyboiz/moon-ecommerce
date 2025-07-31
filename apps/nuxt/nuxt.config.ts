@@ -7,6 +7,14 @@ export default defineNuxtConfig({
     css: ["~/assets/css/tailwind.css"],
     vite: {
         plugins: [tailwindcss()],
+        server: {
+            fs: {
+                strict: true,
+            },
+        },
+        build: {
+            sourcemap: false,
+        },
     },
     components: [
         { path: "~/components" },
@@ -66,6 +74,10 @@ export default defineNuxtConfig({
             "admin-collections": {
                 "en-US": "/admin/collections",
                 "es-ES": "/administrador/colecciones",
+            },
+            "admin-collections-id": {
+                "en-US": "/admin/collections/[id]",
+                "es-ES": "/administrador/colecciones/[id]",
             },
             collections: {
                 "en-US": "/collections",

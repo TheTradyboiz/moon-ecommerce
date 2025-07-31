@@ -8,16 +8,9 @@
         middleware: ["dev-only"],
     });
 
-    const { data } = useFetch("/api/data/orders", {
-        method: "get",
-        key: "get:orders",
-    });
+    const { locales } = useI18n();
 </script>
 
 <template>
-    <code>
-        <pre>
-            {{ data }}
-        </pre>
-    </code>
+    <div>{{ locales }}</div>
 </template>
