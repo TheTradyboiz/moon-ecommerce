@@ -1,15 +1,12 @@
 <script setup lang="ts">
     import { Share2 } from "lucide-vue-next";
-    import { z } from "zod";
 
     const { $localeRoute } = useNuxtApp();
-
-    const route = useRoute();
-    const id = z.coerce.number().parse(route.params.id?.toString());
+    const id = useRouteParams("id", -1, { transform: Number });
 
     useSetI18nParams()({
-        "en-US": { id },
-        "es-ES": { id },
+        "en-US": { id: id.value },
+        "es-ES": { id: id.value },
     });
 
     const {
@@ -22,6 +19,7 @@
         allImages,
     } = useCollection(id, 12);
 
+    const route = useRoute();
     const breadcrumbs = useBreadcrumb();
 
     function handleShare() {

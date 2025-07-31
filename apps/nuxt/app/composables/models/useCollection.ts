@@ -1,8 +1,9 @@
 export default function (
-    id: Models.Collection.Base["id"],
+    id: MaybeRefOrGetter<Models.Collection.Base["id"]>,
     pageSize: number = 10,
 ) {
     const key = `collection:${id}:${pageSize}`;
+    const collectionId = computed(() => toValue(id));
 
     const { locale } = useI18n();
 
@@ -15,10 +16,13 @@ export default function (
         () => [],
     );
 
-    const { data: collection } = useFetch(`/api/data/collections/${id}`, {
-        method: "get",
-        key,
-    });
+    const { data: collection } = useFetch(
+        `/api/data/collections/${collectionId.value}`,
+        {
+            method: "get",
+            key,
+        },
+    );
 
     const localizedData = computed(() => {
         if (!collection.value) return;

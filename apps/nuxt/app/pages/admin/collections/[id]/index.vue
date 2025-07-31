@@ -1,7 +1,6 @@
 <script setup lang="ts">
     const { $localeRoute } = useNuxtApp();
     const id = useRouteParams("id", -1, { transform: Number });
-    const breadcrumb = useBreadcrumb();
 
     useSetI18nParams()({
         "en-US": { id: id.value },
@@ -9,8 +8,9 @@
     });
 
     const route = useRoute();
+    const breadcrumb = useBreadcrumb();
 
-    const { localizedData } = useCollection(id.value, 12);
+    const { localizedData } = useCollection(id, 12);
 
     onMounted(() => {
         whenever(
