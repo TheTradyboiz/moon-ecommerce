@@ -9,6 +9,12 @@ project:
     maintainers: ["MauroGonzalez51"]
 
 tasks:
+    nuxi:
+        command: npx nuxi
+        toolchain: node
+        options:
+            cache: false
+
     dev:
         command: npx nuxi dev
         toolchain: node
@@ -20,29 +26,18 @@ tasks:
         options:
             cache: false
 
-    nuxi:
-        command: npx nuxi
+    shadcn:
+        command: npx shadcn-vue@latest
         toolchain: node
         options:
             cache: false
 
-    drizzle-push:
-        command: npx drizzle-kit push
+    drizzle-kit:
+        command: npx drizzle-kit
         toolchain: node
         options:
             cache: false
 
-    drizzle-studio:
-        command: npx drizzle-kit studio
+    pnpm:
+        command: pnpm
         toolchain: node
-        local: true
-
-    yarn:
-        command: yarn
-        toolchain: node
-
-    shadcn-add:
-        command: npx shadcn-vue@latest add
-        toolchain: node
-        options:
-            cache: false
