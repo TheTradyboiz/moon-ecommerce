@@ -9,7 +9,7 @@ interface Schema {
     >[];
 }
 
-export default defineWrappedResponseHandler(
+export default defineWrappedCachedResponseHandler(
     async (): ServerResponse.Async<SuccessCode, Schema> => {
         const collections = await Collections.getAll();
 
@@ -70,5 +70,11 @@ export default defineWrappedResponseHandler(
             code: "collections-sent",
             data,
         };
+    },
+    {
+        maxAge: 300,
+        staleMaxAge: 86400,
+        swr: true,
+        getKey: () => "get:colletions",
     },
 );

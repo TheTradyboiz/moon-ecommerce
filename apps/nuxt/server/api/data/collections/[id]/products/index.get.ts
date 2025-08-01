@@ -24,7 +24,7 @@ const QuerySchema = z.object({
     pageSize: z.coerce.number().optional().default(10),
 });
 
-export default defineWrappedResponseHandler(
+export default defineWrappedCachedResponseHandler(
     async (event): ServerResponse.Async<SuccesscCode, Schema> => {
         const session = await Users.getSession(event, {
             throwIfNotExists: false,
@@ -196,5 +196,16 @@ export default defineWrappedResponseHandler(
             },
             data,
         };
+    },
+    {
+        maxAge: 300,
+        staleMaxAge: 86400,
+        swr: true,
+        getKey(event) {
+            const { id } = getRouterParams(event);
+            const { page, pageSize } = getQuery(event);
+
+            return `get:collections:id:${id}:products:${page}::${pageSize}`;
+        },
     },
 );

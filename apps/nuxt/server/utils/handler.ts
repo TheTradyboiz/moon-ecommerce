@@ -1,6 +1,7 @@
+import { z } from "zod";
 import { H3Error } from "h3";
 import type { EventHandler, EventHandlerRequest } from "h3";
-import { z } from "zod";
+import type { CachedEventHandlerOptions } from "nitropack";
 
 export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
     handler: EventHandler<T, D>,
@@ -25,4 +26,30 @@ export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
             });
         }
     });
+}
+
+export function defineWrappedCachedResponseHandler<
+    T extends EventHandlerRequest,
+    D,
+>(handler: EventHandler<T, D>, options?: CachedEventHandlerOptions) {
+    return defineCachedEventHandler<T>(async (event) => {
+        try {
+            const response = await handler(event);
+
+            return response;
+        } catch (error) {
+            if (error instanceof z.ZodError)
+                throw createError({
+                    statusCode: 400,
+                    statusMessage: "invalid_data",
+                });
+
+            if (error instanceof H3Error) throw createError(error);
+
+            throw createError({
+                statusCode: 500,
+                statusMessage: "error: internal server error",
+            });
+        }
+    }, options);
 }

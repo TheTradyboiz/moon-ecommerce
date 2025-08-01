@@ -22,7 +22,7 @@ const Parameters = z.object({
     id: z.coerce.number(),
 });
 
-export default defineWrappedResponseHandler(
+export default defineWrappedCachedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode, Schema> => {
         const session = await Users.getSession(event);
         const user = await Users.get({ id: (session.user as User).id });
@@ -149,5 +149,14 @@ export default defineWrappedResponseHandler(
                 annotations: orderAnnotations,
             },
         };
+    },
+    {
+        maxAge: 300,
+        staleMaxAge: 86400,
+        swr: true,
+        getKey(event) {
+            const { id } = getRouterParams(event);
+            return `get:orders:id:${id}`;
+        },
     },
 );
