@@ -38,6 +38,7 @@ export default defineWrappedCachedResponseHandler(
                             (translation) => ({
                                 name: translation.name,
                                 description: translation.description,
+                                longDescription: translation.longDescription,
                                 locale: translation.locale,
                             }),
                         );

@@ -70,6 +70,7 @@ export default defineWrappedCachedResponseHandler(
                 translations: rawCollection.translations.map((translation) => ({
                     name: translation.name,
                     description: translation.description,
+                    longDescription: translation.longDescription,
                     locale: translation.locale,
                 })),
                 mainImage: validBanners.find((banner) => banner.isPrimary),
