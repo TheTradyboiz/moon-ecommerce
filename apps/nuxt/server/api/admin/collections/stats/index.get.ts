@@ -1,4 +1,4 @@
-import { User } from "nuxt-auth-utils";
+import type { User } from "nuxt-auth-utils";
 
 type SuccessCode = "stats-sent";
 

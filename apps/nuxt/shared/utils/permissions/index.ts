@@ -77,7 +77,10 @@ export function hasPermission<
 
         if (typeof actionPermission === "boolean") return actionPermission;
 
-        return (actionPermission as Function)({ data, user });
+        if (typeof actionPermission === "function")
+            return actionPermission({ user, data });
+
+        return false;
     });
 }
 

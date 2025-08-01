@@ -26,7 +26,11 @@
 
 <template>
     <div class="grid md:grid-cols-2 gap-6">
-        <Card v-for="stat in statsFormatted" class="gap-2">
+        <Card
+            v-for="(stat, index) in statsFormatted"
+            :key="index"
+            class="gap-2"
+        >
             <CardHeader>
                 <CardTitle class="text-sm font-medium text-gray-600">{{
                     stat.title

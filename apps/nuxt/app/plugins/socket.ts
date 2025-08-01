@@ -27,7 +27,10 @@ export default defineNuxtPlugin({
                         socket.data.value,
                     ) as Socket.toClient;
 
-                    if (parsedMessage.event === targetEvent)
+                    if (
+                        parsedMessage.event === targetEvent &&
+                        "data" in parsedMessage
+                    )
                         cb(parsedMessage.data);
                 },
                 { immediate: true },

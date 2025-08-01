@@ -1,15 +1,17 @@
-export default function (
-    id: MaybeRefOrGetter<Models.Collection.Base["id"]>,
-    pageSize: number = 10,
-) {
-    const key = `collection:${id}:${pageSize}`;
+export default function (id: MaybeRefOrGetter<Models.Collection.Base["id"]>) {
+    const key = `collection:${id}:${CONSTANTS.COMPONENTS.PRODUCTS.PAGINATION.PAGE_SIZE}`;
     const collectionId = computed(() => toValue(id));
 
     const { locale } = useI18n();
 
-    const productMeta = useState<Models.PaginationMeta | null>(
+    const productMeta = useState<Models.PaginationMeta>(
         `${key}:product:meta`,
-        () => null,
+        () => ({
+            page: 1,
+            pageSize: CONSTANTS.COMPONENTS.PRODUCTS.PAGINATION.PAGE_SIZE,
+            total: 0,
+            totalPages: 0,
+        }),
     );
     const products = useState<Models.Product.CardProduct[]>(
         `${key}:products`,
@@ -75,47 +77,38 @@ export default function (
     });
 
     function loadPage(page: number) {
-        $fetch(`/api/data/collections/${id}/products`, {
-            query: { page, pageSize },
+        $fetch(`/api/data/collections/${collectionId.value}/products`, {
+            query: {
+                page,
+                pageSize: CONSTANTS.COMPONENTS.PRODUCTS.PAGINATION.PAGE_SIZE,
+            },
         })
             .then((response) => {
                 if (response.code !== "products-sent") return;
 
-                const allProducts = [
-                    ...products.value,
-                    ...response.data.map((product) => {
-                        return {
-                            ...product,
-                            discount: Number(product.discount),
-                            updatedAt: new Date(product.updatedAt),
-                            createdAt: new Date(product.createdAt),
-                            categories: product.categories.map((category) => ({
-                                ...category,
-                                createdAt: new Date(category.createdAt),
-                            })),
-                            translations: product.translations.map(
-                                (translation) => ({
-                                    ...translation,
-                                    specs: translation.specs as Models.Product.Specs.Union[],
-                                }),
-                            ),
-                            mainImage: {
-                                ...product.mainImage,
-                                createdAt: new Date(
-                                    product.mainImage.createdAt,
-                                ),
-                            },
-                        } satisfies Models.Product.CardProduct;
-                    }),
-                ];
+                products.value = response.data.map((product) => {
+                    return {
+                        ...product,
+                        discount: Number(product.discount),
+                        updatedAt: new Date(product.updatedAt),
+                        createdAt: new Date(product.createdAt),
+                        categories: product.categories.map((category) => ({
+                            ...category,
+                            createdAt: new Date(category.createdAt),
+                        })),
+                        translations: product.translations.map(
+                            (translation) => ({
+                                ...translation,
+                                specs: translation.specs as Models.Product.Specs.Union[],
+                            }),
+                        ),
+                        mainImage: {
+                            ...product.mainImage,
+                            createdAt: new Date(product.mainImage.createdAt),
+                        },
+                    } satisfies Models.Product.CardProduct;
+                });
 
-                const uniqueProducts = Array.from(
-                    new Map(
-                        allProducts.map((product) => [product.id, product]),
-                    ).values(),
-                );
-
-                products.value = uniqueProducts;
                 productMeta.value = response.meta;
             })
             .catch((error) => console.error(error));

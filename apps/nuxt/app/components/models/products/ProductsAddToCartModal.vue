@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    import currency from "currency.js";
+
     interface Props {
         product: Models.Product.CardProduct;
     }
@@ -8,9 +10,12 @@
 
     const quantity = ref<number>(1);
     const total = computed(() => {
-        return product.fullPrice
-            .multiply(1 - product.discount.value)
-            .multiply(quantity.value);
+        return useCurrency(
+            currency(product.fullPrice)
+                .multiply(1 - product.discount)
+                .multiply(quantity.value).value,
+            product.currency,
+        );
     });
 </script>
 

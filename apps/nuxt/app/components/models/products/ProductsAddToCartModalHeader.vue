@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    import currency from "currency.js";
+
     interface Props {
         product: Models.Product.CardProduct;
     }
@@ -14,6 +16,17 @@
         if (!translation) return;
 
         return translation;
+    });
+
+    const discountPrice = computed(() => {
+        return useCurrency(
+            currency(product.fullPrice).multiply(1 - product.discount).value,
+            product.currency,
+        );
+    });
+
+    const normalPrice = computed(() => {
+        return useCurrency(currency(product.fullPrice).value, product.currency);
     });
 </script>
 
@@ -34,28 +47,24 @@
                 :count="product.ratings.count"
             />
             <div class="flex items-center space-x-2">
-                <template v-if="product.discount.value !== 0">
+                <template v-if="product.discount !== 0">
                     <span class="font-bold text-2xl text-purple-600">
-                        {{
-                            product.fullPrice
-                                .multiply(1 - product.discount.value)
-                                .format()
-                        }}
+                        {{ discountPrice.format() }}
                     </span>
                     <span class="text-lg text-gray-500 line-through">
-                        {{ product.fullPrice.format() }}
+                        {{ normalPrice.format() }}
                     </span>
 
                     <Badge class="text-white bg-red-500">
                         -
-                        {{ product.discount.multiply(100).value.toFixed(0) }}
+                        {{ (product.discount * 100).toFixed(0) }}
                         %
                     </Badge>
                 </template>
 
                 <template v-else>
                     <span class="font-semibold text-lg">
-                        {{ product.fullPrice.format() }}
+                        {{ normalPrice.format() }}
                     </span>
                 </template>
 

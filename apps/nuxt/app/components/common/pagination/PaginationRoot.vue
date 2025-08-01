@@ -2,17 +2,11 @@
     interface Props {
         items: T[] | undefined;
         index: keyof T;
-
-        meta: {
-            pageSize: MaybeRefOrGetter<number | undefined>;
-            totalPages: MaybeRefOrGetter<number | undefined>;
-        };
-
+        pageSize: MaybeRefOrGetter<number>;
+        totalPages: MaybeRefOrGetter<number>;
         onLoadPage: (page: number) => Promise<void> | void;
-
         url?: boolean;
         queryParam?: string;
-
         delayOnMount?: number;
     }
 
@@ -23,6 +17,7 @@
         queryParam: "page",
         delayOnMount: 2000,
     });
+
     const emit = defineEmits<{
         "load-page": [page: number];
     }>();
@@ -31,9 +26,9 @@
         inheritAttrs: false,
     });
 
+    const { pageSize, totalPages } = useReactiveProps(props);
+
     const contentContainer = useTemplateRef("content:container");
-    const route = useRoute();
-    const router = useRouter();
 
     const currentPage = useRouteQuery("page", 1, {
         transform: Number,
@@ -44,18 +39,6 @@
     const contentHeigth = ref<number | null>(null);
     const scrollPosition = ref(0);
 
-    const { pageSize, totalPages } = useReactiveProps(props.meta);
-
-    const itemsToRender = computed(() => {
-        if (!props.items?.length) return;
-
-        return props.items.slice(
-            (currentPage.value - 1) * (pageSize.value || 10),
-            (currentPage.value - 1) * (pageSize.value || 10) +
-                (pageSize.value || 10),
-        );
-    });
-
     const hasNext = computed(() => {
         if (!totalPages.value) return false;
         return currentPage.value < totalPages.value;
@@ -65,6 +48,10 @@
 
     const isEmpty = computed(
         () => !loading.value && (!props.items || props.items.length === 0),
+    );
+
+    const shouldPaginate = computed(
+        () => !!totalPages.value && totalPages.value > 1,
     );
 
     const paginationItems = computed<PaginationItem[]>(() => {
@@ -190,20 +177,28 @@
             ref="content:container"
             class="relative transition-all duration-300 w-full h-full"
         >
-            <div
-                v-if="loading"
-                class="w-full h-full flex items-center justify-center"
-            >
-                <BarsSpinner />
+            <div v-if="loading">
+                <slot
+                    name="skeleton"
+                    v-bind="{ pageSize: pageSize || 10, $attrs }"
+                >
+                    <slot name="loading">
+                        <div
+                            class="w-full h-full flex items-center justify-center"
+                        >
+                            <BarsSpinner />
+                        </div>
+                    </slot>
+                </slot>
             </div>
 
             <div v-if="!loading && isEmpty" class="w-full h-full">
                 <slot name="empty" />
             </div>
 
-            <div v-if="itemsToRender" v-bind="$attrs" class="w-full">
+            <div v-if="props.items" v-bind="$attrs" class="w-full">
                 <template
-                    v-for="(item, __index) in itemsToRender"
+                    v-for="(item, __index) in props.items"
                     :key="item[index]"
                 >
                     <slot
@@ -215,7 +210,7 @@
         </div>
 
         <Pagination
-            v-if="totalPages && totalPages > 1"
+            v-if="shouldPaginate"
             :items-per-page="pageSize || 10"
             class="mt-6"
         >

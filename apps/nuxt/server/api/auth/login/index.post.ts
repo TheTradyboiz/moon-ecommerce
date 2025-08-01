@@ -1,5 +1,5 @@
-import type { UserSession } from "nuxt-auth-utils";
 import { z } from "zod";
+import type { UserSession } from "nuxt-auth-utils";
 
 type SuccessCode = "user-logged";
 

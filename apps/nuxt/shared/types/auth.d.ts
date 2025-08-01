@@ -1,4 +1,4 @@
-import type { InferEnum, InferSelectModel } from "drizzle-orm";
+import type { InferSelectModel } from "drizzle-orm";
 import "nuxt-auth-utils";
 
 declare module "nuxt-auth-utils" {

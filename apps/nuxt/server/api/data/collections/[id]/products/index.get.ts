@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { pipe } from "effect";
-import { User } from "nuxt-auth-utils";
+import type { User } from "nuxt-auth-utils";
 
 type SuccesscCode = "products-sent";
 

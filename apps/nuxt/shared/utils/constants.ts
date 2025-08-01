@@ -9,6 +9,11 @@ export const CONSTANTS = {
         PAGINATION: {
             MAX_ITEMS: 7,
         },
+        PRODUCTS: {
+            PAGINATION: {
+                PAGE_SIZE: 12,
+            },
+        },
     },
     COMPOSABLES: {
         USE_MODAL: {

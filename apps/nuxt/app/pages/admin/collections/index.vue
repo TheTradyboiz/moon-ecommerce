@@ -66,9 +66,9 @@
     <div class="container mx-auto px-4 h-full flex flex-col">
         <LazyModelsCollectionsAdminStats hydrate-never class="mb-8" />
         <LazyModelsCollectionsAdminSearchInput
+            v-model="_"
             hydrate-on-interaction
             :show-loader="showLoader"
-            v-model="_"
             class="mb-6"
         />
 

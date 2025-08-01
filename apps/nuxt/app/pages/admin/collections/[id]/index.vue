@@ -10,7 +10,7 @@
     const route = useRoute();
     const breadcrumb = useBreadcrumb();
 
-    const { localizedData } = useCollection(id, 12);
+    const { localizedData } = useCollection(id);
 
     onMounted(() => {
         whenever(

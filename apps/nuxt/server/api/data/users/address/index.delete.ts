@@ -1,5 +1,5 @@
-import { User } from "nuxt-auth-utils";
-import z from "zod";
+import { z } from "zod";
+import type { User } from "nuxt-auth-utils";
 
 type SuccessCode = "address-deleted";
 

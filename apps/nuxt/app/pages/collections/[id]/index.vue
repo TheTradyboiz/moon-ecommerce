@@ -17,7 +17,7 @@
         loadPage,
         mainImage,
         allImages,
-    } = useCollection(id, 12);
+    } = useCollection(id);
 
     const route = useRoute();
     const breadcrumbs = useBreadcrumb();
@@ -46,6 +46,22 @@
                 ]);
             },
             { immediate: true, once: true, flush: "post" },
+        );
+
+        watch(
+            () => productMeta.value.pageSize,
+            () => {
+                console.log("size", productMeta.value.pageSize);
+            },
+            { immediate: true },
+        );
+
+        watch(
+            () => productMeta.value.totalPages,
+            () => {
+                console.log("total", productMeta.value.totalPages);
+            },
+            { immediate: true },
         );
 
         $fetch("/api/data/collections/exists", {
@@ -97,6 +113,19 @@
         </section>
 
         <section class="py-16">
+            <div class="container px-4 mx-auto">
+                <div class="max-w-4xl mx-auto text-center space-y-6">
+                    <h2 class="text-3xl font-bold">
+                        La Historia Detrás de la Colección
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        {{ localizedData?.longDescription }}
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16">
             <div class="px-4">
                 <div
                     class="flex flex-col md:flex-row justify-between items-center mb-8 space-y-4 md:space-y-0"
@@ -110,13 +139,33 @@
                     :items="products"
                     :delay-on-mount="200"
                     index="id"
-                    :meta="{
-                        pageSize: productMeta?.pageSize,
-                        totalPages: productMeta?.totalPages,
-                    }"
+                    :page-size="() => productMeta.pageSize"
+                    :total-pages="() => productMeta.totalPages"
                     class="flex flex-wrap gap-6"
                     @load-page="loadPage"
                 >
+                    <template #skeleton="{ pageSize, $attrs }">
+                        <div v-bind="$attrs" class="w-full">
+                            <template v-for="_ in pageSize" :key="_">
+                                <Card class="grow pt-0 cursor-default border-0">
+                                    <Skeleton class="h-64" />
+
+                                    <CardContent class="p-4 space-y-2">
+                                        <Skeleton class="w-full h-6" />
+                                        <Skeleton class="w-full h-6" />
+                                        <Skeleton class="w-full h-6" />
+                                        <div
+                                            class="flex items-center justify-between"
+                                        >
+                                            <Skeleton class="w-[200px] h-8" />
+                                            <Skeleton class="w-[150px] h-8" />
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </template>
+                        </div>
+                    </template>
+
                     <template #item="{ $item }">
                         <ModelsProductsCard :product="$item" />
                     </template>

@@ -13,6 +13,7 @@
         "@tanstack/vue-table": "^8.21.3",
         "@vee-validate/nuxt": "^4.15.1",
         "@vee-validate/zod": "^4.15.1",
+        "@vue/server-renderer": "^3.5.18",
         "@vueuse/core": "^13.5.0",
         "@vueuse/nuxt": "^13.5.0",
         "@vueuse/router": "^13.5.0",
@@ -54,7 +55,6 @@
         "@types/sanitize-html": "^2.16.0",
         "drizzle-kit": "^0.31.4",
         "eslint": "^9.32.0",
-        "eslint-plugin-import": "^2.32.0",
         "typescript": "^5.8.3"
     },
     "packageManager": "pnpm@10.13.1+sha512.37ebf1a5c7a30d5fabe0c5df44ee8da4c965ca0c5af3dbab28c3a1681b70a256218d05c81c9c0dcf767ef6b8551eb5b960042b9ed4300c59242336377e01cfad"

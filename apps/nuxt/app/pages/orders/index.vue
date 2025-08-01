@@ -134,7 +134,8 @@
         <PaginationRoot
             :items="filteredOrders"
             index="id"
-            :meta="meta"
+            :page-size="() => meta.pageSize"
+            :total-pages="() => meta.totalPages"
             class="space-y-4"
             @load-page="loadPage"
         >

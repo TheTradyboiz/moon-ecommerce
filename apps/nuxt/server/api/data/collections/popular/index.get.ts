@@ -27,11 +27,15 @@ export default defineWrappedResponseHandler(
                 createdAt: collection.createdAt,
                 activeUntil: collection.activeUntil,
                 productCount: collection.products.length,
-                translations: collection.translations.map((t) => ({
-                    locale: t.locale,
-                    name: t.name,
-                    description: t.description,
-                })),
+                translations:
+                    collection.translations.map<Models.Collection.Translation>(
+                        (t) => ({
+                            locale: t.locale,
+                            name: t.name,
+                            description: t.description,
+                            longDescription: t.longDescription,
+                        }),
+                    ),
                 ratings: {
                     average: calculateAverage(
                         collection.ratings.map((rating) => rating.value),

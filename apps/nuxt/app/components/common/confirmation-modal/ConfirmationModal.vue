@@ -1,10 +1,8 @@
 <script setup lang="ts">
-    // TODO: use alert dialog instead
-
     import type { H3Error } from "h3";
 
     interface Props {
-        action: () => Promise<void> | void;
+        action?: () => Promise<void> | void;
         meta?: {
             title?: string;
             description?: string;

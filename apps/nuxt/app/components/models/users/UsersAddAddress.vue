@@ -57,6 +57,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="given-name"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.first_name.placeholder',
@@ -77,6 +78,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="family-name"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.last_name.placeholder',
@@ -99,6 +101,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="tel"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.phone.placeholder',
@@ -128,6 +131,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="country-name"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.country.placeholder',
@@ -157,6 +161,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="address-level1"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.state.placeholder',
@@ -184,6 +189,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="address-level2"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.city.placeholder',
@@ -213,6 +219,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="street-address"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.address_line.placeholder',
@@ -246,6 +253,7 @@
                     }}</FormLabel>
                     <FormControl>
                         <Textarea
+                            autocomplete="address-line2"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.complementary_address_line.placeholder',
@@ -276,6 +284,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="organization"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.company.placeholder',
@@ -303,6 +312,7 @@
                     <FormControl>
                         <Input
                             type="text"
+                            autocomplete="postal-code"
                             :placeholder="
                                 $t(
                                     'models.users.add_address.fields.postal_code.placeholder',
