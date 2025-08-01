@@ -1,10 +1,9 @@
 <script setup lang="ts">
     import { ArrowUpToLine, Share2, ZoomIn } from "lucide-vue-next";
-    import { z } from "zod";
 
     const { $localeRoute } = useNuxtApp();
     const route = useRoute();
-    const id = z.coerce.number().parse(route.params.id?.toString());
+    const id = useRouteParams("id", -1, { transform: Number });
 
     useSetI18nParams()({
         "en-US": { id },
@@ -17,7 +16,7 @@
         localizedCategories,
         mainImage,
         allImages,
-    } = useProduct({ id });
+    } = useProduct({ id: id.value });
     const breadcrumbs = useBreadcrumb();
     const modal = useModal();
     const tabs = useProducTabs();
@@ -142,7 +141,7 @@
         $fetch("/api/data/products/exists", {
             method: "GET",
             query: {
-                id,
+                id: id.value,
             },
             onResponseError() {
                 navigateTo(

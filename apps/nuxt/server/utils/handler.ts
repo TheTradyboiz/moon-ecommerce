@@ -31,7 +31,10 @@ export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
 export function defineWrappedCachedResponseHandler<
     T extends EventHandlerRequest,
     D,
->(handler: EventHandler<T, D>, options?: CachedEventHandlerOptions) {
+>(
+    handler: EventHandler<T, D>,
+    options?: CachedEventHandlerOptions,
+): EventHandler<T, D> {
     return defineCachedEventHandler<T>(async (event) => {
         try {
             const response = await handler(event);

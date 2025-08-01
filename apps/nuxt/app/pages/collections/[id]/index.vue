@@ -51,7 +51,7 @@
         $fetch("/api/data/collections/exists", {
             method: "GET",
             query: {
-                id,
+                id: id.value,
             },
             onResponseError() {
                 navigateTo(
