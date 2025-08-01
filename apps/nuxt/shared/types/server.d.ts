@@ -54,7 +54,7 @@ declare global {
         namespace Collection {
             type Translation = Pick<
                 InferSelectModel<typeof tables.collectionsTranslations>,
-                "name" | "description" | "locale"
+                "name" | "description" | "longDescription" | "locale"
             >;
 
             type Base = Prettify<
@@ -174,7 +174,7 @@ declare global {
                         imageCount: number;
                         favorite: boolean;
                     },
-                    { fullPrice: currency; discount: currency }
+                    { discount: number }
                 >
             >;
         }

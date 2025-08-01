@@ -1,7 +1,6 @@
 <script setup lang="ts">
     const { $localeRoute } = useNuxtApp();
     const id = useRouteParams("id", -1, { transform: Number });
-    const breadcrumb = useBreadcrumb();
 
     useSetI18nParams()({
         "en-US": { id: id.value },
@@ -9,19 +8,28 @@
     });
 
     const route = useRoute();
+    const breadcrumb = useBreadcrumb();
+
+    const { localizedData } = useCollection(id, 12);
 
     onMounted(() => {
-        breadcrumb.afterInit(() => [
-            {
-                type: "item",
-                label: "Collection",
-                href: route.path,
-                key: "collection:collection",
-                parent: {
-                    type: "link",
-                },
+        whenever(
+            localizedData,
+            () => {
+                breadcrumb.afterInit(() => [
+                    {
+                        type: "item",
+                        label: localizedData.value?.name || "",
+                        href: route.path,
+                        key: "collection:collection",
+                        parent: {
+                            type: "link",
+                        },
+                    },
+                ]);
             },
-        ]);
+            { immediate: true, once: true, flush: "post" },
+        );
 
         $fetch("/api/data/collections/exists", {
             method: "GET",
@@ -43,4 +51,12 @@
     });
 </script>
 
-<template><div>Hola limdo</div></template>
+<template>
+    <div>
+        <Head>
+            <Title v-if="localizedData">{{ localizedData.name }}</Title>
+        </Head>
+
+        Hola limdo
+    </div>
+</template>

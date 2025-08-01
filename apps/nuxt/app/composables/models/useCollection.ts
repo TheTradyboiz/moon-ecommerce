@@ -1,31 +1,28 @@
-import type { InternalApi } from "nitropack";
-import currency from "currency.js";
-
-type ProductMeta =
-    InternalApi["/api/data/collections/:id/products"]["get"]["meta"];
-
-type ProductResponse = ArrayType<
-    InternalApi["/api/data/collections/:id/products"]["get"]["data"]
->;
-
 export default function (
-    id: Models.Collection.Base["id"],
+    id: MaybeRefOrGetter<Models.Collection.Base["id"]>,
     pageSize: number = 10,
 ) {
     const key = `collection:${id}:${pageSize}`;
+    const collectionId = computed(() => toValue(id));
 
     const { locale } = useI18n();
 
-    const productMeta = useState<ProductMeta | null>(
+    const productMeta = useState<Models.PaginationMeta | null>(
         `${key}:product:meta`,
         () => null,
     );
-    const products = useState<ProductResponse[]>(`${key}:products`, () => []);
+    const products = useState<Models.Product.CardProduct[]>(
+        `${key}:products`,
+        () => [],
+    );
 
-    const { data: collection } = useFetch(`/api/data/collections/${id}`, {
-        method: "get",
-        key,
-    });
+    const { data: collection } = useFetch(
+        `/api/data/collections/${collectionId.value}`,
+        {
+            method: "get",
+            key,
+        },
+    );
 
     const localizedData = computed(() => {
         if (!collection.value) return;
@@ -77,40 +74,6 @@ export default function (
         return allImages.value.slice(1);
     });
 
-    const parsedProducts = computed<Models.Product.CardProduct[] | undefined>(
-        () => {
-            if (!products.value.length) return;
-
-            return products.value.map<Models.Product.CardProduct>(
-                (product) => ({
-                    ...product,
-                    categories: product.categories.map((category) => ({
-                        ...category,
-                        createdAt: new Date(category.createdAt),
-                        translations: category.translations.map(
-                            (translation) => ({
-                                ...translation,
-                            }),
-                        ),
-                    })),
-                    ratings: { ...product.ratings },
-                    translations: product.translations.map((translation) => ({
-                        ...translation,
-                        specs: translation.specs as Models.Product.Specs.Union[],
-                    })),
-                    mainImage: {
-                        ...product.mainImage,
-                        createdAt: new Date(product.mainImage.createdAt),
-                    },
-                    discount: currency(product.discount),
-                    fullPrice: currency(product.fullPrice),
-                    createdAt: new Date(product.createdAt),
-                    updatedAt: new Date(product.updatedAt),
-                }),
-            );
-        },
-    );
-
     function loadPage(page: number) {
         $fetch(`/api/data/collections/${id}/products`, {
             query: { page, pageSize },
@@ -118,7 +81,33 @@ export default function (
             .then((response) => {
                 if (response.code !== "products-sent") return;
 
-                const allProducts = [...products.value, ...response.data];
+                const allProducts = [
+                    ...products.value,
+                    ...response.data.map((product) => {
+                        return {
+                            ...product,
+                            discount: Number(product.discount),
+                            updatedAt: new Date(product.updatedAt),
+                            createdAt: new Date(product.createdAt),
+                            categories: product.categories.map((category) => ({
+                                ...category,
+                                createdAt: new Date(category.createdAt),
+                            })),
+                            translations: product.translations.map(
+                                (translation) => ({
+                                    ...translation,
+                                    specs: translation.specs as Models.Product.Specs.Union[],
+                                }),
+                            ),
+                            mainImage: {
+                                ...product.mainImage,
+                                createdAt: new Date(
+                                    product.mainImage.createdAt,
+                                ),
+                            },
+                        } satisfies Models.Product.CardProduct;
+                    }),
+                ];
 
                 const uniqueProducts = Array.from(
                     new Map(
@@ -140,7 +129,6 @@ export default function (
         loadPage,
         productMeta,
         products,
-        parsedProducts,
         allImages,
     };
 }

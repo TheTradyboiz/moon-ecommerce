@@ -1,24 +1,26 @@
 <script setup lang="ts">
     import { Share2 } from "lucide-vue-next";
-    import { z } from "zod";
 
     const { $localeRoute } = useNuxtApp();
-
-    const route = useRoute();
-    const id = z.coerce.number().parse(route.params.id?.toString());
+    const id = useRouteParams("id", -1, { transform: Number });
 
     useSetI18nParams()({
-        "en-US": { id },
-        "es-ES": { id },
+        "en-US": { id: id.value },
+        "es-ES": { id: id.value },
     });
 
-    const { localizedData, parsedProducts, productMeta, loadPage } =
-        useCollection(id, 12);
+    const {
+        collection,
+        localizedData,
+        products,
+        productMeta,
+        loadPage,
+        mainImage,
+        allImages,
+    } = useCollection(id, 12);
 
+    const route = useRoute();
     const breadcrumbs = useBreadcrumb();
-    const injection = useInjectionKeys();
-
-    injection.put("collection:id", id);
 
     function handleShare() {
         navigator.clipboard
@@ -72,7 +74,12 @@
             <Title v-if="localizedData">{{ localizedData.name }}</Title>
         </Head>
 
-        <ModelsCollectionsDetailHero />
+        <ModelsCollectionsDetailHero
+            :main-image="mainImage"
+            :all-images="allImages ?? []"
+            :translations="localizedData"
+            :product-count="collection?.data.productCount ?? 0"
+        />
 
         <section class="py-8 border-y">
             <div class="container px-4">
@@ -99,9 +106,9 @@
                     </h2>
                 </div>
 
-                <!-- TODO refactor: could use a single reference (using just products, instead of parsedProducts) see /orders/index.vue -->
                 <PaginationRoot
-                    :items="parsedProducts"
+                    :items="products"
+                    :delay-on-mount="200"
                     index="id"
                     :meta="{
                         pageSize: productMeta?.pageSize,

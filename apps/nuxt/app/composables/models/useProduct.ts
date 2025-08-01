@@ -95,8 +95,6 @@ export default function ({ id }: Pick<Models.Product.Base, "id">) {
         },
     );
 
-    if (getCurrentInstance()) useInjectionKeys().put("product:id", id);
-
     return {
         product: parsedProduct,
         mainImage,
