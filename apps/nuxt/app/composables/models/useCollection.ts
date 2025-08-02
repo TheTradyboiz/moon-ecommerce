@@ -18,7 +18,7 @@ export default function (id: MaybeRefOrGetter<Models.Collection.Base["id"]>) {
         () => [],
     );
 
-    const { data: collection } = useFetch(
+    const { data: collection, status } = useLazyFetch(
         `/api/data/collections/${collectionId.value}`,
         {
             method: "get",
@@ -117,11 +117,12 @@ export default function (id: MaybeRefOrGetter<Models.Collection.Base["id"]>) {
     return {
         collection,
         localizedData,
+        status,
         mainImage,
         images,
-        loadPage,
-        productMeta,
-        products,
         allImages,
+        products,
+        productMeta,
+        loadPage,
     };
 }

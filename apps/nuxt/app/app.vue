@@ -12,7 +12,6 @@
 <template>
     <NuxtLayout>
         <NuxtRouteAnnouncer />
-        <NuxtLoadingIndicator color="bg-primary" />
         <NuxtPage :transition="{ name: 'my', mode: 'out-in', onBeforeEnter }" />
         <Toaster class="pointer-events-auto" />
     </NuxtLayout>

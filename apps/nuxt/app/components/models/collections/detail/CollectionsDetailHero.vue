@@ -1,7 +1,9 @@
 <script setup lang="ts">
     import { ZoomIn } from "lucide-vue-next";
+    import type { AsyncDataRequestStatus } from "#app";
 
     interface Props {
+        status: MaybeRefOrGetter<AsyncDataRequestStatus>;
         mainImage: MaybeRefOrGetter<Models.Image.Base | undefined>;
         allImages: MaybeRefOrGetter<Models.Image.Base[]>;
         translations: MaybeRefOrGetter<
@@ -38,35 +40,50 @@
 <template>
     <section class="relative overflow-hidden mb-8">
         <div class="relative h-96 md:h-[600px]">
-            <NuxtImg
-                v-if="mainImage"
-                :src="mainImage.image"
-                class="object-cover w-full h-full rounded-lg"
-            />
+            <AsyncWrapper :status="status">
+                <template #pending>
+                    <Skeleton class="w-full h-full rounded-lg" />
 
-            <div
-                v-if="translations"
-                class="absolute bottom-2 left-4 flex items-end"
-            >
-                <div class="container px-4 pb-12">
-                    <div class="max-w-2xl text-white space-y-4">
-                        <h1 class="text-4xl md:text-6xl font-bold">
-                            {{ translations.name }}
-                        </h1>
-                        <p class="text-xl opacity-90">
-                            {{ translations.description }}
-                        </p>
-
-                        <div class="flex items-center space-x-6 cursor-default">
-                            <Badge variant="outline" class="text-white">{{
-                                $t("models.collections.gallery.products", {
-                                    count: productCount,
-                                })
-                            }}</Badge>
+                    <div class="absolute bottom-2 left-4 flex items-end">
+                        <div class="container px-4 pb-12">
+                            <div class="max-w-2xl space-y-4">
+                                <Skeleton class="w-full h-12" />
+                                <Skeleton class="w-full h-7" />
+                                <Skeleton class="w-[100px] h-5" />
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
+                </template>
+                <template #default>
+                    <NuxtImg
+                        v-if="mainImage"
+                        :src="mainImage.image"
+                        class="object-cover w-full h-full rounded-lg"
+                    />
+
+                    <div
+                        v-if="translations"
+                        class="absolute bottom-2 left-4 flex items-end"
+                    >
+                        <div class="container px-4 pb-12">
+                            <div class="max-w-2xl text-white space-y-4">
+                                <h1 class="text-4xl md:text-6xl font-bold">
+                                    {{ translations.name }}
+                                </h1>
+                                <p class="text-xl opacity-90">
+                                    {{ translations.description }}
+                                </p>
+
+                                <Badge variant="outline" class="text-white">{{
+                                    $t("models.collections.gallery.products", {
+                                        count: productCount,
+                                    })
+                                }}</Badge>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </AsyncWrapper>
 
             <Button
                 v-if="(allImages?.length ?? 0) > 0"

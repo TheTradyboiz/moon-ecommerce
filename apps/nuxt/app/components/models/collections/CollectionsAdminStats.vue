@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    const { data: stats } = useFetch("/api/admin/collections/stats", {
+    const { data: stats } = useLazyFetch("/api/admin/collections/stats", {
         method: "get",
         key: "admin:collection:stats",
     });

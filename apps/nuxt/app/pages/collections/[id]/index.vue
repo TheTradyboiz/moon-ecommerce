@@ -12,11 +12,12 @@
     const {
         collection,
         localizedData,
+        status,
+        mainImage,
+        allImages,
         products,
         productMeta,
         loadPage,
-        mainImage,
-        allImages,
     } = useCollection(id);
 
     const route = useRoute();
@@ -48,22 +49,6 @@
             { immediate: true, once: true, flush: "post" },
         );
 
-        watch(
-            () => productMeta.value.pageSize,
-            () => {
-                console.log("size", productMeta.value.pageSize);
-            },
-            { immediate: true },
-        );
-
-        watch(
-            () => productMeta.value.totalPages,
-            () => {
-                console.log("total", productMeta.value.totalPages);
-            },
-            { immediate: true },
-        );
-
         $fetch("/api/data/collections/exists", {
             method: "GET",
             query: {
@@ -91,6 +76,7 @@
         </Head>
 
         <ModelsCollectionsDetailHero
+            :status="status"
             :main-image="mainImage"
             :all-images="allImages ?? []"
             :translations="localizedData"
