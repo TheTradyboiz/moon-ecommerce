@@ -38,8 +38,8 @@ export default function (id: MaybeRefOrGetter<Models.Collection.Base["id"]>) {
         return translation;
     });
 
-    const allImages = computed<Models.Image.Base[] | undefined>(() => {
-        if (!collection.value) return;
+    const allImages = computed<Models.Image.Base[]>(() => {
+        if (!collection.value) return [];
 
         const imageList: Models.Image.Base[] = [];
 
@@ -59,8 +59,8 @@ export default function (id: MaybeRefOrGetter<Models.Collection.Base["id"]>) {
                 .map((d) => d.image)
                 .map((image) => ({
                     id: image.id,
-                    createdAt: new Date(image.createdAt),
                     image: image.image as Branded.Base64,
+                    createdAt: new Date(image.createdAt),
                 })),
         );
 
@@ -68,11 +68,10 @@ export default function (id: MaybeRefOrGetter<Models.Collection.Base["id"]>) {
     });
 
     const mainImage = computed<Models.Image.Base | undefined>(
-        () => allImages.value?.[0],
+        () => allImages.value[0],
     );
 
-    const images = computed<Models.Image.Base[] | undefined>(() => {
-        if (!allImages.value) return;
+    const images = computed<Models.Image.Base[]>(() => {
         return allImages.value.slice(1);
     });
 

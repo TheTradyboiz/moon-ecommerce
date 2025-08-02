@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import { Upload, Check, Trash } from "lucide-vue-next";
     import type { Locale } from "#i18n";
 
     const { $localeRoute } = useNuxtApp();
@@ -14,8 +15,11 @@
 
     const route = useRoute();
     const breadcrumb = useBreadcrumb();
+    const modal = useModal();
+    const confirmation = useConfirmationModal();
 
-    const { collection, localizedData } = useCollection(id);
+    const { collection, localizedData, mainImage, allImages } =
+        useCollection(id);
     const translationsMap = useState(
         `collection:${id.value}:translations`,
         () => new Map<Locale, Omit<Models.Collection.Translation, "locale">>(),
@@ -29,6 +33,8 @@
         translationsMap.value.get(editingLocale.value),
     );
 
+    const displayImages = useState<Models.Image.Base[]>(() => []);
+
     const hasChanges = computed(() => {
         const initialTranslations = originalTranslationsMap.value.get(
             editingLocale.value,
@@ -39,11 +45,85 @@
 
         if (!initialTranslations || !modifiedTranslations) return false;
 
-        return (
+        const translationsChange =
             JSON.stringify(initialTranslations) !==
-            JSON.stringify(modifiedTranslations)
-        );
+            JSON.stringify(modifiedTranslations);
+
+        const mainImageChange =
+            displayImages.value[0]?.id !== mainImage.value?.id;
+
+        const lengthImagesChange =
+            displayImages.value.length !== allImages.value.length;
+
+        return translationsChange || mainImageChange || lengthImagesChange;
     });
+
+    const contextMenuItems = computed<Components.GenericDropdown.Item[][][]>(
+        () =>
+            displayImages.value?.map<Components.GenericDropdown.Item[][]>(
+                (image) => [
+                    [
+                        {
+                            label: "models.collections.gallery.actions.mark_primary.title",
+                            action: () => setMainImage(image.id),
+                            icon: Check,
+                        },
+                        {
+                            label: "models.collections.gallery.actions.delete.title",
+                            action: () =>
+                                confirmation.show({
+                                    action: () => deleteImage(image.id),
+                                }),
+                            icon: Trash,
+                        },
+                    ],
+                ],
+            ) ?? [],
+    );
+
+    function handleOpenImagesUploadModal() {
+        modal.loadComponent({
+            loader: () => import("@/components/models/images/ImagesUpload.vue"),
+            key: "images:upload",
+        });
+
+        modal.open.value = true;
+    }
+
+    async function setMainImage(imageId: Models.Image.Base["id"]) {
+        const targetImage = displayImages.value.find(
+            (image) => image.id === imageId,
+        );
+        if (!targetImage) return;
+
+        const restImages = displayImages.value.filter(
+            (image) => image.id !== targetImage.id,
+        );
+
+        displayImages.value = [targetImage, ...restImages];
+    }
+
+    function deleteImage(imageId: Models.Image.Base["id"]) {
+        const targetImage = displayImages.value.find(
+            (image) => image.id === imageId,
+        );
+
+        if (!targetImage) return;
+
+        if (targetImage.id === displayImages.value[0]?.id) {
+            toast.error(
+                $t("models.collections.gallery.errors.delete_main_image.title"),
+            );
+
+            return;
+        }
+
+        const updatedImages = displayImages.value.filter(
+            (image) => image.id !== targetImage.id,
+        );
+
+        displayImages.value = updatedImages;
+    }
 
     onMounted(() => {
         whenever(
@@ -78,6 +158,12 @@
                     ...translation,
                 });
             });
+        });
+
+        watchEffect(() => {
+            if (allImages.value) {
+                displayImages.value = [...allImages.value];
+            }
         });
 
         $fetch("/api/data/collections/exists", {
@@ -144,6 +230,77 @@
                                     :translations-map="translationsMap"
                                 />
                             </template>
+                            <template v-else>
+                                <div class="flex flex-col space-y-6">
+                                    <div class="space-y-2">
+                                        <Skeleton class="h-[14px]" />
+                                        <Skeleton class="h-9" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-col space-y-6">
+                                    <div class="space-y-2">
+                                        <Skeleton class="h-[14px]" />
+                                        <Skeleton class="h-16" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-col space-y-6">
+                                    <div class="space-y-2">
+                                        <Skeleton class="h-[14px]" />
+                                        <Skeleton class="h-16" />
+                                    </div>
+                                </div>
+                            </template>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <div class="flex items-center justify-between">
+                                <CardTitle>
+                                    Imagenes de la Coleccion ({{
+                                        displayImages?.length
+                                    }})
+                                </CardTitle>
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    @click="handleOpenImagesUploadModal"
+                                >
+                                    <Upload class="mr-2 size-4" />
+                                    Subir Nueva
+                                </Button>
+                            </div>
+                        </CardHeader>
+                        <CardContent>
+                            <div
+                                class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
+                            >
+                                <template
+                                    v-for="(image, index) in displayImages"
+                                    :key="image.id"
+                                >
+                                    <GenericContextMenuRoot
+                                        :items="contextMenuItems[index] || []"
+                                    >
+                                        <template #trigger>
+                                            <div
+                                                :class="[
+                                                    'aspect-square group overflow-hidden rounded-lg border-2 hover:cursor-pointer',
+                                                    {
+                                                        'border-purple-600 ring-2 ring-purple-200':
+                                                            index === 0,
+                                                    },
+                                                ]"
+                                            >
+                                                <NuxtImg
+                                                    :src="image.image"
+                                                    class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                                                />
+                                            </div>
+                                        </template>
+                                    </GenericContextMenuRoot>
+                                </template>
+                            </div>
                         </CardContent>
                     </Card>
                 </div>

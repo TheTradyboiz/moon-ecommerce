@@ -427,7 +427,20 @@
         "collections": {
             "gallery": {
                 "products": "{count} Productos",
-                "see_gallery": "Ver Galeria ({count})"
+                "see_gallery": "Ver Galeria ({count})",
+                "actions": {
+                    "mark_primary": {
+                        "title": "Marcar imagen como principal"
+                    },
+                    "delete": {
+                        "title": "Eliminar Imagen"
+                    }
+                },
+                "errors": {
+                    "delete_main_image": {
+                        "title": "No se puede eliminar la imagen principal"
+                    }
+                }
             },
             "buttons": {
                 "explore_collection": "Explorar Colección"
