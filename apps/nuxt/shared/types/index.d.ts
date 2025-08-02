@@ -114,6 +114,10 @@ declare global {
     > = {
         [P in keyof T]: P extends keyof PropTypeMap ? PropTypeMap[P] : T[P];
     };
+
+    type MakeRefs<T extends object> = {
+        [P in keyof T]: Ref<T[P]>;
+    };
 }
 
 export {};
