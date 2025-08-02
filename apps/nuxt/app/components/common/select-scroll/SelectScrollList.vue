@@ -1,7 +1,12 @@
-<script setup lang="ts" generic="T extends Record<string, any>">
+<script
+    setup
+    lang="ts"
+    generic="T extends Record<string, any>, K extends keyof T"
+>
     interface Props {
         data: MaybeRefOrGetter<T[]>;
-        index: keyof T;
+        index: K;
+        initialSelected?: Array<T[K]>;
         multiple?: boolean;
         loading?: MaybeRefOrGetter<boolean>;
         hasMore?: MaybeRefOrGetter<boolean>;
@@ -12,6 +17,7 @@
 
     const props = withDefaults(defineProps<Props>(), {
         component: () => ({ itemHeight: 32 }),
+        initialSelected: () => [],
         multiple: false,
         loading: false,
         hasMore: false,
@@ -25,7 +31,9 @@
     }>();
 
     const sentinel = useTemplateRef("sentinel");
-    const selectedItems = ref(new Set<T[typeof props.index]>());
+    const selectedItems = ref(
+        new Set<T[typeof props.index]>(props.initialSelected),
+    );
     const { list, containerProps, wrapperProps } = useVirtualList(data, {
         itemHeight: props.component.itemHeight as number,
     });

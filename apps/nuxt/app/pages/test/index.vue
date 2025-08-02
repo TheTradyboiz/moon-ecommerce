@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    import { User } from "lucide-vue-next";
+
     definePageMeta({
         title: "",
         breadcrumb: {
@@ -38,6 +40,48 @@
         currentPage.value++;
         loading.value = false;
     }
+
+    const contextMenuItems = computed<Components.GenericDropdown.Item[][]>(
+        () => [
+            [
+                {
+                    label: "Hola",
+                    icon: User,
+                    action: () => console.log("hello there"),
+                },
+                {
+                    label: "Hola",
+                    icon: User,
+                    action: () => console.log("hello there"),
+                },
+                {
+                    label: "Hola",
+                    icon: User,
+                    action: () => console.log("hello there"),
+                },
+                {
+                    label: "Hola",
+                    icon: User,
+                    sub: [
+                        [
+                            {
+                                label: "Hola",
+                                icon: User,
+                                action: () => console.log("hello there"),
+                            },
+                        ],
+                        [
+                            {
+                                label: "Hola",
+                                icon: User,
+                                action: () => console.log("hello there"),
+                            },
+                        ],
+                    ],
+                },
+            ],
+        ],
+    );
 
     onMounted(() => {
         loadMore();
