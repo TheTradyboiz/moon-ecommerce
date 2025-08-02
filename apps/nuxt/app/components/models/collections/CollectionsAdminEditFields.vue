@@ -67,7 +67,7 @@
                     :default-value="translationsMap.get(editingLocale)?.name"
                     name="name"
                     @update:model-value="
-                        (value: string) =>
+                        (value) =>
                             updateTranslationField('name', value.toString())
                     "
                 />
@@ -98,7 +98,7 @@
                     name="description"
                     class="resize-none"
                     @update:model-value="
-                        (value: string) =>
+                        (value) =>
                             updateTranslationField(
                                 'description',
                                 value.toString(),
@@ -134,7 +134,7 @@
                     name="long-description"
                     class="resize-y"
                     @update:model-value="
-                        (value: string) =>
+                        (value) =>
                             updateTranslationField(
                                 'longDescription',
                                 value.toString(),
