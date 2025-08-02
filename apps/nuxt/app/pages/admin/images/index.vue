@@ -13,5 +13,6 @@
 </script>
 
 <template>
+    <!-- TODO Move the component here .-. -->
     <ModelsImagesManage />
 </template>

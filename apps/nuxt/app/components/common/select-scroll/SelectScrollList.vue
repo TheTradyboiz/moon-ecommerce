@@ -1,53 +1,59 @@
 <script setup lang="ts" generic="T extends Record<string, any>">
     interface Props {
-        data: T[];
+        data: MaybeRefOrGetter<T[]>;
         index: keyof T;
         multiple?: boolean;
-        meta?: {
-            title: string;
-            description?: string;
-        };
+        loading?: MaybeRefOrGetter<boolean>;
+        hasMore?: MaybeRefOrGetter<boolean>;
         component?: {
             itemHeight?: number;
         };
     }
 
     const props = withDefaults(defineProps<Props>(), {
-        meta: () => ({ title: "", description: "" }),
         component: () => ({ itemHeight: 32 }),
         multiple: false,
+        loading: false,
+        hasMore: false,
     });
 
-    defineEmits<{
+    const { data, hasMore, loading } = useReactiveProps(props);
+
+    const emit = defineEmits<{
         submit: [selectedItems: Set<T[typeof props.index]>];
+        loadMode: [];
     }>();
 
+    const sentinel = useTemplateRef("sentinel");
     const selectedItems = ref(new Set<T[typeof props.index]>());
-
-    const reactiveData = toRef(props, "data");
-
-    const { list, containerProps, wrapperProps } = useVirtualList(
-        reactiveData,
-        {
-            itemHeight: props.component.itemHeight as number,
+    const { list, containerProps, wrapperProps } = useVirtualList(data, {
+        itemHeight: props.component.itemHeight as number,
+    });
+    const { stop } = useIntersectionObserver(
+        sentinel,
+        ([entry]) => {
+            if (entry?.isIntersecting && hasMore.value && !props.loading)
+                emit("loadMode");
         },
+        { threshold: 0.1, rootMargin: "100px" },
     );
+
+    onBeforeUnmount(() => {
+        stop();
+    });
 </script>
 
 <template>
     <SheetContent>
         <SheetHeader>
-            <SheetTitle>
-                <template v-if="meta.title">
-                    {{ $t(meta.title) }}
-                </template>
-            </SheetTitle>
-            <SheetDescription>
-                <template v-if="meta.description">
-                    {{ $t(meta.description) }}
-                </template>
-            </SheetDescription>
+            <slot name="header" />
         </SheetHeader>
+
+        <DevOnly>
+            <div class="px-4 pb-2 text-sm text-muted-foreground">
+                Items: {{ data.length }} | Selected: {{ selectedItems.size }}
+            </div>
+        </DevOnly>
 
         <div v-bind="containerProps" class="px-4 h-full">
             <div v-bind="wrapperProps" class="space-y-2">
@@ -57,11 +63,13 @@
                 >
                     <Toggle
                         as-child
-                        class="w-full"
                         :default-value="selectedItems.has(item[index])"
                         @update:model-value="
                             (payload) => {
-                                if (!payload) return;
+                                if (!payload) {
+                                    selectedItems.delete(item[index]);
+                                    return;
+                                }
 
                                 if (!multiple && selectedItems.size === 1) {
                                     toast.warning(
@@ -82,11 +90,24 @@
                             v-bind="{
                                 ...item,
                                 $item: item,
-                                $index: index,
+                                $index: _index,
                             }"
                         />
                     </Toggle>
                 </div>
+
+                <div v-if="loading" class="flex justify-center py-4">
+                    <slot name="loading">
+                        <BarsSpinner />
+                    </slot>
+                </div>
+
+                <div
+                    v-show="hasMore && !loading"
+                    ref="sentinel"
+                    class="h-px bg-transparent"
+                    aria-hidden="true"
+                />
             </div>
         </div>
 
