@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Upload, Check, Trash } from "lucide-vue-next";
+    import { Upload, Check, Trash, Package, Plus } from "lucide-vue-next";
     import type { Locale } from "#i18n";
 
     const { $localeRoute } = useNuxtApp();
@@ -18,8 +18,15 @@
     const modal = useModal();
     const confirmation = useConfirmationModal();
 
-    const { collection, localizedData, mainImage, allImages } =
-        useCollection(id);
+    const {
+        collection,
+        localizedData,
+        mainImage,
+        allImages,
+        products,
+        productMeta,
+        loadPage,
+    } = useCollection(id, { key: "admin" });
     const translationsMap = useState(
         `collection:${id.value}:translations`,
         () => new Map<Locale, Omit<Models.Collection.Translation, "locale">>(),
@@ -123,6 +130,12 @@
         );
 
         displayImages.value = updatedImages;
+    }
+
+    function deleteProduct(productId: Models.Product.Base["id"]) {
+        products.value = products.value.filter(
+            (product) => product.id !== productId,
+        );
     }
 
     onMounted(() => {
@@ -275,32 +288,82 @@
                             <div
                                 class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
                             >
-                                <template
-                                    v-for="(image, index) in displayImages"
-                                    :key="image.id"
-                                >
-                                    <GenericContextMenuRoot
-                                        :items="contextMenuItems[index] || []"
+                                <template v-if="displayImages.length !== 0">
+                                    <template
+                                        v-for="(image, index) in displayImages"
+                                        :key="image.id"
                                     >
-                                        <template #trigger>
-                                            <div
-                                                :class="[
-                                                    'aspect-square group overflow-hidden rounded-lg border-2 hover:cursor-pointer',
-                                                    {
-                                                        'border-purple-600 ring-2 ring-purple-200':
-                                                            index === 0,
-                                                    },
-                                                ]"
-                                            >
-                                                <NuxtImg
-                                                    :src="image.image"
-                                                    class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
-                                                />
-                                            </div>
-                                        </template>
-                                    </GenericContextMenuRoot>
+                                        <GenericContextMenuRoot
+                                            :items="
+                                                contextMenuItems[index] || []
+                                            "
+                                        >
+                                            <template #trigger>
+                                                <div
+                                                    :class="[
+                                                        'aspect-square group overflow-hidden rounded-lg border-2 hover:cursor-pointer',
+                                                        {
+                                                            'border-purple-600 ring-2 ring-purple-200':
+                                                                index === 0,
+                                                        },
+                                                    ]"
+                                                >
+                                                    <NuxtImg
+                                                        :src="image.image"
+                                                        class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                                                    />
+                                                </div>
+                                            </template>
+                                        </GenericContextMenuRoot>
+                                    </template>
+                                </template>
+                                <template v-else>
+                                    <Skeleton
+                                        v-for="_ in allImages"
+                                        :key="_.id"
+                                        class="w-full aspect-square"
+                                    />
                                 </template>
                             </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <div class="flex items-center justify-between">
+                                <CardTitle class="flex items-center">
+                                    <Package
+                                        class="mr-2 size-5 text-purple-600"
+                                    />
+                                    Productos en la coleccion
+                                </CardTitle>
+                                <Button size="sm" variant="outline">
+                                    <Plus class="mr-2 size-4" />
+                                    Agregar Productos
+                                </Button>
+                            </div>
+                        </CardHeader>
+                        <CardContent>
+                            <PaginationRoot
+                                :items="products"
+                                index="id"
+                                :page-size="() => productMeta.pageSize"
+                                :total-pages="() => productMeta.totalPages"
+                                class="space-y-4"
+                                @load-page="loadPage"
+                            >
+                                <template #item="{ $item }">
+                                    <ModelsCollectionsAdminProductCard
+                                        :product="$item"
+                                        @handle-delete="
+                                            confirmation.show({
+                                                action: () =>
+                                                    deleteProduct($item.id),
+                                            })
+                                        "
+                                    />
+                                </template>
+                            </PaginationRoot>
                         </CardContent>
                     </Card>
                 </div>

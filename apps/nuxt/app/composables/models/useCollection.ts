@@ -1,5 +1,9 @@
-export default function (id: MaybeRefOrGetter<Models.Collection.Base["id"]>) {
-    const key = `collection:${id}:${CONSTANTS.COMPONENTS.PRODUCTS.PAGINATION.PAGE_SIZE}`;
+export default function (
+    id: MaybeRefOrGetter<Models.Collection.Base["id"]>,
+    options?: { key?: string },
+) {
+    const context = options?.key || "default";
+    const key = `collection:${id}:${context}:${CONSTANTS.COMPONENTS.PRODUCTS.PAGINATION.PAGE_SIZE}`;
     const collectionId = computed(() => toValue(id));
 
     const { locale } = useI18n();
@@ -85,29 +89,41 @@ export default function (id: MaybeRefOrGetter<Models.Collection.Base["id"]>) {
             .then((response) => {
                 if (response.code !== "products-sent") return;
 
-                products.value = response.data.map((product) => {
-                    return {
-                        ...product,
-                        discount: Number(product.discount),
-                        updatedAt: new Date(product.updatedAt),
-                        createdAt: new Date(product.createdAt),
-                        categories: product.categories.map((category) => ({
-                            ...category,
-                            createdAt: new Date(category.createdAt),
-                        })),
-                        translations: product.translations.map(
-                            (translation) => ({
-                                ...translation,
-                                specs: translation.specs as Models.Product.Specs.Union[],
-                            }),
-                        ),
-                        mainImage: {
-                            ...product.mainImage,
-                            createdAt: new Date(product.mainImage.createdAt),
-                        },
-                    } satisfies Models.Product.CardProduct;
-                });
+                const allProducts = [
+                    ...products.value,
+                    ...response.data.map((product) => {
+                        return {
+                            ...product,
+                            discount: Number(product.discount),
+                            updatedAt: new Date(product.updatedAt),
+                            createdAt: new Date(product.createdAt),
+                            categories: product.categories.map((category) => ({
+                                ...category,
+                                createdAt: new Date(category.createdAt),
+                            })),
+                            translations: product.translations.map(
+                                (translation) => ({
+                                    ...translation,
+                                    specs: translation.specs as Models.Product.Specs.Union[],
+                                }),
+                            ),
+                            mainImage: {
+                                ...product.mainImage,
+                                createdAt: new Date(
+                                    product.mainImage.createdAt,
+                                ),
+                            },
+                        } satisfies Models.Product.CardProduct;
+                    }),
+                ];
 
+                const uniqueProducts = Array.from(
+                    new Map(
+                        allProducts.map((product) => [product.id, product]),
+                    ).values(),
+                );
+
+                products.value = uniqueProducts;
                 productMeta.value = response.meta;
             })
             .catch((error) => console.error(error));

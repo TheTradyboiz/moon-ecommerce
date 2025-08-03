@@ -29,6 +29,14 @@
     const { pageSize, totalPages } = useReactiveProps(props);
 
     const contentContainer = useTemplateRef("content:container");
+    const itemsToRender = computed(() => {
+        if (!props.items) return [];
+
+        return props.items.slice(
+            (currentPage.value - 1) * pageSize.value,
+            (currentPage.value - 1) * pageSize.value + pageSize.value,
+        );
+    });
 
     const currentPage = useRouteQuery("page", 1, {
         transform: Number,
@@ -198,7 +206,7 @@
 
             <div v-if="props.items" v-bind="$attrs" class="w-full">
                 <template
-                    v-for="(item, __index) in props.items"
+                    v-for="(item, __index) in itemsToRender"
                     :key="item[index]"
                 >
                     <slot
