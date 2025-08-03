@@ -98,7 +98,7 @@ export default defineWrappedCachedResponseHandler(
         swr: true,
         getKey(event) {
             const { id } = getRouterParams(event);
-            return `get:collections:id:${id}`;
+            return CACHE_KEYS.GET_COLLECTIONS_ID(id);
         },
     },
 );

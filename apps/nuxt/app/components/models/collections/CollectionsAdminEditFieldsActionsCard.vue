@@ -7,6 +7,9 @@
     }
 
     const props = defineProps<Props>();
+
+    defineEmits(["click"]);
+
     const { hasChanges, id } = useReactiveProps(props);
 </script>
 
@@ -18,7 +21,8 @@
         <CardContent class="space-y-3 flex flex-col">
             <Button
                 :disabled="!hasChanges"
-                class="bg-purple-600 hover:bg-purple-700"
+                class="bg-purple-600 hover:bg-purple-700 cursor-pointer"
+                @click="$emit('click')"
                 >Guardar Cambios</Button
             >
             <Button variant="outline" as-child>

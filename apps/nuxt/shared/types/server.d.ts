@@ -52,10 +52,16 @@ declare global {
         }
 
         namespace Collection {
-            type Translation = Pick<
-                InferSelectModel<typeof tables.collectionsTranslations>,
-                "name" | "description" | "longDescription" | "locale"
-            >;
+            namespace Translation {
+                type Insert = InferSelectModel<
+                    typeof tables.collectionsTranslations
+                >;
+
+                type Base = Pick<
+                    Models.Collection.Translation.Insert,
+                    "name" | "description" | "longDescription" | "locale"
+                >;
+            }
 
             type Base = Prettify<
                 InferSelectModel<typeof tables.collections> & {

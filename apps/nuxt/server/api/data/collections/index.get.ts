@@ -34,7 +34,7 @@ export default defineWrappedCachedResponseHandler(
                     );
 
                     const translations =
-                        collection.translations.map<Models.Collection.Translation>(
+                        collection.translations.map<Models.Collection.Translation.Base>(
                             (translation) => ({
                                 name: translation.name,
                                 description: translation.description,
@@ -76,6 +76,6 @@ export default defineWrappedCachedResponseHandler(
         maxAge: 300,
         staleMaxAge: 86400,
         swr: true,
-        getKey: () => "get:colletions",
+        getKey: () => CACHE_KEYS.GET_COLLECTIONS(),
     },
 );

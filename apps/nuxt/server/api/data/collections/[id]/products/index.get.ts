@@ -205,7 +205,11 @@ export default defineWrappedCachedResponseHandler(
             const { id } = getRouterParams(event);
             const { page, pageSize } = getQuery(event);
 
-            return `get:collections:id:${id}:products:${page}::${pageSize}`;
+            return CACHE_KEYS.GET_COLLECTIONS_ID_PRODUCTS(
+                id,
+                page?.toString() || "",
+                pageSize?.toString() || "",
+            );
         },
     },
 );

@@ -17,6 +17,7 @@
     const breadcrumb = useBreadcrumb();
     const modal = useModal();
     const confirmation = useConfirmationModal();
+    const errorToast = useServerErrorToast();
 
     const {
         collection,
@@ -26,14 +27,23 @@
         products,
         productMeta,
         loadPage,
+        refresh,
     } = useCollection(id, { key: "admin" });
     const translationsMap = useState(
         `collection:${id.value}:translations`,
-        () => new Map<Locale, Omit<Models.Collection.Translation, "locale">>(),
+        () =>
+            new Map<
+                Locale,
+                Omit<Models.Collection.Translation.Base, "locale">
+            >(),
     );
     const originalTranslationsMap = useState(
         `collection:${id.value}:translations:original`,
-        () => new Map<Locale, Omit<Models.Collection.Translation, "locale">>(),
+        () =>
+            new Map<
+                Locale,
+                Omit<Models.Collection.Translation.Base, "locale">
+            >(),
     );
 
     const currentTranslation = computed(() =>
@@ -44,13 +54,6 @@
 
     const selectedStatus = useState<Models.Collection.Status>(
         () => collection.value?.data.status || "inactive",
-    );
-    const statusRecord = computed<Record<Models.Collection.Status, string>>(
-        () => ({
-            active: $t("models.collections.status.active"),
-            inactive: $t("models.collections.status.inactive"),
-            soon: $t("models.collections.status.soon"),
-        }),
     );
 
     const activeUntil = useState<string>(() => "");
@@ -162,6 +165,32 @@
         products.value = products.value.filter(
             (product) => product.id !== productId,
         );
+    }
+
+    function handleUpdate() {
+        $fetch("/api/admin/collections", {
+            method: "PATCH",
+            body: {
+                id: id.value,
+                translations: Array.from(
+                    translationsMap.value.entries(),
+                ).map<Models.Collection.Translation.Base>(([key, value]) => ({
+                    name: value.name,
+                    locale: key,
+                    description: value.description,
+                    longDescription: value.longDescription,
+                })),
+                status: selectedStatus.value,
+                activeUntil: activeUntil.value,
+                mainImage: displayImages.value[0]?.id,
+                images: displayImages.value.slice(1).map((image) => image.id),
+            },
+        })
+            .then((response) => {
+                console.log(response);
+                refresh();
+            })
+            .catch((error) => errorToast.handle(error));
     }
 
     onMounted(() => {
@@ -407,6 +436,7 @@
                     <ModelsCollectionsAdminEditFieldsActionsCard
                         :id="id"
                         :has-changes="hasChanges"
+                        @click="handleUpdate()"
                     />
 
                     <Card>
@@ -414,21 +444,9 @@
                             <CardTitle>Estado y Configuracion</CardTitle>
                         </CardHeader>
                         <CardContent class="space-y-6">
-                            <Label>Estado de la Coleccion</Label>
-                            <Select v-model="selectedStatus">
-                                <SelectTrigger class="w-full">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem
-                                        v-for="(label, status) in statusRecord"
-                                        :key="status"
-                                        :value="status"
-                                    >
-                                        {{ label }}
-                                    </SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <ModelsCollectionsAdminStatusSelect
+                                v-model="selectedStatus"
+                            />
 
                             <Separator />
 

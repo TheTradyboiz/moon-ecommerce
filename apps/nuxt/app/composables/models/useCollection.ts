@@ -22,13 +22,14 @@ export default function (
         () => [],
     );
 
-    const { data: collection, status } = useLazyFetch(
-        `/api/data/collections/${collectionId.value}`,
-        {
-            method: "get",
-            key,
-        },
-    );
+    const {
+        data: collection,
+        status,
+        refresh,
+    } = useLazyFetch(`/api/data/collections/${collectionId.value}`, {
+        method: "get",
+        key,
+    });
 
     const localizedData = computed(() => {
         if (!collection.value) return;
@@ -132,6 +133,7 @@ export default function (
     return {
         collection,
         localizedData,
+        refresh,
         status,
         mainImage,
         images,

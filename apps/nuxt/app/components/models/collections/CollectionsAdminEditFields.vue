@@ -4,10 +4,10 @@
 
     interface Props {
         originalTranslationsMap: MaybeRefOrGetter<
-            Map<Locale, Omit<Models.Collection.Translation, "locale">>
+            Map<Locale, Omit<Models.Collection.Translation.Base, "locale">>
         >;
         translationsMap: MaybeRefOrGetter<
-            Map<Locale, Omit<Models.Collection.Translation, "locale">>
+            Map<Locale, Omit<Models.Collection.Translation.Base, "locale">>
         >;
         editingLocale: MaybeRefOrGetter<Locale>;
     }
@@ -23,7 +23,7 @@
     );
 
     function updateTranslationField(
-        field: keyof Omit<Models.Collection.Translation, "locale">,
+        field: keyof Omit<Models.Collection.Translation.Base, "locale">,
         value: string,
     ) {
         const translation = translationsMap.value.get(editingLocale.value);
@@ -36,7 +36,7 @@
     }
 
     function resetField(
-        field: keyof Omit<Models.Collection.Translation, "locale">,
+        field: keyof Omit<Models.Collection.Translation.Base, "locale">,
     ) {
         if (!originalTranslation.value) return;
 

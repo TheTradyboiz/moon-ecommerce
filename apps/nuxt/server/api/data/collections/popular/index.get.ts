@@ -28,7 +28,7 @@ export default defineWrappedResponseHandler(
                 activeUntil: collection.activeUntil,
                 productCount: collection.products.length,
                 translations:
-                    collection.translations.map<Models.Collection.Translation>(
+                    collection.translations.map<Models.Collection.Translation.Base>(
                         (t) => ({
                             locale: t.locale,
                             name: t.name,

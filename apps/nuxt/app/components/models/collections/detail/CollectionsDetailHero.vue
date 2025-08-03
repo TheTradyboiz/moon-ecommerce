@@ -7,7 +7,7 @@
         mainImage: MaybeRefOrGetter<Models.Image.Base | undefined>;
         allImages: MaybeRefOrGetter<Models.Image.Base[]>;
         translations: MaybeRefOrGetter<
-            Models.Collection.Translation | undefined
+            Models.Collection.Translation.Base | undefined
         >;
         productCount: MaybeRefOrGetter<number>;
     }
