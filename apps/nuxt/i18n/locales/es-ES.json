@@ -492,6 +492,11 @@
                     "products": "Productos",
                     "updated": "Actualizada"
                 }
+            },
+            "status": {
+                "inactive": "Inactiva",
+                "active": "Activa",
+                "soon": "Proximamente"
             }
         }
     },

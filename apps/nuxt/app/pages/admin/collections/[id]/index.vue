@@ -42,6 +42,19 @@
 
     const displayImages = useState<Models.Image.Base[]>(() => []);
 
+    const selectedStatus = useState<Models.Collection.Status>(
+        () => collection.value?.data.status || "inactive",
+    );
+    const statusRecord = computed<Record<Models.Collection.Status, string>>(
+        () => ({
+            active: $t("models.collections.status.active"),
+            inactive: $t("models.collections.status.inactive"),
+            soon: $t("models.collections.status.soon"),
+        }),
+    );
+
+    const activeUntil = useState<string>(() => "");
+
     const hasChanges = computed(() => {
         const initialTranslations = originalTranslationsMap.value.get(
             editingLocale.value,
@@ -62,7 +75,20 @@
         const lengthImagesChange =
             displayImages.value.length !== allImages.value.length;
 
-        return translationsChange || mainImageChange || lengthImagesChange;
+        const statusChange =
+            selectedStatus.value !== collection.value?.data.status;
+
+        const activeUntilChange =
+            (activeUntil.value || null) !==
+            (collection.value?.data.activeUntil || null);
+
+        return (
+            translationsChange ||
+            mainImageChange ||
+            lengthImagesChange ||
+            statusChange ||
+            activeUntilChange
+        );
     });
 
     const contextMenuItems = computed<Components.GenericDropdown.Item[][][]>(
@@ -171,6 +197,9 @@
                     ...translation,
                 });
             });
+
+            activeUntil.value = collection.value.data.activeUntil || "";
+            selectedStatus.value = collection.value.data.status;
         });
 
         watchEffect(() => {
@@ -196,6 +225,12 @@
                 return;
             },
         });
+    });
+
+    onUnmounted(() => {
+        translationsMap.value.clear();
+        originalTranslationsMap.value.clear();
+        displayImages.value.length = 0;
     });
 </script>
 
@@ -373,6 +408,55 @@
                         :id="id"
                         :has-changes="hasChanges"
                     />
+
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Estado y Configuracion</CardTitle>
+                        </CardHeader>
+                        <CardContent class="space-y-6">
+                            <Label>Estado de la Coleccion</Label>
+                            <Select v-model="selectedStatus">
+                                <SelectTrigger class="w-full">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem
+                                        v-for="(label, status) in statusRecord"
+                                        :key="status"
+                                        :value="status"
+                                    >
+                                        {{ label }}
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+
+                            <Separator />
+
+                            <div class="flex items-center justify-between">
+                                <div class="space-y-1">
+                                    <Label>Coleccion Destacada</Label>
+                                    <p class="text-sm text-gray-500">
+                                        Aparecera en la pagina principal
+                                    </p>
+                                </div>
+                                <Switch />
+                            </div>
+
+                            <Separator />
+
+                            <div class="space-y-2">
+                                <Label for="active-until">Activa Hasta</Label>
+                                <Input
+                                    v-model="activeUntil"
+                                    name="active-until"
+                                    type="date"
+                                />
+                                <p class="text-sm text-gray-500">
+                                    Dejar vacio para que no expire
+                                </p>
+                            </div>
+                        </CardContent>
+                    </Card>
                 </div>
             </div>
         </section>

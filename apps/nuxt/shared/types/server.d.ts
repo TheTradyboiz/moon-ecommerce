@@ -63,6 +63,8 @@ declare global {
                     ratings: Models.Rating;
                 }
             >;
+
+            type Status = InferEnum<typeof tables.collectionStatus>;
         }
 
         namespace Category {
