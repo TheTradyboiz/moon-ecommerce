@@ -203,7 +203,7 @@
                             </SidebarTrigger>
 
                             <Breadcrumb class="border-l pl-4 px-2">
-                                <BreadcrumbList>
+                                <BreadcrumbList class="h-9 overflow-hidden">
                                     <template
                                         v-for="(item, index) in breadcrumb
                                             .breadcrumbs.value"
@@ -214,7 +214,7 @@
                                                 v-if="item.type === 'item'"
                                             >
                                                 <BreadcrumbPage
-                                                    class="cursor-default"
+                                                    class="cursor-default truncate"
                                                 >
                                                     {{ safeT(item.label) }}
                                                 </BreadcrumbPage>
@@ -225,6 +225,7 @@
                                             >
                                                 <BreadcrumbLink
                                                     :href="item.href"
+                                                    class="truncate"
                                                 >
                                                     {{ safeT(item.label) }}
                                                 </BreadcrumbLink>
