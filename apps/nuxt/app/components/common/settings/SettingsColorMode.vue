@@ -8,6 +8,7 @@
 
     defineProps<Props>();
 
+    const button = useTemplateRef("button");
     const colorMode = useColorMode();
 
     const modes: Components.ColorModeOption[] = [
@@ -42,10 +43,39 @@
         return modes[nextIndex]?.value ?? modes[0]!.value;
     }
 
-    function updateColorMode() {
+    function updateTheme() {
         colorMode.preference = getNextMode(
             colorMode.preference as Components.ColorModeOption["value"],
         );
+    }
+
+    function updateColorMode() {
+        if (!document.startViewTransition) {
+            updateTheme();
+            return;
+        }
+
+        const buttonElement: HTMLElement | undefined =
+            button.value?.$el || button.value;
+        const rect = buttonElement?.getBoundingClientRect();
+
+        if (rect) {
+            const x = ((rect.left + rect.width / 2) / window.innerHeight) * 100;
+            const y = ((rect.top + rect.height / 2) / window.innerWidth) * 100;
+
+            document.documentElement.style.setProperty(
+                "--view-transition-x",
+                `${x}%`,
+            );
+            document.documentElement.style.setProperty(
+                "--view-transition-y",
+                `${y}%`,
+            );
+        }
+
+        document.startViewTransition(() => {
+            updateTheme();
+        });
     }
 </script>
 
@@ -55,6 +85,7 @@
             <Tooltip>
                 <TooltipTrigger as-child>
                     <Button
+                        ref="button"
                         variant="outline"
                         size="icon"
                         @click="updateColorMode"
@@ -70,3 +101,27 @@
         </TooltipProvider>
     </ClientOnly>
 </template>
+
+<style lang="css">
+    ::view-transition-old(root) {
+        animation-delay: 500ms;
+    }
+
+    ::view-transition-new(root) {
+        animation: circle-in 1000ms;
+    }
+
+    @keyframes circle-in {
+        from {
+            clip-path: circle(
+                0% at var(--view-transition-x, 50%) var(--view-transition-y, 0%)
+            );
+        }
+        to {
+            clip-path: circle(
+                200% at var(--view-transition-x, 50%)
+                    var(--view-transition-y, 0%)
+            );
+        }
+    }
+</style>
