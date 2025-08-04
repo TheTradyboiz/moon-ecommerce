@@ -23,13 +23,13 @@
         "crossws": "^0.4.1",
         "currency.js": "^2.0.4",
         "drizzle-orm": "^0.44.2",
-        "effect": "^3.17.2",
+        "effect": "^3.17.6",
         "embla-carousel-vue": "^8.6.0",
-        "lucide-vue-next": "^0.526.0",
+        "lucide-vue-next": "^0.536.0",
         "mitt": "^3.0.1",
         "nodemailer": "^7.0.4",
         "nuxt": "^4.0.0",
-        "nuxt-auth-utils": "^0.5.20",
+        "nuxt-auth-utils": "^0.5.22",
         "nuxt-prepare": "^2.3.1",
         "pg": "^8.16.3",
         "pinia": "^3.0.3",
@@ -55,7 +55,7 @@
         "@types/sanitize-html": "^2.16.0",
         "drizzle-kit": "^0.31.4",
         "eslint": "^9.32.0",
-        "typescript": "^5.8.3"
+        "typescript": "^5.9.2"
     },
     "packageManager": "pnpm@10.13.1+sha512.37ebf1a5c7a30d5fabe0c5df44ee8da4c965ca0c5af3dbab28c3a1681b70a256218d05c81c9c0dcf767ef6b8551eb5b960042b9ed4300c59242336377e01cfad"
 }
