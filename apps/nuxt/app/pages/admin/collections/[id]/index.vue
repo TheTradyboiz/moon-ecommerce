@@ -338,14 +338,23 @@
                                         displayImages?.length
                                     }})
                                 </CardTitle>
-                                <Button
-                                    size="sm"
-                                    variant="outline"
-                                    @click="handleOpenImagesUploadModal"
-                                >
-                                    <Upload class="mr-2 size-4" />
-                                    Subir Nueva
-                                </Button>
+                                <div class="space-x-2">
+                                    <Button
+                                        size="sm"
+                                        variant="outline"
+                                        @click="handleOpenImagesUploadModal"
+                                    >
+                                        <Upload class="mr-2 size-4" />
+                                        Subir Nueva
+                                    </Button>
+                                    <ModelsImagesSelectScroll
+                                        :initial-selected="
+                                            displayImages.map(
+                                                (image) => image.id,
+                                            )
+                                        "
+                                    />
+                                </div>
                             </div>
                         </CardHeader>
                         <CardContent>

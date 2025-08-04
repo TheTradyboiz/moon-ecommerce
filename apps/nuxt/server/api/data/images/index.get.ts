@@ -17,6 +17,8 @@ export default defineWrappedResponseHandler(
         const query = getQuery(event);
         const { page, pageSize } = QuerySchema.parse(query);
 
+        console.log(getQuery(event));
+
         const [[totalResult], images] = await Promise.all([
             Images.getCount(),
             useDrizzle()
