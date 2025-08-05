@@ -134,7 +134,7 @@ export default defineWrappedCachedResponseHandler(
             products.map(async (product) => {
                 const mainImage = await processImage(
                     Images.getMainImage(product.images, imagesMap),
-                    "card",
+                    "hero",
                 );
 
                 const processedCategories = pipe(
@@ -181,7 +181,7 @@ export default defineWrappedCachedResponseHandler(
                         count: product.ratings.length,
                     },
                     reservedQuantity: product.reservedQuantity,
-                    mainImage,
+                    mainImage: mainImage!,
                 } satisfies ArrayType<Schema["data"]>;
             }),
         );

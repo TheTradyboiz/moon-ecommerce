@@ -60,6 +60,38 @@ export default defineWrappedResponseHandler(
             .delete(tables.images)
             .where(eq(tables.images.id, id));
 
+        // TODO: refactor
+
+        await CACHE.Invalidate(
+            "images",
+            "functions",
+            CACHE_KEYS.GET_IMAGE_ID(existingImage.id.toString(), "normal"),
+        );
+
+        await CACHE.Invalidate(
+            "images",
+            "functions",
+            CACHE_KEYS.GET_IMAGE_ID(existingImage.id.toString(), "card"),
+        );
+
+        await CACHE.Invalidate(
+            "images",
+            "functions",
+            CACHE_KEYS.GET_IMAGE_ID(existingImage.id.toString(), "full"),
+        );
+
+        await CACHE.Invalidate(
+            "images",
+            "functions",
+            CACHE_KEYS.GET_IMAGE_ID(existingImage.id.toString(), "hero"),
+        );
+
+        await CACHE.Invalidate(
+            "images",
+            "functions",
+            CACHE_KEYS.GET_IMAGE_ID(existingImage.id.toString(), "thumbnail"),
+        );
+
         return {
             code: "image-deleted",
         };

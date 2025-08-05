@@ -36,7 +36,7 @@ export default defineWrappedResponseHandler(
                 statusMessage: "invalid_data",
             });
 
-        const processedImages = await Promise.all(
+        const imageBuffers = await Promise.all(
             imageFields.map((field) =>
                 sharp(field.data)
                     .resize({
@@ -49,11 +49,16 @@ export default defineWrappedResponseHandler(
             ),
         );
 
-        const images = await Images.insert(
-            processedImages.map((img) => ({ image: img })),
+        const savedInStorage = await Promise.all(
+            imageBuffers.map((buffer) => Images.Storage.post(buffer)),
         );
 
-        if (!images.length)
+        const inserted = await useDrizzle()
+            .insert(tables.images)
+            .values(savedInStorage.map((fileName) => ({ path: fileName })))
+            .returning();
+
+        if (!inserted.length)
             throw createError({
                 statusCode: 500,
                 statusMessage: "insert_error",

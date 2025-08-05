@@ -116,7 +116,7 @@ export default defineWrappedResponseHandler(
 
                             return image;
                         },
-                        async (image) => await processImage(image, "card"),
+                        async (image) => await processImage(image, "full"),
                     );
 
                     const processedCategories = pipe(

@@ -12,6 +12,8 @@ export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
 
             return response;
         } catch (error) {
+            console.log(error);
+
             if (error instanceof z.ZodError)
                 throw createError({
                     statusCode: 400,

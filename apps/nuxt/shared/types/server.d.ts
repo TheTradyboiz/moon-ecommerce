@@ -33,12 +33,14 @@ declare global {
         };
 
         namespace Image {
+            type Preset = "thumbnail" | "card" | "full" | "hero" | "normal";
+
             type Insert = InferInsertModel<typeof tables.images>;
 
             type Select = InferSelectModel<typeof tables.images>;
 
             type Base = Prettify<
-                ChangeProperties<Models.Image.Select, { image: Branded.Base64 }>
+                Omit<Models.Image.Select, "path"> & { image: Branded.Base64 }
             >;
         }
 

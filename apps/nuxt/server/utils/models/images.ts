@@ -1,3 +1,4 @@
+import { createHash } from "crypto";
 import { pipe } from "effect";
 
 interface ImageRelationLike {
@@ -75,5 +76,55 @@ export const Images = {
                 new Date(b.createdAt).getTime() -
                 new Date(a.createdAt).getTime(),
         );
+    },
+
+    packImage(
+        source: Models.Image.Select,
+        buffer: Buffer<ArrayBufferLike>,
+        mimeType: string,
+    ): Models.Image.Base {
+        const base64Image = `data:image/${mimeType};base64,${buffer.toString(
+            "base64",
+        )}`;
+
+        return {
+            ...source,
+            image: base64Image as Branded.Base64,
+        };
+    },
+
+    Storage: {
+        getStorage() {
+            return useStorage("images");
+        },
+
+        generateContentHash(buffer: Buffer, hashLength: number = 16): string {
+            return createHash("sha256")
+                .update(buffer)
+                .digest("hex")
+                .slice(0, hashLength);
+        },
+
+        async post(buffer: Buffer): Promise<string> {
+            const storage = this.getStorage();
+            const contentHash = this.generateContentHash(buffer);
+            const fileName = `${contentHash}.jpeg`;
+
+            const exists = await storage.hasItem(fileName);
+            if (!exists) {
+                await storage.setItemRaw(fileName, buffer);
+            }
+
+            return fileName;
+        },
+
+        async get(fileName: string): Promise<Buffer | undefined> {
+            const storage = this.getStorage();
+            const exists = await storage.getItemRaw(fileName);
+
+            if (!exists) return;
+            const buffer = await storage.getItemRaw(fileName);
+            return buffer as Buffer;
+        },
     },
 };

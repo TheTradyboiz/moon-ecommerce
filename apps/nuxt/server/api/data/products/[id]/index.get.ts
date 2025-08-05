@@ -82,7 +82,7 @@ export default defineWrappedCachedResponseHandler(
             : false;
 
         const processedImages = await Promise.all(
-            images.map(async (image) => processImage(image, "card")),
+            images.map(async (image) => processImage(image, "hero")),
         );
 
         const processedCategories = categories.map((category) => ({

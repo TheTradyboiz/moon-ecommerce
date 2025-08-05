@@ -201,8 +201,12 @@ export default defineWrappedResponseHandler(
         });
 
         await Promise.all([
-            CACHE.Invalidate(CACHE_KEYS.GET_COLLECTIONS()),
-            CACHE_KEYS.GET_COLLECTIONS_ID(body.id.toString()),
+            CACHE.Invalidate("cache", "handlers", CACHE_KEYS.GET_COLLECTIONS()),
+            CACHE.Invalidate(
+                "cache",
+                "handlers",
+                CACHE_KEYS.GET_COLLECTIONS_ID(body.id.toString()),
+            ),
         ]);
 
         return {

@@ -123,6 +123,12 @@ export default defineNuxtConfig({
         experimental: {
             websocket: true,
         },
+        storage: {
+            images: {
+                driver: "fs",
+                base: "./storage/images",
+            },
+        },
     },
     runtimeConfig: {
         gmailUser: process.env.GMAIL_USER,
