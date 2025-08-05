@@ -16,3 +16,5 @@ tasks:
     tsup:
         command: npx tsup
         toolchain: node
+        options:
+            cache: false

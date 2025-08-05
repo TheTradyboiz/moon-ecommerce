@@ -19,6 +19,8 @@ tasks:
         command: npx nuxi dev
         toolchain: node
         local: true
+        deps:
+            - database:tsup
 
     prepare:
         command: npx nuxi prepare
@@ -31,13 +33,3 @@ tasks:
         toolchain: node
         options:
             cache: false
-
-    drizzle-kit:
-        command: npx drizzle-kit
-        toolchain: node
-        options:
-            cache: false
-
-    pnpm:
-        command: pnpm
-        toolchain: node
