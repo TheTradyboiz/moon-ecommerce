@@ -5,3 +5,5 @@
 
 # The Black Hole
 node_modules
+
+.env

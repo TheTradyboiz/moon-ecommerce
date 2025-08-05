@@ -1,0 +1,6 @@
+{
+    "name": "@/source",
+    "private": true,
+    "type": "module",
+    "version": "0.2"
+}

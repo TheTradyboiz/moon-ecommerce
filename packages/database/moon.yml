@@ -1,0 +1,18 @@
+$schema: https://moonrepo.dev/schemas/project.json
+
+language: typescript
+
+project:
+    name: database
+    description: NuxtApp
+    owner: MauroGonzalez51
+    maintainers: ["MauroGonzalez51"]
+
+tasks:
+    drizzle-kit:
+        command: npx drizzle-kit
+        toolchain: node
+
+    tsup:
+        command: npx tsup
+        toolchain: node

@@ -1,10 +1,11 @@
 {
-    "name": "nuxt",
+    "name": "@moon-ecommerce/apps-nuxt",
     "private": true,
     "type": "module",
     "version": "0.2",
     "dependencies": {
         "@egjs/vue3-infinitegrid": "^4.12.0",
+        "@moon-ecommerce/packages-database": "workspace:*",
         "@nuxt/image": "^1.11.0",
         "@nuxtjs/color-mode": "^3.5.2",
         "@nuxtjs/i18n": "^10.0.3",
@@ -20,6 +21,7 @@
         "chart.js": "^4.5.0",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
+        "consola": "^3.4.2",
         "crossws": "^0.4.1",
         "currency.js": "^2.0.4",
         "drizzle-orm": "^0.44.4",
@@ -53,7 +55,6 @@
         "@types/node": "^24.2.0",
         "@types/nodemailer": "^6.4.17",
         "@types/sanitize-html": "^2.16.0",
-        "drizzle-kit": "^0.31.4",
         "eslint": "^9.32.0",
         "typescript": "^5.9.2"
     },
