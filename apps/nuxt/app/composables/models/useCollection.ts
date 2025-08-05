@@ -26,6 +26,7 @@ export default function (
         data: collection,
         status,
         refresh,
+        clear,
     } = useLazyFetch(`/api/data/collections/${collectionId.value}`, {
         method: "get",
         key,
@@ -134,6 +135,7 @@ export default function (
         collection,
         localizedData,
         refresh,
+        clear,
         status,
         mainImage,
         images,

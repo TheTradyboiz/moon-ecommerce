@@ -7,6 +7,10 @@
 
     const props = defineProps<Props>();
 
+    defineEmits<{
+        submit: [Set<Models.Image.Base["id"]>];
+    }>();
+
     const { loading } = useLoading();
     const currentPage = ref<number>(0);
     const images = useState<Models.Image.Base[]>(
@@ -68,7 +72,7 @@
         :component="{ itemHeight: 192 }"
         multiple
         @load-mode="loadPage"
-        @submit="(values) => console.log(values)"
+        @submit="(values) => $emit('submit', values)"
     >
         <template #header>
             <SheetTitle>Select an Image</SheetTitle>

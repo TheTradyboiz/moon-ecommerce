@@ -60,8 +60,6 @@ export default defineWrappedResponseHandler(
                             (t) => t.locale === translation.locale,
                         );
 
-                        console.log(matchTranslation);
-
                         if (!matchTranslation) return;
 
                         return {
@@ -73,16 +71,6 @@ export default defineWrappedResponseHandler(
                     },
                 )
                 .filter((translation) => translation !== undefined);
-
-            console.log(translations);
-
-            const mainImage = collection.banners.find(
-                (image) => image.isPrimary,
-            );
-
-            const images = collection.banners.filter(
-                (image) => !image.isPrimary,
-            );
 
             await tx
                 .update(tables.collections)
@@ -117,88 +105,36 @@ export default defineWrappedResponseHandler(
                 ),
             );
 
-            if (
-                mainImage &&
-                body.mainImage &&
-                mainImage.imageId !== body.mainImage
-            ) {
-                await tx
-                    .update(tables.collectionsBanners)
-                    .set({ isPrimary: false })
-                    .where(
-                        and(
-                            eq(tables.collectionsBanners.collectionId, body.id),
-                            eq(
-                                tables.collectionsBanners.imageId,
-                                mainImage.imageId,
-                            ),
-                        ),
-                    );
+            await tx
+                .delete(tables.collectionsBanners)
+                .where(eq(tables.collectionsBanners.collectionId, body.id));
 
-                await tx
-                    .insert(tables.collectionsBanners)
-                    .values({
+            if (body.mainImage) {
+                const [mainImage] = await tx
+                    .select()
+                    .from(tables.images)
+                    .where(eq(tables.images.id, body.mainImage))
+                    .limit(1);
+
+                if (mainImage)
+                    await tx.insert(tables.collectionsBanners).values({
+                        imageId: mainImage.id,
                         collectionId: body.id,
-                        imageId: body.mainImage,
                         isPrimary: true,
-                    })
-                    .onConflictDoUpdate({
-                        target: [
-                            tables.collectionsBanners.collectionId,
-                            tables.collectionsBanners.imageId,
-                        ],
-                        set: {
-                            isPrimary: true,
-                        },
                     });
             }
 
-            if (!body.mainImage)
-                await tx
-                    .update(tables.collectionsBanners)
-                    .set({ isPrimary: false })
-                    .where(eq(tables.collectionsBanners.collectionId, body.id));
-
-            const originalImages = new Set(
-                images.map((image) => image.imageId),
-            );
-
-            const newImages = new Set(body.images);
-
-            const imagesToDelete = originalImages.difference(newImages);
-            const imagesToInsert = newImages.difference(originalImages);
-
-            if (imagesToDelete.size > 0)
-                await Promise.all(
-                    Array.from(imagesToDelete).map((imageId) =>
-                        tx
-                            .delete(tables.collectionsBanners)
-                            .where(
-                                and(
-                                    eq(
-                                        tables.collectionsBanners.collectionId,
-                                        body.id,
-                                    ),
-                                    eq(
-                                        tables.collectionsBanners.imageId,
-                                        imageId,
-                                    ),
-                                ),
-                            ),
-                    ),
-                );
-
-            if (imagesToInsert.size > 0)
-                await Promise.all(
-                    Array.from(imagesToInsert).map((imageId) =>
-                        tx.insert(tables.collectionsBanners).values({
-                            collectionId: body.id,
-                            imageId,
-                            isPrimary: false,
-                        }),
-                    ),
+            if (body.images.length > 0)
+                await tx.insert(tables.collectionsBanners).values(
+                    body.images.map((image) => ({
+                        imageId: image,
+                        collectionId: body.id,
+                        isPrimary: false,
+                    })),
                 );
         });
+
+        if (body.mainImage) Images.Cache.Invalidate(body.mainImage.toString());
 
         await Promise.all([
             CACHE.Invalidate("cache", "handlers", CACHE_KEYS.GET_COLLECTIONS()),
@@ -206,6 +142,9 @@ export default defineWrappedResponseHandler(
                 "cache",
                 "handlers",
                 CACHE_KEYS.GET_COLLECTIONS_ID(body.id.toString()),
+            ),
+            ...body.images.map((imageId) =>
+                Images.Cache.Invalidate(imageId.toString()),
             ),
         ]);
 

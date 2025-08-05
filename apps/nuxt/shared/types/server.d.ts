@@ -40,7 +40,9 @@ declare global {
             type Select = InferSelectModel<typeof tables.images>;
 
             type Base = Prettify<
-                Omit<Models.Image.Select, "path"> & { image: Branded.Base64 }
+                Pick<Models.Image.Select, "id" | "createdAt"> & {
+                    image: Branded.Base64;
+                }
             >;
         }
 

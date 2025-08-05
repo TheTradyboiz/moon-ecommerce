@@ -99,6 +99,27 @@ export const Images = {
             image: base64Image as Branded.Base64,
         };
     },
+    Cache: {
+        async Invalidate(id: string) {
+            const variants: Models.Image.Preset[] = [
+                "normal",
+                "thumbnail",
+                "card",
+                "full",
+                "hero",
+            ];
+
+            await Promise.all(
+                variants.map((preset) =>
+                    CACHE.Invalidate(
+                        "images",
+                        "functions",
+                        CACHE_KEYS.GET_IMAGE_ID(id, preset),
+                    ),
+                ),
+            );
+        },
+    },
 
     Storage: {
         getStorage() {

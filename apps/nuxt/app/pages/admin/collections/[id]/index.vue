@@ -27,7 +27,6 @@
         products,
         productMeta,
         loadPage,
-        refresh,
     } = useCollection(id, { key: "admin" });
     const translationsMap = useState(
         `collection:${id.value}:translations`,
@@ -75,8 +74,28 @@
         const mainImageChange =
             displayImages.value[0]?.id !== mainImage.value?.id;
 
+        const originalSecondaryImages = new Set(
+            collection.value?.data.images.map((image) => image.image.id) || [],
+        );
+
+        const currentSecondaryImages = new Set(
+            displayImages.value.slice(1).map((img) => img.id),
+        );
+
+        const addedImages = [...currentSecondaryImages].filter(
+            (id) => !originalSecondaryImages.has(id),
+        );
+        const removedImages = [...originalSecondaryImages].filter(
+            (id) => !currentSecondaryImages.has(id),
+        );
+
+        const imagesContentChange =
+            addedImages.length > 0 || removedImages.length > 0;
+
         const lengthImagesChange =
-            displayImages.value.length !== allImages.value.length;
+            displayImages.value.length !==
+            (collection.value?.data.images.length || 0) +
+                (mainImage.value ? 1 : 0);
 
         const statusChange =
             selectedStatus.value !== collection.value?.data.status;
@@ -90,7 +109,8 @@
             mainImageChange ||
             lengthImagesChange ||
             statusChange ||
-            activeUntilChange
+            activeUntilChange ||
+            imagesContentChange
         );
     });
 
@@ -186,9 +206,35 @@
                 images: displayImages.value.slice(1).map((image) => image.id),
             },
         })
-            .then((response) => {
-                console.log(response);
-                refresh();
+            .then(() => window.location.reload())
+            .catch((error) => errorToast.handle(error));
+    }
+
+    function handleImagesSelect(selectedIds: Set<Models.Image.Base["id"]>) {
+        const availableImages = new Set(
+            displayImages.value.map((image) => image.id),
+        );
+
+        const needToFetch = Array.from(selectedIds).filter(
+            (id) => !availableImages.has(id),
+        );
+
+        Promise.all(
+            needToFetch.map((imageId) => $fetch(`/api/data/images/${imageId}`)),
+        )
+            .then((responses) => {
+                const images = responses.map<Models.Image.Base>(({ data }) => ({
+                    id: data.id,
+                    image: data.image as Branded.Base64,
+                    createdAt: new Date(data.createdAt),
+                }));
+
+                displayImages.value = [
+                    ...displayImages.value.filter((image) =>
+                        selectedIds.has(image.id),
+                    ),
+                    ...images,
+                ];
             })
             .catch((error) => errorToast.handle(error));
     }
@@ -332,13 +378,15 @@
 
                     <Card>
                         <CardHeader>
-                            <div class="flex items-center justify-between">
+                            <div
+                                class="flex items-center gap-2 justify-between"
+                            >
                                 <CardTitle>
                                     Imagenes de la Coleccion ({{
                                         displayImages?.length
                                     }})
                                 </CardTitle>
-                                <div class="space-x-2">
+                                <div class="space-x-2 flex">
                                     <Button
                                         size="sm"
                                         variant="outline"
@@ -353,6 +401,7 @@
                                                 (image) => image.id,
                                             )
                                         "
+                                        @submit="handleImagesSelect"
                                     />
                                 </div>
                             </div>
