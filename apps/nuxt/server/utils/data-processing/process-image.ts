@@ -1,6 +1,4 @@
-import path from "path";
 import sharp from "sharp";
-import { readFile } from "fs/promises";
 
 async function processImage(
     image: Models.Image.Select,
@@ -9,17 +7,11 @@ async function processImage(
     const imagePath = await Images.Storage.get(image.path);
 
     if (!imagePath) {
-        const placeholderPath = path.resolve(
-            process.cwd(),
-            "public",
-            "placeholder.svg",
-        );
-
-        const buffer = await readFile(placeholderPath);
+        const buffer = Buffer.from(Images.PLACEHOLDER_SVG);
 
         const processedImage = await sharp(buffer).jpeg().toBuffer();
 
-        return Images.packImage(image, processedImage, "png");
+        return Images.packImage(image, processedImage, "svg");
     }
 
     switch (preset) {
