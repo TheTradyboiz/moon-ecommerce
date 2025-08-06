@@ -4,8 +4,7 @@
     import type { H3Error } from "h3";
 
     const modal = useModal();
-
-    const { fetch } = useUserSession();
+    const errorToast = useServerErrorToast();
 
     const { LoginSchema } = useLoginSchema();
     const { handleSubmit } = useForm({
@@ -15,20 +14,16 @@
             password: "",
         },
     });
-
     const onSubmit = handleSubmit((values) => {
         $fetch("/api/auth/login", {
             method: "POST",
             body: values,
         })
-            .then((response) => {
-                if (response.code === "user-logged") {
-                    toast.success("User logged");
-                    modal.open.value = false;
-                    fetch();
-                }
+            .then(async () => {
+                if (modal.open.value) modal.open.value = false;
+                toast.success("User logged");
             })
-            .catch((error: H3Error) => useServerErrorToast().handle(error));
+            .catch((error: H3Error) => errorToast.handle(error));
     });
 </script>
 

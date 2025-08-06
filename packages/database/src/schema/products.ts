@@ -208,7 +208,7 @@ export const productsFavorites = pgTable(
                 onUpdate: "cascade",
             }),
 
-        userId: integer("user_id")
+        userId: text("user_id")
             .notNull()
             .references(() => users.id),
     },

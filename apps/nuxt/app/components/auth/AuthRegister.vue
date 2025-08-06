@@ -19,33 +19,21 @@
         },
     });
 
+    const errorToast = useServerErrorToast();
+
     const onSubmit = handleSubmit((values) => {
         $fetch("/api/auth/register", {
             method: "POST",
             body: values,
         })
-            .then((response) => {
-                if (response.code === "user-created") {
-                    toast.success(
-                        $t("auth.register.success.user_created.title"),
-                        {
-                            description: $t(
-                                "auth.register.success.user_created.description",
-                            ),
-                            position: "top-left",
-                        },
-                    );
-
-                    modal.loadComponent({
-                        loader: () =>
-                            import(
-                                "~/components/auth/modal/AuthLoginModal.vue"
-                            ),
-                        key: "auth:login",
-                    });
-                }
+            .then(() => {
+                modal.loadComponent({
+                    loader: () =>
+                        import("~/components/auth/modal/AuthLoginModal.vue"),
+                    key: "auth:login",
+                });
             })
-            .catch((error: H3Error) => useServerErrorToast().handle(error));
+            .catch((error: H3Error) => errorToast.handle(error));
     });
 </script>
 

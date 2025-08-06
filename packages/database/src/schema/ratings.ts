@@ -1,5 +1,5 @@
 import { relations, sql } from "drizzle-orm";
-import { pgTable, integer, check, primaryKey } from "drizzle-orm/pg-core";
+import { pgTable, integer, check, text, primaryKey } from "drizzle-orm/pg-core";
 import { collections, products, users } from "./index";
 
 export const collectionsRatings = pgTable(
@@ -11,7 +11,7 @@ export const collectionsRatings = pgTable(
                 onDelete: "cascade",
                 onUpdate: "cascade",
             }),
-        userId: integer("user_id")
+        userId: text("user_id")
             .notNull()
             .references(() => users.id, {
                 onDelete: "cascade",
@@ -51,7 +51,7 @@ export const productsRatings = pgTable(
                 onDelete: "cascade",
                 onUpdate: "cascade",
             }),
-        userId: integer("user_id")
+        userId: text("user_id")
             .notNull()
             .references(() => users.id, {
                 onDelete: "cascade",

@@ -25,7 +25,7 @@ export const orderStatus = pgEnum("order_status", [
 
 export const orders = pgTable("orders", {
     id: serial("id").primaryKey(),
-    userId: integer("user_id").references(() => users.id, {
+    userId: text("user_id").references(() => users.id, {
         onUpdate: "cascade",
         onDelete: "set null",
     }),

@@ -12,16 +12,17 @@
         Archive,
         Briefcase,
     } from "lucide-vue-next";
-    import type { User as UserType } from "nuxt-auth-utils";
 
     const isMobile = useMediaQuery("(max-width: 768px)");
 
     const breadcrumb = useBreadcrumb();
-    const { user, loggedIn, clear } = useUserSession();
     const { safeT } = useSafeTranslation();
 
     const socketId = useSocketId();
     const modal = useModal();
+
+    const authClient = useAuthClient();
+    const { data: session } = await authClient.useSession(useFetch);
 
     const sidebarItems = computed<Components.SidebarGenerate.SidebarContent[]>(
         () => [
@@ -48,7 +49,7 @@
                         label: "pages.orders.title",
                         tooltip: "pages.orders.title",
                         icon: Truck,
-                        hidden: !user.value,
+                        hidden: !session.value?.user,
                     },
                 ],
             },
@@ -61,8 +62,7 @@
                         label: "pages.admin.images.title",
                         tooltip: "pages.admin.images.title",
                         icon: UserCog,
-                        hidden:
-                            (user.value as UserType | null)?.role !== "admin",
+                        hidden: session.value?.user.role !== "admin",
                     },
                     {
                         type: "link",
@@ -70,8 +70,7 @@
                         label: "pages.collections.title",
                         tooltip: "pages.collections.title",
                         icon: Briefcase,
-                        hidden:
-                            (user.value as UserType | null)?.role !== "admin",
+                        hidden: session.value?.user.role !== "admin",
                     },
                 ],
             },
@@ -112,15 +111,15 @@
                 {
                     label: "auth.misc.logout",
                     icon: LogOut,
-                    disabled: !loggedIn.value,
-                    action: () => clear(),
+                    disabled: !session.value,
+                    action: async () => await authClient.signOut(),
                 },
             ],
         ],
     );
 
-    onMounted(() => {
-        socketId.init();
+    onMounted(async () => {
+        await socketId.init();
     });
 </script>
 
@@ -164,9 +163,9 @@
                                         <SidebarMenuButton
                                             size="lg"
                                             class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground h-8"
-                                            :class="{ 'h-12': loggedIn }"
+                                            :class="{ 'h-12': !!session?.user }"
                                         >
-                                            <template v-if="!loggedIn">
+                                            <template v-if="!!session?.user">
                                                 <User />
                                                 <span>{{
                                                     $t("user.display")
@@ -271,6 +270,8 @@
                                 v-bind="modal.componentProps.value"
                             />
                         </Sheet>
+
+                        {{ session }}
 
                         <slot />
                     </section>

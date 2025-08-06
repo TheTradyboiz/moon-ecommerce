@@ -1,13 +1,13 @@
-import type { User } from "nuxt-auth-utils";
+import { authClient } from "@/lib/auth-client";
 
-export default defineNuxtRouteMiddleware(() => {
-    const { loggedIn, user } = useUserSession();
+export default defineNuxtRouteMiddleware(async () => {
     const { $localeRoute } = useNuxtApp();
+    const { data: session } = await authClient.useSession(useFetch);
 
     if (
-        !loggedIn.value ||
-        !user.value ||
-        (user.value as User | null)?.role !== "admin"
+        session.value &&
+        session.value.user &&
+        session.value.user.role !== "admin"
     ) {
         return navigateTo(
             $localeRoute({

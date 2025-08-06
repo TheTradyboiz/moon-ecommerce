@@ -2,7 +2,7 @@
     import { ShoppingBag } from "lucide-vue-next";
 
     const { $eventBus } = useNuxtApp();
-    const { loggedIn } = useUserSession();
+    const { data: session } = await useAuthClient().useSession(useFetch);
 
     const { data, refresh, execute } = useFetch(
         "/api/data/shopping-bag/count-products",
@@ -24,7 +24,7 @@
     onMounted(() => {
         $eventBus.on("shopping-bag:product-count:refresh", () => refresh());
 
-        if (loggedIn.value) execute();
+        if (session.value) execute();
     });
 </script>
 

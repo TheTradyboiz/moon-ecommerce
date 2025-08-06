@@ -34,7 +34,6 @@ export default defineNuxtConfig({
         "shadcn-nuxt",
         "@nuxtjs/color-mode",
         "@vueuse/nuxt",
-        "nuxt-auth-utils",
         "@vee-validate/nuxt",
         "nuxt-prepare",
         "@pinia/nuxt",

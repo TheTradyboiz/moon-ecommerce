@@ -26,7 +26,7 @@ export default defineWrappedCachedResponseHandler(
                 statusMessage: "object_not_found",
             });
 
-        const proccessedImage = await processImage(image);
+        const proccessedImage = await processImage(image, "normal");
 
         return {
             code: "image-sent",

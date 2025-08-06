@@ -1,11 +1,11 @@
 <script setup lang="ts">
     import { ChevronsUpDown } from "lucide-vue-next";
-    import type { User } from "nuxt-auth-utils";
 
-    const { user } = useUserSession();
+    const { data: session } = await useAuthClient().useSession(useFetch);
+
     const email = computed(() => {
-        if (!user.value) return;
-        return maskEmail((user.value as User).email as Branded.Email);
+        if (!session.value) return;
+        return maskEmail(session.value.user.email as Branded.Email);
     });
 </script>
 
@@ -14,9 +14,7 @@
         <AvatarImage src="/placeholder.svg" />
     </Avatar>
     <div class="grid flex-1 text-left text-sm leading-tight">
-        <span class="truncate font-semibold">{{
-            (user as User | undefined)?.name
-        }}</span>
+        <span class="truncate font-semibold">{{ session?.user.name }}</span>
         <span class="truncate text-xs">{{ email }}</span>
     </div>
     <ChevronsUpDown class="ml-auto size-4" />

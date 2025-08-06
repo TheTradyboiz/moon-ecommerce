@@ -22,13 +22,9 @@ import {
 export const userRole = pgEnum("user_role", ["user", "admin"]);
 
 export const users = pgTable("user", {
-    id: serial("id").primaryKey(),
-    role: userRole("role").notNull().default("user"),
+    id: text("id").primaryKey(),
     name: text("name").notNull(),
     email: text("email").notNull().unique(),
-    firstName: varchar("first_name", { length: 100 }).notNull(),
-    lastName: varchar("last_name", { length: 100 }),
-    phone: varchar("phone", { length: 20 }).notNull(),
     emailVerified: boolean("email_verified")
         .$defaultFn(() => false)
         .notNull(),
@@ -41,7 +37,7 @@ export const users = pgTable("user", {
 });
 
 export const sessions = pgTable("session", {
-    id: serial("id").primaryKey(),
+    id: text("id").primaryKey(),
     expiresAt: timestamp("expires_at").notNull(),
     token: text("token").notNull().unique(),
     createdAt: timestamp("created_at").notNull(),
@@ -54,7 +50,7 @@ export const sessions = pgTable("session", {
 });
 
 export const accounts = pgTable("account", {
-    id: serial("id").primaryKey(),
+    id: text("id").primaryKey(),
     accountId: text("account_id").notNull(),
     providerId: text("provider_id").notNull(),
     userId: text("user_id")
@@ -81,6 +77,7 @@ export const verification = pgTable("verification", {
 });
 
 export const usersRelations = relations(users, ({ many, one }) => ({
+    information: one(usersInformation),
     address: many(userAddresses),
     shoppingBag: one(shoppingBag),
     orders: many(orders),
@@ -92,11 +89,38 @@ export const usersRelations = relations(users, ({ many, one }) => ({
 
 // ! --------------------------------------------------------------------------------------------|>
 
+export const usersInformation = pgTable("users_information", {
+    id: serial("id").primaryKey(),
+    userId: text("user_id")
+        .notNull()
+        .unique()
+        .references(() => users.id, {
+            onDelete: "cascade",
+            onUpdate: "cascade",
+        }),
+    role: userRole("role").notNull().default("user"),
+    firstName: varchar("first_name", { length: 100 }).notNull(),
+    lastName: varchar("last_name", { length: 100 }),
+    phone: varchar("phone", { length: 20 }).notNull(),
+});
+
+export const usersInformationRelations = relations(
+    usersInformation,
+    ({ one }) => ({
+        user: one(users, {
+            fields: [usersInformation.userId],
+            references: [users.id],
+        }),
+    }),
+);
+
+// ! --------------------------------------------------------------------------------------------|>
+
 export const userAddresses = pgTable(
     "user_addresses",
     {
         id: serial("id").primaryKey(),
-        userId: integer("user_id")
+        userId: text("user_id")
             .notNull()
             .references(() => users.id, {
                 onDelete: "cascade",

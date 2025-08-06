@@ -4,6 +4,7 @@ import {
     serial,
     integer,
     timestamp,
+    text,
     uniqueIndex,
     primaryKey,
 } from "drizzle-orm/pg-core";
@@ -15,7 +16,7 @@ export const shoppingBag = pgTable(
     "shopping_bag",
     {
         id: serial("id").primaryKey(),
-        userId: integer("user_id")
+        userId: text("user_id")
             .notNull()
             .references(() => users.id, {
                 onDelete: "cascade",

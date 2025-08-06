@@ -1,11 +1,11 @@
 import { relations } from "drizzle-orm";
 import {
-    integer,
-    pgTable,
+    text,
     varchar,
     timestamp,
     primaryKey,
     index,
+    pgTable,
 } from "drizzle-orm/pg-core";
 import { users } from "./index";
 
@@ -13,7 +13,7 @@ export const socketUsers = pgTable(
     "socket_users",
     {
         socketId: varchar("socket_id", { length: 255 }).notNull(),
-        userId: integer("user_id")
+        userId: text("user_id")
             .notNull()
             .references(() => users.id, {
                 onDelete: "cascade",
