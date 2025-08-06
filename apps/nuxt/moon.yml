@@ -27,6 +27,8 @@ tasks:
         toolchain: node
         options:
             cache: false
+        deps: 
+            - database:tsup
 
     shadcn:
         command: npx shadcn-vue@latest
