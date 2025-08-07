@@ -1,6 +1,7 @@
-import { createTransport } from "nodemailer";
-import { createSSRApp, defineAsyncComponent, type Component } from "vue";
+import type { Component } from "vue";
 import { renderToString } from "@vue/server-renderer";
+import { createTransport } from "nodemailer";
+import { createSSRApp, defineAsyncComponent } from "vue";
 import { z } from "zod";
 
 type SuccessCode = "email-sent";
@@ -9,8 +10,8 @@ interface Schema {
     response: string;
 }
 
-const Schema = z.object({
-    to: z.string().email().max(255),
+const DataSchema = z.object({
+    to: z.email().max(255),
     subject: z.string().min(1),
     component: z.string().min(1),
     props: z.record(z.string(), z.unknown()),
@@ -20,13 +21,14 @@ export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode, Schema> => {
         const requestIP = getClientIP(event);
 
-        if (await isRateLimited(requestIP, "email:sent"))
+        if (await isRateLimited(requestIP, "email:sent")) {
             throw createError({
                 statusCode: 427,
                 statusMessage: "too_many_requests",
             });
+        }
 
-        const data = await readValidatedBody(event, Schema.parse);
+        const data = await readValidatedBody(event, DataSchema.parse);
 
         const runtimeConfig = useRuntimeConfig();
 
@@ -55,7 +57,8 @@ export default defineWrappedResponseHandler(
                     html: content,
                 },
                 (error, info) => {
-                    if (error) reject();
+                    if (error)
+                        reject(new Error("email-sending-failed"));
                     resolve({ code: "email-sent", response: info.response });
                 },
             );

@@ -1,5 +1,5 @@
-import { z } from "zod";
 import type { User } from "nuxt-auth-utils";
+import { z } from "zod";
 
 type SuccessCode = "address-deleted";
 
@@ -20,11 +20,12 @@ export default defineWrappedResponseHandler(
             .from(tables.userAddresses)
             .where(eq(tables.userAddresses.id, id));
 
-        if (!existingAddress)
+        if (!existingAddress) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "object_not_found",
             });
+        }
 
         if (
             !Users.hasPermission(
@@ -33,22 +34,24 @@ export default defineWrappedResponseHandler(
                 "user-address",
                 existingAddress,
             )
-        )
+        ) {
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
             });
+        }
 
         const [deleted] = await useDrizzle()
             .delete(tables.userAddresses)
             .where(eq(tables.userAddresses.id, existingAddress.id))
             .returning();
 
-        if (!deleted)
+        if (!deleted) {
             throw createError({
                 statusCode: 500,
                 statusMessage: "delete_error",
             });
+        }
 
         return {
             code: "address-deleted",

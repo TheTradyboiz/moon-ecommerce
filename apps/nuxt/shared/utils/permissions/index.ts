@@ -8,22 +8,26 @@ const ROLES = {
         "user-address": {
             create: true,
             view: ({ user, data }) => {
-                if (!data) return false;
+                if (!data)
+                    return false;
                 return user.id === data.userId;
             },
             update: ({ user, data }) => {
-                if (!data) return false;
+                if (!data)
+                    return false;
                 return user.id === data.userId;
             },
             delete: ({ user, data }) => {
-                if (!data) return false;
+                if (!data)
+                    return false;
                 return user.id === data.userId && !data.isDefault;
             },
         },
-        orders: {
+        "orders": {
             create: true,
             view: ({ user, data }) => {
-                if (!data) return false;
+                if (!data)
+                    return false;
                 return user.id === data.userId;
             },
         },
@@ -63,19 +67,23 @@ export function hasPermission<
     return applicableRoles.some((role: keyof typeof ROLES) => {
         const rolePermissions = ROLES[role];
 
-        if (!rolePermissions || !(model in rolePermissions)) return false;
+        if (!rolePermissions || !(model in rolePermissions))
+            return false;
 
-        const modelPermissions =
-            rolePermissions[model as keyof typeof rolePermissions];
+        const modelPermissions
+            = rolePermissions[model as keyof typeof rolePermissions];
 
-        if (!modelPermissions || !(action in modelPermissions)) return false;
+        if (!modelPermissions || !(action in modelPermissions))
+            return false;
 
-        const actionPermission =
-            modelPermissions[action as keyof typeof modelPermissions];
+        const actionPermission
+            = modelPermissions[action as keyof typeof modelPermissions];
 
-        if (!actionPermission) return false;
+        if (!actionPermission)
+            return false;
 
-        if (typeof actionPermission === "boolean") return actionPermission;
+        if (typeof actionPermission === "boolean")
+            return actionPermission;
 
         if (typeof actionPermission === "function")
             return actionPermission({ user, data });
@@ -94,5 +102,5 @@ export function filterByPermission<
     model: Model,
     items: DataType[],
 ): DataType[] {
-    return items.filter((item) => hasPermission(user, action, model, item));
+    return items.filter(item => hasPermission(user, action, model, item));
 }

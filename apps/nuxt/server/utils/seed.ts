@@ -8,12 +8,13 @@
  *
  */
 
-import { drizzle } from "drizzle-orm/node-postgres";
-import { count } from "drizzle-orm";
-import { consola } from "consola";
-import * as schema from "@moon-ecommerce/packages-database";
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import process from "node:process";
+import * as schema from "@moon-ecommerce/packages-database";
+import { consola } from "consola";
+import { count } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/node-postgres";
 
 type ProductInsert = InferInsertModel<typeof schema.products>;
 type ProductCategoryInsert = InferInsertModel<typeof schema.productCategories>;
@@ -30,36 +31,36 @@ type CollectionRatingInsert = InferInsertModel<
 type ProductRatingInsert = InferInsertModel<typeof schema.productsRatings>;
 
 type Connection = NodePgDatabase<typeof schema> & { $client: string };
-type Result<T> =
-    | { status: "success"; data: T }
+type Result<T>
+    = | { status: "success"; data: T }
     | { status: "error"; error: unknown };
 
-type SpecsMeta = {
+interface SpecsMeta {
     label: string;
     title: string;
     description?: string;
-};
+}
 
-type SpecsTableLabelRow = {
+interface SpecsTableLabelRow {
     labelRow: true;
     labels: string[];
-};
+}
 
-type SpecsTableRow = {
+interface SpecsTableRow {
     labelRow: never;
     [key: string]: string | number | boolean;
-};
+}
 
 type SpecsTable = {
     type: "table";
     data: [SpecsTableLabelRow, ...SpecsTableRow[]];
 } & SpecsMeta;
 
-type ChartDataset = {
+interface ChartDataset {
     label: string;
     values: number[];
     color?: string;
-};
+}
 
 type SpecsChart = {
     type: "chart";
@@ -104,11 +105,13 @@ interface Args<
     options: Partial<Options>;
 }
 
-const getRandomCount = (min: number, max: number) =>
-    Math.floor(Math.random() * (max - min + 1)) + min;
+function getRandomCount(min: number, max: number) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 
-const getRandomElement = <T>(array: T[]): T =>
-    array[Math.floor(Math.random() * array.length)];
+function getRandomElement<T>(array: T[]): T {
+    return array[Math.floor(Math.random() * array.length)];
+}
 
 export function createRandomMix<
     Source extends Record<string, unknown>,
@@ -135,8 +138,8 @@ export function createRandomMix<
         Set<Source[SourceKey]>
     >();
 
-    sourceItems.forEach((item) => connections.set(item[sourceKey], new Set()));
-    targetItems.forEach((item) =>
+    sourceItems.forEach(item => connections.set(item[sourceKey], new Set()));
+    targetItems.forEach(item =>
         reversedConnections.set(item[targetKey], new Set()),
     );
 
@@ -155,7 +158,8 @@ export function createRandomMix<
             connections.get(sourceId)?.add(targetId);
             reversedConnections.get(targetId)?.add(sourceId);
 
-            if (!allowDuplicates) availableTargets.splice(randomIndex, 1);
+            if (!allowDuplicates)
+                availableTargets.splice(randomIndex, 1);
         }
     });
 
@@ -166,7 +170,7 @@ export function createRandomMix<
         if (currentConnections < minPerTarget) {
             const needed = minPerTarget - currentConnections;
             const availableSources = sourceItems.filter(
-                (s) => !reversedConnections.get(targetId)?.has(s[sourceKey]),
+                s => !reversedConnections.get(targetId)?.has(s[sourceKey]),
             );
 
             for (let i = 0; i < needed && availableSources.length > 0; i++) {
@@ -215,7 +219,8 @@ async function safeAsync<T>(operation: () => Promise<T>): Promise<Result<T>> {
     try {
         const data = await operation();
         return { status: "success", data };
-    } catch (error) {
+    }
+    catch (error) {
         return { status: "error", error };
     }
 }
@@ -342,8 +347,8 @@ function generateRandomSpecs(): Specs[] {
             const rows: SpecsTableRow[] = Array.from({ length: 3 }).map(() => {
                 const row: SpecsTableRow = { labelRow: undefined as never };
                 labels.forEach((label) => {
-                    row[label] =
-                        Math.random() > 0.5
+                    row[label]
+                        = Math.random() > 0.5
                             ? Math.random().toFixed(2)
                             : "value";
                 });
@@ -384,7 +389,7 @@ function generateRandomSpecs(): Specs[] {
                     (_, index) => ({
                         label: `Dataset ${index + 1}`,
                         values: Array.from({ length: 5 }).map(() =>
-                            parseFloat((Math.random() * 10).toFixed(2)),
+                            Number.parseFloat((Math.random() * 10).toFixed(2)),
                         ),
                         color: chartColors[index % chartColors.length],
                     }),
@@ -462,8 +467,8 @@ export async function InsertCategoriesTranslations(
         .select({ count: count() })
         .from(schema.categoriesTranslations);
 
-    const expectedTranslations =
-        categories.length * Object.keys(Locales).length;
+    const expectedTranslations
+        = categories.length * Object.keys(Locales).length;
 
     if (categoriesCount.count >= expectedTranslations) {
         consola.info("CategoriesTranslations already exists. Skipping");
@@ -559,7 +564,7 @@ export async function seed() {
                         tx.insert(schema.collectionsProducts).values(
                             Array.from(
                                 collectionsId,
-                            ).map<CollectionProductInsert>((collectionId) => ({
+                            ).map<CollectionProductInsert>(collectionId => ({
                                 productId,
                                 collectionId,
                             })),
@@ -567,7 +572,7 @@ export async function seed() {
                     ),
             )
                 .then(() => consola.success("CollectionsProducts inserted"))
-                .catch((error) => consola.error(error));
+                .catch(error => consola.error(error));
         }),
     );
 
@@ -593,7 +598,7 @@ export async function seed() {
                     .map(([productId, categoriesId]) =>
                         tx.insert(schema.productCategories).values(
                             Array.from(categoriesId).map<ProductCategoryInsert>(
-                                (categoryId) => ({
+                                categoryId => ({
                                     productId,
                                     categoryId,
                                 }),
@@ -602,7 +607,7 @@ export async function seed() {
                     ),
             )
                 .then(() => consola.success("ProductCategories inserted"))
-                .catch((error) => consola.error(error));
+                .catch(error => consola.error(error));
         }),
     );
 
@@ -636,7 +641,7 @@ export async function seed() {
                     .map(([collectionId, imageIds]) =>
                         tx.insert(schema.collectionsBanners).values(
                             Array.from(imageIds).map<CollectionBannerInsert>(
-                                (imageId) => ({
+                                imageId => ({
                                     collectionId,
                                     imageId,
                                     isPrimary: false,
@@ -646,7 +651,7 @@ export async function seed() {
                     ),
             )
                 .then(() => consola.success("CollectionBanners inserted"))
-                .catch((error) => consola.error(error));
+                .catch(error => consola.error(error));
         }),
     );
 
@@ -675,13 +680,13 @@ export async function seed() {
                             .insert(schema.productImages)
                             .values(
                                 Array.from(imageIds).map<ProductImageInsert>(
-                                    (imageId) => ({ productId, imageId }),
+                                    imageId => ({ productId, imageId }),
                                 ),
                             ),
                     ),
             )
                 .then(() => consola.success("ProductImages inserted"))
-                .catch((error) => consola.error(error));
+                .catch(error => consola.error(error));
         }),
     );
 
@@ -702,10 +707,10 @@ export async function seed() {
     await safeAsync(() =>
         db.transaction((tx) => {
             return Promise.all([
-                ...users.data.map((user) =>
+                ...users.data.map(user =>
                     tx.insert(schema.collectionsRatings).values(
                         collections.data.map<CollectionRatingInsert>(
-                            (collection) => ({
+                            collection => ({
                                 collectionId: collection.id,
                                 userId: user.id,
                                 value: getRandomCount(1, 5),
@@ -713,9 +718,9 @@ export async function seed() {
                         ),
                     ),
                 ),
-                ...users.data.map((user) =>
+                ...users.data.map(user =>
                     tx.insert(schema.productsRatings).values(
-                        products.data.map<ProductRatingInsert>((product) => ({
+                        products.data.map<ProductRatingInsert>(product => ({
                             productId: product.id,
                             userId: user.id,
                             value: getRandomCount(1, 5),

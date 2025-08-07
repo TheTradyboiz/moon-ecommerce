@@ -1,7 +1,7 @@
-import { z } from "zod";
-import { H3Error } from "h3";
 import type { EventHandler, EventHandlerRequest } from "h3";
 import type { CachedEventHandlerOptions } from "nitropack";
+import { H3Error } from "h3";
+import { z } from "zod";
 
 export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
     handler: EventHandler<T, D>,
@@ -11,16 +11,17 @@ export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
             const response = await handler(event);
 
             return response;
-        } catch (error) {
-            console.log(error);
-
-            if (error instanceof z.ZodError)
+        }
+        catch (error) {
+            if (error instanceof z.ZodError) {
                 throw createError({
                     statusCode: 400,
                     statusMessage: "invalid_data",
                 });
+            }
 
-            if (error instanceof H3Error) throw createError(error);
+            if (error instanceof H3Error)
+                throw createError(error);
 
             throw createError({
                 statusCode: 500,
@@ -42,14 +43,17 @@ export function defineWrappedCachedResponseHandler<
             const response = await handler(event);
 
             return response;
-        } catch (error) {
-            if (error instanceof z.ZodError)
+        }
+        catch (error) {
+            if (error instanceof z.ZodError) {
                 throw createError({
                     statusCode: 400,
                     statusMessage: "invalid_data",
                 });
+            }
 
-            if (error instanceof H3Error) throw createError(error);
+            if (error instanceof H3Error)
+                throw createError(error);
 
             throw createError({
                 statusCode: 500,

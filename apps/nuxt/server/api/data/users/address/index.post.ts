@@ -1,5 +1,5 @@
-import { z } from "zod";
 import type { User } from "nuxt-auth-utils";
+import { z } from "zod";
 
 type SuccessCode = "address-added";
 
@@ -9,7 +9,7 @@ const Schema = z.object({
     phone: z
         .string()
         .min(1)
-        .refine((value) =>
+        .refine(value =>
             CONSTANTS.VALIDATION.PHONE_WITH_COUNTRY_CODE_REGEX.test(value),
         ),
     country: z.string().min(1),
@@ -30,11 +30,12 @@ export default defineWrappedResponseHandler(
             id: (session.user as User).id,
         });
 
-        if (!Users.hasPermission(user, "create", "user-address"))
+        if (!Users.hasPermission(user, "create", "user-address")) {
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
             });
+        }
 
         const data = await readValidatedBody(event, Schema.parse);
 

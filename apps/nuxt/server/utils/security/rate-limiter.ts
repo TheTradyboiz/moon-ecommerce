@@ -10,14 +10,14 @@ interface RateLimitConfig {
 // TODO: Values just for testing
 
 const rateLimitConfigs: Record<RateLimiterAction, RateLimitConfig> = {
-    register: { points: 5, duration: 60 * 60 },
-    login: { points: 10, duration: 60 * 15 },
+    "register": { points: 5, duration: 60 * 60 },
+    "login": { points: 10, duration: 60 * 15 },
     "email:sent": { points: 10, duration: 60 * 60 },
-    healthcheck: { points: 5, duration: 60 * 60 },
+    "healthcheck": { points: 5, duration: 60 * 60 },
 } as const;
 
-const limiters: Record<RateLimiterAction, RateLimiterMemory> =
-    Object.fromEntries(
+const limiters: Record<RateLimiterAction, RateLimiterMemory>
+    = Object.fromEntries(
         Object.entries(rateLimitConfigs).map(([action, config]) => [
             action,
             new RateLimiterMemory(config),
@@ -31,8 +31,9 @@ export async function isRateLimited(
     try {
         await limiters[action].consume(ip);
         return false;
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (_e) {
+    }
+    // eslint-disable-next-line unused-imports/no-unused-vars
+    catch (_e) {
         return true;
     }
 }

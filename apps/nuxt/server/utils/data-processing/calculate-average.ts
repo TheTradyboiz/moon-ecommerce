@@ -3,13 +3,15 @@ export default function (
     decimals: number = 0,
     defaultValue: number = 0,
 ) {
-    if (!values.length) return defaultValue;
+    if (!values.length)
+        return defaultValue;
 
-    const average =
-        values.reduce((acc, current) => acc + current, 0) / values.length;
+    const average
+        = values.reduce((acc, current) => acc + current, 0) / values.length;
 
-    if (decimals <= 0) return Math.round(average);
+    if (decimals <= 0)
+        return Math.round(average);
 
-    const factor = Math.pow(10, decimals);
+    const factor = 10 ** decimals;
     return Math.round(average * factor) / factor;
 }

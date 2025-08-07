@@ -1,5 +1,5 @@
-import { z } from "zod";
 import type { UserSession } from "nuxt-auth-utils";
+import { z } from "zod";
 
 type SuccessCode = "user-logged";
 
@@ -12,11 +12,12 @@ export default defineWrappedResponseHandler(
     async (event): ServerResponse.Async<SuccessCode> => {
         const requestIP = getClientIP(event);
 
-        if (await isRateLimited(requestIP, "login"))
+        if (await isRateLimited(requestIP, "login")) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "too_many_requests",
             });
+        }
 
         const data = await readValidatedBody(event, Schema.parse);
 
@@ -26,19 +27,21 @@ export default defineWrappedResponseHandler(
             .where(eq(tables.users.email, data.email))
             .limit(1);
 
-        if (!user)
+        if (!user) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "user_not_exists_error",
             });
+        }
 
         const isValid = await verifyPassword(user.passwordHash, data.password);
 
-        if (!isValid)
+        if (!isValid) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "incorrect_password_error",
             });
+        }
 
         await ShoppingBag.getOrCreate({ userId: user.id });
 

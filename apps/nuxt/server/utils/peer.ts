@@ -29,7 +29,8 @@ export class PeerWrapper<T extends Socket.WSPeer> {
         const parsedMessage = JSON.parse(message) as Socket.toServer;
         const handler = this.#handlers.get(parsedMessage.event);
 
-        if (!handler) return;
+        if (!handler)
+            return;
 
         await handler(parsedMessage.data);
     }

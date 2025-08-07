@@ -24,7 +24,7 @@ export const CONSTANTS = {
         MIN_PASSWORD_LENGTH: 6,
         PHONE_COUNTRY_CODE_REGEX: /^\+\d{1,4}$/,
         PHONE_REGEX: /^\d{10,}$/,
-        PHONE_WITH_COUNTRY_CODE_REGEX: /^\+[0-9]{10,}$/,
+        PHONE_WITH_COUNTRY_CODE_REGEX: /^\+\d{10,}$/,
         PHONE_OR_PHONE_WITH_COUNTRY_CODE_REGEX: /^(\d{10,}|\+\d{10,})$/,
     },
 } as const;

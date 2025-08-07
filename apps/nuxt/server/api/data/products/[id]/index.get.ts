@@ -1,6 +1,6 @@
+import type { User } from "nuxt-auth-utils";
 import { pipe } from "effect";
 import { z } from "zod";
-import type { User } from "nuxt-auth-utils";
 
 type SuccessCode = "product-sent";
 
@@ -43,15 +43,16 @@ export default defineWrappedCachedResponseHandler(
             where: eq(tables.products.id, id),
         });
 
-        if (!product)
+        if (!product) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "object_not_found",
             });
+        }
 
-        const imagesIds = product.images.map((image) => image.imageId);
+        const imagesIds = product.images.map(image => image.imageId);
         const categoryIds = product.categories.map(
-            (category) => category.categoryId,
+            category => category.categoryId,
         );
 
         const [images, categories] = await Promise.all([
@@ -70,49 +71,51 @@ export default defineWrappedCachedResponseHandler(
 
         const markedFavorite = user
             ? await useDrizzle()
-                  .select({ productId: tables.productsFavorites.productId })
-                  .from(tables.productsFavorites)
-                  .where(
-                      and(
-                          eq(tables.productsFavorites.productId, product.id),
-                          eq(tables.productsFavorites.userId, user.id),
-                      ),
-                  )
-                  .limit(1)
+                .select({ productId: tables.productsFavorites.productId })
+                .from(tables.productsFavorites)
+                .where(
+                    and(
+                        eq(tables.productsFavorites.productId, product.id),
+                        eq(tables.productsFavorites.userId, user.id),
+                    ),
+                )
+                .limit(1)
             : false;
 
         const processedImages = await Promise.all(
-            images.map(async (image) => processImage(image, "hero")),
+            images.map(async image => processImage(image, "hero")),
         );
 
-        const processedCategories = categories.map((category) => ({
+        const processedCategories = categories.map(category => ({
             ...category,
-            translations: category.translations.map((translation) => ({
+            translations: category.translations.map(translation => ({
                 name: translation.name,
                 description: translation.description,
                 locale: translation.locale,
             })),
         }));
 
-        const mainImage =
-            pipe(
-                product.images.find((image) => image.isPrimary),
+        const mainImage
+            = pipe(
+                product.images.find(image => image.isPrimary),
                 (image) => {
-                    if (!image) return;
+                    if (!image)
+                        return;
 
                     const processedImage = processedImages.find(
-                        (img) => img.id === image.imageId,
+                        img => img.id === image.imageId,
                     );
 
-                    if (!processedImage) return;
+                    if (!processedImage)
+                        return;
 
                     return processedImage;
                 },
-            ) ||
-            processedImages.sort(
+            )
+            || processedImages.sort(
                 (a, b) =>
-                    new Date(b.createdAt).getTime() -
-                    new Date(a.createdAt).getTime(),
+                    new Date(b.createdAt).getTime()
+                    - new Date(a.createdAt).getTime(),
             )[0];
 
         return {
@@ -120,13 +123,13 @@ export default defineWrappedCachedResponseHandler(
             data: {
                 ...product,
                 favorite: !!markedFavorite || false,
-                translations: product.translations.map((translation) => ({
+                translations: product.translations.map(translation => ({
                     ...translation,
                     specs: translation.specs as Models.Product.Specs.Union[],
                 })),
                 ratings: {
                     average: calculateAverage(
-                        product.ratings.map((rating) => rating.value),
+                        product.ratings.map(rating => rating.value),
                         1,
                         0,
                     ),
@@ -134,7 +137,7 @@ export default defineWrappedCachedResponseHandler(
                 },
                 mainImage,
                 images: processedImages.filter(
-                    (image) => image.id !== mainImage.id,
+                    image => image.id !== mainImage.id,
                 ),
                 categories: processedCategories,
             },

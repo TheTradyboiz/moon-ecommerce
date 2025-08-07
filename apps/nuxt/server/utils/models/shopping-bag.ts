@@ -6,18 +6,20 @@ export const ShoppingBag = {
             .where(eq(tables.shoppingBag.userId, userId))
             .limit(1);
 
-        if (shoppingBag) return shoppingBag;
+        if (shoppingBag)
+            return shoppingBag;
 
         const [createdShoppingBag] = await useDrizzle()
             .insert(tables.shoppingBag)
             .values({ userId })
             .returning();
 
-        if (!createdShoppingBag)
+        if (!createdShoppingBag) {
             throw createError({
                 statusCode: 500,
                 statusMessage: "insert_shopping_bag_error",
             });
+        }
 
         return createdShoppingBag;
     },

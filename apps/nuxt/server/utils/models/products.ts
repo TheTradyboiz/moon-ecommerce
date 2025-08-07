@@ -12,7 +12,7 @@ export const Products = {
             rawTranslations: Models.Product.Translation.Select[],
         ): Models.Product.Translation.Base[] {
             return rawTranslations.map<Models.Product.Translation.Base>(
-                (t) => ({
+                t => ({
                     ...t,
                     specs: t.specs as Models.Product.Specs.Union[],
                 }),

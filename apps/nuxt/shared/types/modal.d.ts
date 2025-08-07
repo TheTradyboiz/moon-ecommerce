@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { AllowedComponentProps, VNodeProps } from "vue";
 
 declare global {
@@ -11,17 +10,17 @@ declare global {
             ...args: any
         ) => any
             ? Omit<
-                  InstanceType<C>["$props"],
-                  keyof VNodeProps | keyof AllowedComponentProps
-              >
+                InstanceType<C>["$props"],
+                keyof VNodeProps | keyof AllowedComponentProps
+            >
             : never;
 
         interface Args<C extends Component> {
             loader: ComponentLoader<C>;
             props?: ComponentProps<C>;
-            key: string
+            key: string;
         }
     }
 }
 
-export {};
+export { };

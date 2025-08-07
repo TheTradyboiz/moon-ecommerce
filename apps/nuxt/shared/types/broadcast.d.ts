@@ -5,19 +5,19 @@ declare global {
          * Every message must have an 'event' property.
          * Can include a 'data' property as well, in case extra information is needed.
          */
-        type ChannelMessage = {
+        interface ChannelMessage {
             event: "message";
-        };
+        }
 
         type ChannelMessageType = ChannelMessage["event"];
 
-        type ChannelMessageDataType<E extends Broadcast.ChannelMessageType> =
-            Extract<Broadcast.ChannelMessage, { event: E }> extends {
+        type ChannelMessageDataType<E extends Broadcast.ChannelMessageType>
+            = Extract<Broadcast.ChannelMessage, { event: E }> extends {
                 data: infer D;
             }
-                ? D
-                : never;
-        
+            ? D
+            : never;
+
         namespace Options {
             /**
              * Options for 'on' method in broadcast-channel plugin.
@@ -26,13 +26,13 @@ declare global {
                 /**
                  * If ```true```, the plugin will gestionate the elimination of the listener
                  * using the onUnmounted hook.
-                 * 
+                 *
                  * @default true
                  */
-                autoCleanup: boolean
+                autoCleanup: boolean;
             }
         }
     }
 }
 
-export {};
+export { };

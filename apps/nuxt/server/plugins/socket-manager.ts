@@ -13,11 +13,13 @@ export default defineNitroPlugin((nitroApp) => {
                 .where(lt(tables.socketUsers.lastActive, thresholdDate))
                 .returning({ socketId: tables.socketUsers.socketId });
 
-            if (deletedSockets.length > 0)
+            if (deletedSockets.length > 0) {
                 consola.info(
                     `Deleted '${deletedSockets.length}' inactive sockets`,
                 );
-        } catch (error) {
+            }
+        }
+        catch (error) {
             consola.error(error);
         }
     }, CLEANUP_INTERVAL);
@@ -32,7 +34,7 @@ export default defineNitroPlugin((nitroApp) => {
                 })
                 .catch((error) => {
                     consola.error(error);
-                    resolve()
+                    resolve();
                 });
         });
     });

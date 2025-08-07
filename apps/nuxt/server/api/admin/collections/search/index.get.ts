@@ -1,6 +1,6 @@
-import { z } from "zod";
-import { pipe } from "effect";
 import type { User } from "nuxt-auth-utils";
+import { pipe } from "effect";
+import { z } from "zod";
 
 type SuccessCode = "collections-sent";
 
@@ -18,15 +18,16 @@ export default defineWrappedResponseHandler(
         const session = await Users.getSession(event);
         const user = await Users.get({ id: (session.user as User).id });
 
-        if (!Users.hasPermission(user, "view", "collections"))
+        if (!Users.hasPermission(user, "view", "collections")) {
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
             });
+        }
 
         const { searchValue, locale } = QuerySchema.parse(getQuery(event));
 
-        const maybeId = isNaN(Number(searchValue)) ? -1 : Number(searchValue);
+        const maybeId = Number.isNaN(Number(searchValue)) ? -1 : Number(searchValue);
 
         const collections = pipe(
             await useDrizzle().query.collections.findMany({
@@ -36,11 +37,11 @@ export default defineWrappedResponseHandler(
                     products: true,
                 },
             }),
-            (items) =>
+            items =>
                 items
                     .map<ArrayType<Schema["data"]> | undefined>(
                         (collection) => {
-                            if (!searchValue)
+                            if (!searchValue) {
                                 return {
                                     id: collection.id,
                                     activeUntil: collection.activeUntil,
@@ -52,7 +53,7 @@ export default defineWrappedResponseHandler(
                                     ratings: {
                                         average: calculateAverage(
                                             collection.ratings.map(
-                                                (rating) => rating.value,
+                                                rating => rating.value,
                                             ),
                                             1,
                                             0,
@@ -60,23 +61,24 @@ export default defineWrappedResponseHandler(
                                         count: collection.ratings.length,
                                     },
                                 };
+                            }
 
                             const match = collection.translations.find(
-                                (t) =>
+                                t =>
                                     (t.name
                                         .toLowerCase()
-                                        .includes(searchValue.toLowerCase()) ||
-                                        t.description
+                                        .includes(searchValue.toLowerCase())
+                                        || t.description
                                             ?.toLowerCase()
                                             .includes(
                                                 searchValue.toLowerCase(),
-                                            ) ||
-                                        t.longDescription
+                                            )
+                                        || t.longDescription
                                             ?.toLowerCase()
                                             .includes(
                                                 searchValue.toLowerCase(),
-                                            )) &&
-                                    t.locale === locale,
+                                            ))
+                                    && t.locale === locale,
                             );
 
                             if (!match && collection.id !== maybeId)
@@ -93,7 +95,7 @@ export default defineWrappedResponseHandler(
                                 ratings: {
                                     average: calculateAverage(
                                         collection.ratings.map(
-                                            (rating) => rating.value,
+                                            rating => rating.value,
                                         ),
                                         1,
                                         0,
@@ -103,7 +105,7 @@ export default defineWrappedResponseHandler(
                             };
                         },
                     )
-                    .filter((item) => item !== undefined),
+                    .filter(item => item !== undefined),
         );
 
         return {

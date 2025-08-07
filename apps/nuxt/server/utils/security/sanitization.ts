@@ -1,7 +1,8 @@
 import sanitizeHtml from "sanitize-html";
 
 export function sanitizeString(input: string | null | undefined): string {
-    if (!input) return "";
+    if (!input)
+        return "";
 
     const noHtml = sanitizeHtml(input, {
         allowedTags: [],
@@ -10,6 +11,6 @@ export function sanitizeString(input: string | null | undefined): string {
 
     return noHtml
         .trim()
-        .replace(/[^\w\s\-.,?¿!¡@]/gi, "")
+        .replace(/[^\w\s\-.,?¿!¡@]/g, "")
         .substring(0, 255);
 }

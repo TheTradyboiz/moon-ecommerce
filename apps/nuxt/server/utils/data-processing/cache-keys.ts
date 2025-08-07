@@ -19,6 +19,7 @@ export const CACHE = {
         const cacheKey = `nitro:${type}:_:${key}.json`;
         const hastItem = await cacheStorage.hasItem(cacheKey);
 
-        if (hastItem) await cacheStorage.removeItem(cacheKey);
+        if (hastItem)
+            await cacheStorage.removeItem(cacheKey);
     },
 };

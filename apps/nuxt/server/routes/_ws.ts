@@ -7,10 +7,9 @@ export default defineWebSocketHandler({
         const peer = new PeerWrapper(_peer);
 
         await peer
-            .on("user-logged", (data) => UserLoggedHandler({ data, peer }))
-            .on("heartbeat:ping", (data) =>
-                HeartbeatPingHandler({ data, peer }),
-            )
+            .on("user-logged", data => UserLoggedHandler({ data, peer }))
+            .on("heartbeat:ping", data =>
+                HeartbeatPingHandler({ data, peer }))
             .handler(message.toString());
     },
     async close(peer) {

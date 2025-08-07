@@ -10,20 +10,20 @@ declare global {
 
         type RoomName = "active-users" | (string & {});
 
-        type toClient =
-            | { event: "get-active-users"; data: { count: number } }
+        type toClient
+            = | { event: "get-active-users"; data: { count: number } }
             | { event: "heartbeat:pong" };
         type toClientEvent = toClient["event"];
 
-        type toServer =
+        type toServer
+            = | {
+                event: "user-logged";
+                data: { userId: InferSelectModel<typeof tables.users>["id"] };
+            }
             | {
-                  event: "user-logged";
-                  data: { userId: InferSelectModel<typeof tables.users>["id"] };
-              }
-            | {
-                  event: "heartbeat:ping";
-                  data: { userId: InferSelectModel<typeof tables.users>["id"] };
-              };
+                event: "heartbeat:ping";
+                data: { userId: InferSelectModel<typeof tables.users>["id"] };
+            };
 
         type toServerEvent = toServer["event"];
 
@@ -52,4 +52,4 @@ declare global {
     }
 }
 
-export {};
+export { };

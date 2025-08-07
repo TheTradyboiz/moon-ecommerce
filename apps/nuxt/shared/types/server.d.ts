@@ -1,17 +1,17 @@
 import type { ServerResponseCodes } from "#shared/types/server-response-codes";
+import type currency from "currency.js";
 import type {
     InferEnum,
     InferInsertModel,
     InferSelectModel,
 } from "drizzle-orm";
-import type currency from "currency.js";
-import type { FunctionalComponent, HTMLAttributes } from "vue";
 import type { LucideProps } from "lucide-vue-next";
+import type { FunctionalComponent, HTMLAttributes } from "vue";
 
 declare global {
     namespace ServerResponse {
-        type ErrorType =
-            (typeof ServerResponseCodes.ErrorCode)[keyof typeof ServerResponseCodes.ErrorCode];
+        type ErrorType
+            = (typeof ServerResponseCodes.ErrorCode)[keyof typeof ServerResponseCodes.ErrorCode];
 
         type Response<
             SuccessCode extends string,
@@ -25,12 +25,12 @@ declare global {
     }
 
     namespace Models {
-        type PaginationMeta = {
+        interface PaginationMeta {
             totalPages: number;
             total: number;
             page: number;
             pageSize: number;
-        };
+        }
 
         namespace Image {
             type Preset = "thumbnail" | "card" | "full" | "hero" | "normal";
@@ -46,10 +46,10 @@ declare global {
             >;
         }
 
-        type Rating = {
+        interface Rating {
             average: number;
             count: number;
-        };
+        }
 
         namespace Currency {
             type Types = InferEnum<typeof tables.currency>;
@@ -100,21 +100,21 @@ declare global {
 
         namespace Product {
             namespace Specs {
-                type Meta = {
+                interface Meta {
                     label: string;
                     title: string;
                     description?: string;
-                };
+                }
 
-                type TableLabelRow = {
+                interface TableLabelRow {
                     labelRow: true;
                     labels: string[];
-                };
+                }
 
-                type TableRow = {
+                interface TableRow {
                     labelRow: never;
                     [key: string]: string | number | boolean;
-                };
+                }
 
                 type Table = {
                     type: "table";
@@ -124,11 +124,11 @@ declare global {
                     ];
                 } & Models.Product.Specs.Meta;
 
-                type ChartDataset = {
+                interface ChartDataset {
                     label: string;
                     values: number[];
                     color?: string;
-                };
+                }
 
                 type Chart = {
                     type: "chart";
@@ -256,11 +256,11 @@ declare module "h3" {
         input:
             | string
             | (Partial<H3Error<unknown>> & {
-                  status?: number;
-                  statusText?: string;
-                  statusMessage?: ServerResponse.ErrorType;
-              }),
+                status?: number;
+                statusText?: string;
+                statusMessage?: ServerResponse.ErrorType;
+            }),
     ): H3Error<unknown>;
 }
 
-export {};
+export { };

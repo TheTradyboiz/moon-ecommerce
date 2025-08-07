@@ -9,6 +9,6 @@ export const Categories = {
     },
 
     toMap(categories: Models.Category.Base[]) {
-        return new Map(categories.map((category) => [category.id, category]));
+        return new Map(categories.map(category => [category.id, category]));
     },
 };

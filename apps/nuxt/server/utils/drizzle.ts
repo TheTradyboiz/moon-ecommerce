@@ -1,27 +1,28 @@
-import "dotenv/config";
-import { drizzle } from "drizzle-orm/node-postgres";
-import * as schema from "@moon-ecommerce/database";
+import process from 'node:process'
+import * as schema from '@moon-ecommerce/packages-database'
+import { drizzle } from 'drizzle-orm/node-postgres'
+import 'dotenv/config'
 
-const db = drizzle(process.env.DATABASE_URL!, { schema });
+const db = drizzle(process.env.DATABASE_URL!, { schema })
 
 export function useDrizzle() {
-    return db;
+    return db
 }
 
-export const tables = schema;
+export const tables = schema
 
 export {
-    sql,
-    eq,
     and,
-    or,
     asc,
-    desc,
     count,
+    desc,
+    eq,
     gte,
-    inArray,
-    lt,
-    sum,
-    like,
     ilike,
-} from "drizzle-orm";
+    inArray,
+    like,
+    lt,
+    or,
+    sql,
+    sum,
+} from 'drizzle-orm'

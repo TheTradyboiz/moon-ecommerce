@@ -18,11 +18,12 @@ export const Users = {
             .where(eq(tables.users.id, id))
             .limit(1);
 
-        if (!existingUser && throwIfNotExists)
+        if (!existingUser && throwIfNotExists) {
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
             });
+        }
 
         return existingUser;
     },
@@ -32,13 +33,14 @@ export const Users = {
         const session = await getUserSession(event);
 
         if (
-            (!session || !(session.user as User | undefined)) &&
-            throwIfNotExists
-        )
+            (!session || !(session.user as User | undefined))
+            && throwIfNotExists
+        ) {
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
             });
+        }
 
         return session;
     },

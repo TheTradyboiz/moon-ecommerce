@@ -19,11 +19,12 @@ export default defineWrappedResponseHandler(
             BodySchema.parse,
         );
 
-        if (quantity <= 0)
+        if (quantity <= 0) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "invalid_data",
             });
+        }
 
         const shoppingBag = await ShoppingBag.getOrCreate({
             userId: user.id,

@@ -17,11 +17,12 @@ export default defineWrappedResponseHandler(
 
         const [product] = await Products.exists({ id });
 
-        if (!product)
+        if (!product) {
             throw createError({
                 statusCode: 404,
                 statusMessage: "object_not_found",
             });
+        }
 
         return {
             code: "product-exist",

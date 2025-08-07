@@ -1,5 +1,5 @@
-import { z } from "zod";
 import type { User } from "nuxt-auth-utils";
+import { z } from "zod";
 
 type SuccessCode = "product-deleted";
 
@@ -32,11 +32,12 @@ export default defineWrappedResponseHandler(
             )
             .returning();
 
-        if (!deleted)
+        if (!deleted) {
             throw createError({
                 statusCode: 500,
                 statusMessage: "delete_error",
             });
+        }
 
         return {
             code: "product-deleted",

@@ -1,5 +1,5 @@
-import { z } from "zod";
 import type { User } from "nuxt-auth-utils";
+import { z } from "zod";
 
 type SuccessCode = "collection-updated";
 
@@ -18,7 +18,8 @@ const BodySchema = z.object({
         .string()
         .nullable()
         .transform((value) => {
-            if (!value) return null;
+            if (!value)
+                return null;
             return new Date(value);
         }),
     images: z.array(z.coerce.number()),
@@ -30,11 +31,12 @@ export default defineWrappedResponseHandler(
         const session = await Users.getSession(event);
         const user = await Users.get({ id: (session.user as User).id });
 
-        if (!Users.hasPermission(user, "update", "collections"))
+        if (!Users.hasPermission(user, "update", "collections")) {
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
             });
+        }
 
         const body = await readValidatedBody(event, BodySchema.parse);
 
@@ -46,21 +48,23 @@ export default defineWrappedResponseHandler(
             where: eq(tables.collections.id, body.id),
         });
 
-        if (!collection)
+        if (!collection) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "object_not_found",
             });
+        }
 
         await useDrizzle().transaction(async (tx) => {
             const translations = collection.translations
                 .map<Models.Collection.Translation.Insert | undefined>(
                     (translation) => {
                         const matchTranslation = body.translations.find(
-                            (t) => t.locale === translation.locale,
+                            t => t.locale === translation.locale,
                         );
 
-                        if (!matchTranslation) return;
+                        if (!matchTranslation)
+                            return undefined;
 
                         return {
                             ...translation,
@@ -70,7 +74,7 @@ export default defineWrappedResponseHandler(
                         };
                     },
                 )
-                .filter((translation) => translation !== undefined);
+                .filter(translation => translation !== undefined);
 
             await tx
                 .update(tables.collections)
@@ -81,7 +85,7 @@ export default defineWrappedResponseHandler(
                 .where(eq(tables.collections.id, body.id));
 
             await Promise.all(
-                translations.map((translation) =>
+                translations.map(translation =>
                     tx
                         .update(tables.collectionsTranslations)
                         .set({
@@ -116,25 +120,28 @@ export default defineWrappedResponseHandler(
                     .where(eq(tables.images.id, body.mainImage))
                     .limit(1);
 
-                if (mainImage)
+                if (mainImage) {
                     await tx.insert(tables.collectionsBanners).values({
                         imageId: mainImage.id,
                         collectionId: body.id,
                         isPrimary: true,
                     });
+                }
             }
 
-            if (body.images.length > 0)
+            if (body.images.length > 0) {
                 await tx.insert(tables.collectionsBanners).values(
-                    body.images.map((image) => ({
+                    body.images.map(image => ({
                         imageId: image,
                         collectionId: body.id,
                         isPrimary: false,
                     })),
                 );
+            }
         });
 
-        if (body.mainImage) Images.Cache.Invalidate(body.mainImage.toString());
+        if (body.mainImage)
+            Images.Cache.Invalidate(body.mainImage.toString());
 
         await Promise.all([
             CACHE.Invalidate("cache", "handlers", CACHE_KEYS.GET_COLLECTIONS()),
@@ -143,7 +150,7 @@ export default defineWrappedResponseHandler(
                 "handlers",
                 CACHE_KEYS.GET_COLLECTIONS_ID(body.id.toString()),
             ),
-            ...body.images.map((imageId) =>
+            ...body.images.map(imageId =>
                 Images.Cache.Invalidate(imageId.toString()),
             ),
         ]);

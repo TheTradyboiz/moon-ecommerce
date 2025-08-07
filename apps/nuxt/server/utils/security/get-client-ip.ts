@@ -1,4 +1,5 @@
 import type { H3Event } from "h3";
+import process from "node:process";
 
 export function getClientIP(event: H3Event) {
     const requestIP = getRequestIP(event);
@@ -7,11 +8,12 @@ export function getClientIP(event: H3Event) {
         return "127.0.0.1";
     }
 
-    if (!requestIP)
+    if (!requestIP) {
         throw createError({
             statusCode: 400,
             statusMessage: "could_not_resolve_request_ip",
         });
+    }
 
     return requestIP;
 }

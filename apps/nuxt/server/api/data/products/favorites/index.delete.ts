@@ -1,5 +1,5 @@
-import { z } from "zod";
 import type { User } from "nuxt-auth-utils";
+import { z } from "zod";
 
 type SuccessCode = "product-deleted";
 
@@ -21,11 +21,12 @@ export default defineWrappedResponseHandler(
             .where(eq(tables.products.id, productId))
             .limit(1);
 
-        if (!productExists)
+        if (!productExists) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "object_not_found",
             });
+        }
 
         await useDrizzle()
             .delete(tables.productsFavorites)

@@ -1,4 +1,5 @@
-import { createHash } from "crypto";
+import type Buffer from "node:buffer";
+import { createHash } from "node:crypto";
 import { pipe } from "effect";
 
 interface ImageRelationLike {
@@ -40,23 +41,25 @@ export const Images = {
         map: Map<Models.Image.Base["id"], Models.Image.Select>,
     ) {
         return pipe(
-            images.find((image) => image.isPrimary),
+            images.find(image => image.isPrimary),
             (image) => {
-                if (!image)
+                if (!image) {
                     return this.toSorted(
                         ...images
-                            .map((item) => map.get(item.imageId))
-                            .filter((v) => v !== undefined),
+                            .map(item => map.get(item.imageId))
+                            .filter(v => v !== undefined),
                     )[0];
+                }
 
                 const img = map.get(image.imageId);
 
-                if (!img)
+                if (!img) {
                     return this.toSorted(
                         ...images
-                            .map((item) => map.get(item.imageId))
-                            .filter((v) => v !== undefined),
+                            .map(item => map.get(item.imageId))
+                            .filter(v => v !== undefined),
                     )[0];
+                }
 
                 return img;
             },
@@ -64,24 +67,25 @@ export const Images = {
     },
 
     insert(values: Models.Image.Insert | Models.Image.Insert[]) {
-        if (Array.isArray(values))
+        if (Array.isArray(values)) {
             return useDrizzle()
                 .insert(tables.images)
                 .values(values)
                 .returning();
+        }
 
         return useDrizzle().insert(tables.images).values(values).returning();
     },
 
     toMap(images: Models.Image.Select[]) {
-        return new Map(images.map((image) => [image.id, image]));
+        return new Map(images.map(image => [image.id, image]));
     },
 
     toSorted(...images: Models.Image.Select[]) {
         return images.sort(
             (a, b) =>
-                new Date(b.createdAt).getTime() -
-                new Date(a.createdAt).getTime(),
+                new Date(b.createdAt).getTime()
+                - new Date(a.createdAt).getTime(),
         );
     },
 
@@ -110,7 +114,7 @@ export const Images = {
             ];
 
             await Promise.all(
-                variants.map((preset) =>
+                variants.map(preset =>
                     CACHE.Invalidate(
                         "images",
                         "functions",
@@ -150,7 +154,8 @@ export const Images = {
             const storage = this.getStorage();
             const exists = await storage.getItemRaw(fileName);
 
-            if (!exists) return;
+            if (!exists)
+                return;
             const buffer = await storage.getItemRaw(fileName);
             return buffer as Buffer;
         },

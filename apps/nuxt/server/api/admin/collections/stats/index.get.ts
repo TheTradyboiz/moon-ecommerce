@@ -15,11 +15,12 @@ export default defineWrappedResponseHandler(
         const session = await Users.getSession(event);
         const user = await Users.get({ id: (session.user as User).id });
 
-        if (!Users.hasPermission(user, "view", "collections"))
+        if (!Users.hasPermission(user, "view", "collections")) {
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
             });
+        }
 
         const collections = await useDrizzle()
             .select()
@@ -31,7 +32,7 @@ export default defineWrappedResponseHandler(
             .where(
                 inArray(
                     tables.collectionsProducts.collectionId,
-                    collections.map((collection) => collection.id),
+                    collections.map(collection => collection.id),
                 ),
             );
 
@@ -42,7 +43,7 @@ export default defineWrappedResponseHandler(
                 inArray(
                     tables.products.id,
                     collectionsProducts.map(
-                        (collectionProduct) => collectionProduct.productId,
+                        collectionProduct => collectionProduct.productId,
                     ),
                 ),
             );
@@ -52,7 +53,7 @@ export default defineWrappedResponseHandler(
             data: {
                 totalCollections: collections.length,
                 activeCollections: collections.filter(
-                    (collection) => collection.status === "active",
+                    collection => collection.status === "active",
                 ).length,
                 totalProductsCount: productsCount.count,
             },

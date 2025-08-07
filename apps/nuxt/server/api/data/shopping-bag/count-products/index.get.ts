@@ -25,11 +25,12 @@ export default defineWrappedResponseHandler(
                 eq(tables.shoppingBagProducts.shoppingBagId, shoppingBag.id),
             );
 
-        if (!countResult)
+        if (!countResult) {
             throw createError({
                 statusCode: 500,
                 statusMessage: "internal_server_error",
             });
+        }
 
         return {
             code: "product-count-sent",
