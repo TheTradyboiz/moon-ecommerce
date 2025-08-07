@@ -13,7 +13,7 @@
                     (t) => t.locale === locale.value,
                 );
 
-                if (!translation) return;
+                if (!translation) return undefined;
 
                 return { ...category, translations: translation };
             })

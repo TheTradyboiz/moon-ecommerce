@@ -116,8 +116,8 @@
             <div class="space-y-2">
                 <template
                     v-if="
-                        multistep.current.value &&
-                        multistep.current.value.component
+                        multistep.current.value
+                        && multistep.current.value.component
                     "
                 >
                     <component
@@ -137,8 +137,8 @@
                         <template #controls>
                             <template
                                 v-if="
-                                    multistep.currentIndex.value !==
-                                    multistep.steps.value.length - 1
+                                    multistep.currentIndex.value
+                                    !== multistep.steps.value.length - 1
                                 "
                             >
                                 <div

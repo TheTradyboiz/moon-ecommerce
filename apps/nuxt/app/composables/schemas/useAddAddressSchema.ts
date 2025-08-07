@@ -23,7 +23,7 @@ export default function () {
                     ),
                 })
                 .refine(
-                    (value) =>
+                    value =>
                         CONSTANTS.VALIDATION.PHONE_OR_PHONE_WITH_COUNTRY_CODE_REGEX.test(
                             value,
                         ),

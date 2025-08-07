@@ -7,26 +7,29 @@ export default function () {
     });
 
     const localizedData = computed(() => {
-        if (!data.value) return;
+        if (!data.value)
+            return;
 
         return data.value.data
             .map((collection) => {
                 const translation = collection.translations.find(
-                    (t) => t.locale === locale.value,
+                    t => t.locale === locale.value,
                 );
 
-                if (!translation) return;
+                if (!translation)
+                    return undefined;
 
                 return {
                     ...collection,
                     translations: translation,
                 };
             })
-            .filter((collection) => collection !== undefined);
+            .filter(collection => collection !== undefined);
     });
 
     const featuredCollections = computed(() => {
-        if (!localizedData.value) return;
+        if (!localizedData.value)
+            return;
 
         return localizedData.value.slice(
             0,
@@ -35,7 +38,8 @@ export default function () {
     });
 
     const restCollections = computed(() => {
-        if (!localizedData.value) return;
+        if (!localizedData.value)
+            return;
 
         return localizedData.value.slice(
             CONSTANTS.COMPONENTS.HOME.FEATURED_COLLECTION_COUNT,

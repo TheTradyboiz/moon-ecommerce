@@ -1,7 +1,7 @@
 <script setup lang="ts">
-    import { useForm } from "vee-validate";
-    import { toTypedSchema } from "@vee-validate/zod";
     import type { H3Error } from "h3";
+    import { toTypedSchema } from "@vee-validate/zod";
+    import { useForm } from "vee-validate";
 
     const modal = useModal();
 
@@ -37,9 +37,9 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="email">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.email.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("auth.register.fields.email.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="email"
@@ -56,9 +56,9 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="password">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.password.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("auth.register.fields.password.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="password"

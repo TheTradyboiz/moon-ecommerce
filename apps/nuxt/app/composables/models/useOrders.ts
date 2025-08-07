@@ -1,10 +1,10 @@
 import {
     CheckCircle,
-    Truck,
-    Package,
-    XCircle,
-    RotateCcw,
     Clock,
+    Package,
+    RotateCcw,
+    Truck,
+    XCircle,
 } from "lucide-vue-next";
 
 export default function () {
@@ -30,7 +30,8 @@ export default function () {
             },
         })
             .then((response) => {
-                if (response.code !== "order-created") return;
+                if (response.code !== "order-created")
+                    return;
 
                 toast.success(t("models.orders.created.title"), {
                     description: t("models.orders.created.description"),
@@ -39,9 +40,10 @@ export default function () {
                 $eventBus.emit("shopping-bag:product-count:refresh");
 
                 const localeRoute = $localeRoute({ path: "/" });
-                if (localeRoute) router.push(localeRoute);
+                if (localeRoute)
+                    router.push(localeRoute);
             })
-            .catch((error) => errorToast.handle(error))
+            .catch(error => errorToast.handle(error))
             .finally(() => (loading.value = false));
     }
 
@@ -90,6 +92,6 @@ export default function () {
 
     return {
         createOrder,
-        getStatusInfo
+        getStatusInfo,
     };
 }

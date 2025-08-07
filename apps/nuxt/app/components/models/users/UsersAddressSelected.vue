@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Edit, Check } from "lucide-vue-next";
+    import { Check, Edit } from "lucide-vue-next";
 
     interface Props {
         selectedAddress: MaybeRefOrGetter<

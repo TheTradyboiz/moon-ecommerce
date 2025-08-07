@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { ChevronsUpDown } from "lucide-vue-next";
     import type { User } from "nuxt-auth-utils";
+    import { ChevronsUpDown } from "lucide-vue-next";
 
     const { user } = useUserSession();
     const email = computed(() => {

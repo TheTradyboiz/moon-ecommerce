@@ -12,6 +12,10 @@
 
     type PaginationItem = { type: "item"; page: number } | { type: "ellipsis" };
 
+    defineOptions({
+        inheritAttrs: false,
+    });
+
     const props = withDefaults(defineProps<Props>(), {
         url: true,
         queryParam: "page",
@@ -19,14 +23,15 @@
     });
 
     const emit = defineEmits<{
-        "load-page": [page: number];
+        loadPage: [page: number];
     }>();
 
-    defineOptions({
-        inheritAttrs: false,
-    });
-
     const { pageSize, totalPages } = useReactiveProps(props);
+
+    const currentPage = useRouteQuery("page", 1, {
+        transform: Number,
+        mode: "replace",
+    });
 
     const contentContainer = useTemplateRef("content:container");
     const itemsToRender = computed(() => {
@@ -36,11 +41,6 @@
             (currentPage.value - 1) * pageSize.value,
             (currentPage.value - 1) * pageSize.value + pageSize.value,
         );
-    });
-
-    const currentPage = useRouteQuery("page", 1, {
-        transform: Number,
-        mode: "replace",
     });
 
     const loading = ref(false);
@@ -134,7 +134,7 @@
 
         try {
             await props.onLoadPage(newPage);
-            emit("load-page", newPage);
+            emit("loadPage", newPage);
 
             setTimeout(() => {
                 contentHeigth.value = null;
@@ -172,7 +172,7 @@
         try {
             await sleep(props.delayOnMount);
             await props.onLoadPage(currentPage.value);
-            emit("load-page", currentPage.value);
+            emit("loadPage", currentPage.value);
         } finally {
             loading.value = false;
         }

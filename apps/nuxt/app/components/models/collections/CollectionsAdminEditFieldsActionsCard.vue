@@ -16,21 +16,22 @@
 <template>
     <Card>
         <CardHeader>
-            <CardTitle class="font-bold text-lg">Acciones</CardTitle>
+            <CardTitle class="font-bold text-lg"> Acciones </CardTitle>
         </CardHeader>
         <CardContent class="space-y-3 flex flex-col">
             <Button
                 :disabled="!hasChanges"
                 class="bg-purple-600 hover:bg-purple-700 cursor-pointer"
                 @click="$emit('click')"
-                >Guardar Cambios</Button
             >
+                Guardar Cambios
+            </Button>
             <Button variant="outline" as-child>
                 <NuxtLink
                     :to="
                         $localeRoute({
                             name: 'collections-id',
-                            params: { id: id },
+                            params: { id },
                         })
                     "
                 >

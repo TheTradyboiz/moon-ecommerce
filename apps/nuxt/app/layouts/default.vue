@@ -1,18 +1,18 @@
 <script setup lang="ts">
+    import type { User as UserType } from "nuxt-auth-utils";
     import {
-        Menu,
-        Home,
-        User,
-        Truck,
-        UserCog,
-        ChevronsUpDown,
-        UserPlus,
-        LogIn,
-        LogOut,
         Archive,
         Briefcase,
+        ChevronsUpDown,
+        Home,
+        LogIn,
+        LogOut,
+        Menu,
+        Truck,
+        User,
+        UserCog,
+        UserPlus,
     } from "lucide-vue-next";
-    import type { User as UserType } from "nuxt-auth-utils";
 
     const isMobile = useMediaQuery("(max-width: 768px)");
 
@@ -239,10 +239,10 @@
 
                                             <BreadcrumbSeparator
                                                 v-if="
-                                                    index <
-                                                    breadcrumb.breadcrumbs.value
-                                                        .length -
-                                                        1
+                                                    index
+                                                    < breadcrumb.breadcrumbs.value
+                                                        .length
+                                                        - 1
                                                 "
                                             />
                                         </BreadcrumbItem>

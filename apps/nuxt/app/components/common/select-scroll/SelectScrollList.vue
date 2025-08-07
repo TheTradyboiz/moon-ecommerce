@@ -23,12 +23,12 @@
         hasMore: false,
     });
 
-    const { data, hasMore, loading, initialSelected } = useReactiveProps(props);
-
     const emit = defineEmits<{
         submit: [selectedItems: Set<T[typeof props.index]>];
         loadMode: [];
     }>();
+
+    const { data, hasMore, loading, initialSelected } = useReactiveProps(props);
 
     const sentinel = useTemplateRef("sentinel");
     const selectedItems = ref(new Set<T[typeof props.index]>());

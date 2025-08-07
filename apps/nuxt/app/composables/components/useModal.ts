@@ -3,7 +3,7 @@ import type { ShallowRef } from "vue";
 export default function () {
     const modalComponents = useState<ShallowRef<Component | null>[]>(
         "modal:components",
-        () => Array(CONSTANTS.COMPOSABLES.USE_MODAL.STORAGE_LENGTH).fill(null),
+        () => Array.from({ length: CONSTANTS.COMPOSABLES.USE_MODAL.STORAGE_LENGTH }),
     );
     const currentComponentIndex = useState("modal:current-index", () => 0);
     const currentModalKey = useState<string | undefined>(
@@ -15,21 +15,24 @@ export default function () {
 
     const currentComponent = computed<ShallowRef<Component | null> | null>(
         () => {
-            if (!modalComponents.value) return null;
+            if (!modalComponents.value)
+                return null;
 
             const index = currentComponentIndex.value;
-            if (index < 0 || index > modalComponents.value.length) return null;
+            if (index < 0 || index > modalComponents.value.length)
+                return null;
 
             return modalComponents.value[index] ?? null;
         },
     );
 
     function nextIndex() {
-        if (!modalComponents.value) return;
+        if (!modalComponents.value)
+            return;
 
-        currentComponentIndex.value =
-            (currentComponentIndex.value + 1) %
-            CONSTANTS.COMPOSABLES.USE_MODAL.STORAGE_LENGTH;
+        currentComponentIndex.value
+            = (currentComponentIndex.value + 1)
+            % CONSTANTS.COMPOSABLES.USE_MODAL.STORAGE_LENGTH;
     }
 
     function loadComponent<C extends Component>({
@@ -48,8 +51,8 @@ export default function () {
         currentModalKey.value = key;
 
         nextTick(() => {
-            modalComponents.value[currentComponentIndex.value] =
-                shallowRef<Component>(markRaw(component));
+            modalComponents.value[currentComponentIndex.value]
+                = shallowRef<Component>(markRaw(component));
 
             componentProps.value = props as object;
         });

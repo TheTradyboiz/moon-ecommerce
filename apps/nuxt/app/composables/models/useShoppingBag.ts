@@ -22,7 +22,8 @@ export default function () {
             },
         })
             .then((response) => {
-                if (modal.open.value) modal.open.value = false;
+                if (modal.open.value)
+                    modal.open.value = false;
 
                 if (response.code === "product-added") {
                     toast.success(
@@ -67,8 +68,6 @@ export default function () {
                     );
 
                     $eventBus.emit("shopping-bag:update");
-
-                    return;
                 }
             })
             .catch((error: H3Error) => useServerErrorToast().handle(error))
@@ -83,11 +82,12 @@ export default function () {
             },
         })
             .then((response) => {
-                if (response.code !== "product-deleted") return;
+                if (response.code !== "product-deleted")
+                    return;
 
                 $eventBus.emit("shopping-bag:update");
             })
-            .catch((error) =>
+            .catch(error =>
                 useServerErrorToast().handle(error, {
                     handler: {
                         delete_error: {

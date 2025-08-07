@@ -11,15 +11,15 @@
         };
     }
 
-    const { safeT } = useSafeTranslation();
-
-    const { loading } = useLoading();
-    const errorToast = useServerErrorToast();
-
     const props = withDefaults(defineProps<Props>(), {
         action: () => () => {},
         meta: () => ({}),
     });
+
+    const { safeT } = useSafeTranslation();
+
+    const { loading } = useLoading();
+    const errorToast = useServerErrorToast();
 
     const modalMeta = computed(() => ({
         title: safeT(
@@ -57,9 +57,9 @@
     <AlertDialogContent>
         <AlertDialogHeader>
             <AlertDialogTitle>{{ modalMeta.title }}</AlertDialogTitle>
-            <AlertDialogDescription>{{
-                modalMeta.description
-            }}</AlertDialogDescription>
+            <AlertDialogDescription>
+                {{ modalMeta.description }}
+            </AlertDialogDescription>
         </AlertDialogHeader>
 
         <div class="flex space-x-2 justify-end">

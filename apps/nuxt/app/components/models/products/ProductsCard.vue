@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { ShoppingBag } from "lucide-vue-next";
     import currency from "currency.js";
+    import { ShoppingBag } from "lucide-vue-next";
 
     interface Props {
         product: Models.Product.CardProduct;
@@ -28,7 +28,7 @@
                     (t) => t.locale === locale.value,
                 );
 
-                if (!translation) return;
+                if (!translation) return undefined;
 
                 return { ...category, translations: translation };
             })
@@ -80,8 +80,9 @@
                 v-if="product.discount !== 0"
                 variant="destructive"
                 class="absolute bottom-2 left-2"
-                >- {{ (product.discount * 100).toFixed(0) }}%</Badge
             >
+                - {{ (product.discount * 100).toFixed(0) }}%
+            </Badge>
 
             <ModelsProductsFavoriteButton
                 :product-id="product.id"
@@ -100,33 +101,33 @@
 
                 <template
                     v-if="
-                        product.status === 'in-stock' &&
-                        product.quantityInInventory -
-                            product.reservedQuantity <=
-                            10
+                        product.status === 'in-stock'
+                        && product.quantityInInventory
+                            - product.reservedQuantity
+                            <= 10
                     "
                 >
                     <Badge class="bg-orange-100 text-orange-700 text-xs">
                         {{
                             $t("models.products.stock_status.limited_short", {
                                 count:
-                                    product.quantityInInventory -
-                                    product.reservedQuantity,
+                                    product.quantityInInventory
+                                    - product.reservedQuantity,
                             })
                         }}
                     </Badge>
                 </template>
 
                 <template v-if="product.status === 'out-stock'">
-                    <Badge class="bg-red-100 text-red-700 text-xs">{{
-                        $t("models.products.stock_status.unavailable")
-                    }}</Badge>
+                    <Badge class="bg-red-100 text-red-700 text-xs">
+                        {{ $t("models.products.stock_status.unavailable") }}
+                    </Badge>
                 </template>
 
                 <template v-if="product.status === 'soon'">
-                    <Badge class="bg-blue-100 text-blue-700 text-xs">{{
-                        $t("models.products.stock_status.coming_soon")
-                    }}</Badge>
+                    <Badge class="bg-blue-100 text-blue-700 text-xs">
+                        {{ $t("models.products.stock_status.coming_soon") }}
+                    </Badge>
                 </template>
             </h3>
 

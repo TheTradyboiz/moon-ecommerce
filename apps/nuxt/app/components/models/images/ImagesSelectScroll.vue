@@ -53,7 +53,7 @@
                 images.value = uniqueImages;
                 meta.value = response.meta;
             })
-            .catch((error) => console.log(error))
+            .catch((error) => console.error(error))
             .finally(() => (loading.value = false));
     }
 

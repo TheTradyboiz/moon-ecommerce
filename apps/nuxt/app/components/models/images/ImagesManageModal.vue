@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { X, Trash } from "lucide-vue-next";
+    import { Trash, X } from "lucide-vue-next";
 
     interface Props {
         image: Models.Image.Base;

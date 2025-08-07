@@ -8,7 +8,9 @@
 
 <template>
     <div class="space-y-3">
-        <h4 class="font-semibold text-lg text-purple-600">{{ specs.title }}</h4>
+        <h4 class="font-semibold text-lg text-purple-600">
+            {{ specs.title }}
+        </h4>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div
                 v-for="[key, value] in Object.entries(specs.data)"

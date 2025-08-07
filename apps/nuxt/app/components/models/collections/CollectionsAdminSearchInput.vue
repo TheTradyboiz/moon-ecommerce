@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Search, Download, Upload } from "lucide-vue-next";
+    import { Download, Search, Upload } from "lucide-vue-next";
 
     interface Props {
         showLoader: MaybeRefOrGetter<boolean>;

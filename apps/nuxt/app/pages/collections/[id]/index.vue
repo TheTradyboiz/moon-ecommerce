@@ -63,7 +63,6 @@
                         },
                     }),
                 );
-                return;
             },
         });
     });
@@ -72,7 +71,9 @@
 <template>
     <div>
         <Head>
-            <Title v-if="localizedData">{{ localizedData.name }}</Title>
+            <Title v-if="localizedData">
+                {{ localizedData.name }}
+            </Title>
         </Head>
 
         <ModelsCollectionsDetailHero

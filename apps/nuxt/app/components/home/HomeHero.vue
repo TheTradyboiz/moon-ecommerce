@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Zap, ArrowRight } from "lucide-vue-next";
+    import { ArrowRight, Zap } from "lucide-vue-next";
 </script>
 
 <template>

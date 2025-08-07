@@ -1,7 +1,7 @@
 <script setup lang="ts">
     // TODO i18n, responsive
 
-    import { Eye, Clock, MapPin, Truck } from "lucide-vue-next";
+    import { Clock, Eye, MapPin, Truck } from "lucide-vue-next";
 
     interface Props {
         order: Models.Order.CardOrder;
@@ -98,10 +98,8 @@
 
                     <div class="space-y-2">
                         <Badge
-                            :class="[
-                                'border-0 cursor-default',
-                                order.statusInfo.class,
-                            ]"
+                            class="border-0 cursor-default"
+                            :class="[order.statusInfo.class]"
                         >
                             <component
                                 :is="order.statusInfo.icon"
@@ -114,8 +112,8 @@
 
                         <template
                             v-if="
-                                order.status === 'shipped' &&
-                                order.trackingNumber
+                                order.status === 'shipped'
+                                && order.trackingNumber
                             "
                         >
                             <p class="text-xs" :class="order.statusInfo.class">

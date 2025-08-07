@@ -1,11 +1,11 @@
-import { ServerResponseCodes } from "#shared/types/server-response-codes";
-import type { ExternalToast } from "vue-sonner";
 import type { H3Error } from "h3";
+import type { ExternalToast } from "vue-sonner";
+import { ServerResponseCodes } from "#shared/types/server-response-codes";
 
-type ToastNotification = {
+interface ToastNotification {
     title: string;
     description: string;
-};
+}
 
 type ServerResponseNotification = {
     [K in ServerResponse.ErrorType]?: Partial<ToastNotification>;
@@ -30,13 +30,13 @@ export default function () {
         switch (error.statusMessage) {
             case ErrorCode.TooManyRequests:
                 toast.error(
-                    handler?.[ErrorCode.TooManyRequests]?.title ||
-                        title ||
-                        t("auth.errors.too_many_requests.name"),
+                    handler?.[ErrorCode.TooManyRequests]?.title
+                    || title
+                    || t("auth.errors.too_many_requests.name"),
                     {
                         description:
-                            handler?.[ErrorCode.TooManyRequests]?.description ||
-                            t("auth.errors.too_many_requests.description"),
+                            handler?.[ErrorCode.TooManyRequests]?.description
+                            || t("auth.errors.too_many_requests.description"),
                         position: "top-left",
                         ...options,
                     },
@@ -44,9 +44,9 @@ export default function () {
                 break;
             case ErrorCode.CouldNotResolveRequestIp:
                 toast.error(
-                    handler?.[ErrorCode.CouldNotResolveRequestIp]?.title ||
-                        title ||
-                        t("auth.errors.could_not_resolve_ip.name"),
+                    handler?.[ErrorCode.CouldNotResolveRequestIp]?.title
+                    || title
+                    || t("auth.errors.could_not_resolve_ip.name"),
                     {
                         description:
                             handler?.[ErrorCode.CouldNotResolveRequestIp]
@@ -58,13 +58,13 @@ export default function () {
                 break;
             case ErrorCode.UserNotExists:
                 toast.error(
-                    handler?.[ErrorCode.UserNotExists]?.title ||
-                        title ||
-                        t("auth.errors.user_not_exists.name"),
+                    handler?.[ErrorCode.UserNotExists]?.title
+                    || title
+                    || t("auth.errors.user_not_exists.name"),
                     {
                         description:
-                            handler?.[ErrorCode.UserNotExists]?.description ||
-                            t("auth.errors.user_not_exists.description"),
+                            handler?.[ErrorCode.UserNotExists]?.description
+                            || t("auth.errors.user_not_exists.description"),
                         position: "top-left",
                         ...options,
                     },
@@ -72,9 +72,9 @@ export default function () {
                 break;
             case ErrorCode.IncorrectPassword:
                 toast.error(
-                    handler?.[ErrorCode.IncorrectPassword]?.title ||
-                        title ||
-                        t("auth.errors.incorrect_password.name"),
+                    handler?.[ErrorCode.IncorrectPassword]?.title
+                    || title
+                    || t("auth.errors.incorrect_password.name"),
                     {
                         description:
                             handler?.[ErrorCode.IncorrectPassword]?.description,
@@ -85,9 +85,9 @@ export default function () {
                 break;
             case ErrorCode.NoFormDataReceived:
                 toast.error(
-                    handler?.[ErrorCode.NoFormDataReceived]?.title ||
-                        title ||
-                        t("models.images.create.errors.no_form_data"),
+                    handler?.[ErrorCode.NoFormDataReceived]?.title
+                    || title
+                    || t("models.images.create.errors.no_form_data"),
                     {
                         description:
                             handler?.[ErrorCode.NoFormDataReceived]
@@ -99,9 +99,9 @@ export default function () {
                 break;
             case ErrorCode.InvalidData:
                 toast.error(
-                    handler?.[ErrorCode.InvalidData]?.title ||
-                        title ||
-                        t("models.images.create.errors.invalid_data"),
+                    handler?.[ErrorCode.InvalidData]?.title
+                    || title
+                    || t("models.images.create.errors.invalid_data"),
                     {
                         description:
                             handler?.[ErrorCode.InvalidData]?.description,
@@ -112,9 +112,9 @@ export default function () {
                 break;
             case ErrorCode.InsertError:
                 toast.error(
-                    handler?.[ErrorCode.InsertError]?.title ||
-                        title ||
-                        t("models.images.create.errors.insert_error"),
+                    handler?.[ErrorCode.InsertError]?.title
+                    || title
+                    || t("models.images.create.errors.insert_error"),
                     {
                         description:
                             handler?.[ErrorCode.InsertError]?.description,
@@ -124,14 +124,14 @@ export default function () {
                 break;
             case ErrorCode.EmailAlreadyInUse:
                 toast.error(
-                    handler?.[ErrorCode.EmailAlreadyInUse]?.title ||
-                        title ||
-                        t("auth.errors.email_already_in_use.name"),
+                    handler?.[ErrorCode.EmailAlreadyInUse]?.title
+                    || title
+                    || t("auth.errors.email_already_in_use.name"),
                     {
                         description:
                             handler?.[ErrorCode.EmailAlreadyInUse]
-                                ?.description ||
-                            t("auth.errors.email_already_in_use.description"),
+                                ?.description
+                            || t("auth.errors.email_already_in_use.description"),
                         position: "top-left",
                         ...options,
                     },
@@ -139,14 +139,14 @@ export default function () {
                 break;
             case ErrorCode.PasswordsDoNotMatch:
                 toast.error(
-                    handler?.[ErrorCode.PasswordsDoNotMatch]?.title ||
-                        title ||
-                        t("auth.errors.passwords_do_not_match.name"),
+                    handler?.[ErrorCode.PasswordsDoNotMatch]?.title
+                    || title
+                    || t("auth.errors.passwords_do_not_match.name"),
                     {
                         description:
                             handler?.[ErrorCode.PasswordsDoNotMatch]
-                                ?.description ||
-                            t("auth.errors.passwords_do_not_match.description"),
+                                ?.description
+                            || t("auth.errors.passwords_do_not_match.description"),
                         position: "top-left",
                         ...options,
                     },
@@ -154,13 +154,13 @@ export default function () {
                 break;
             case ErrorCode.UserCreateError:
                 toast.error(
-                    handler?.[ErrorCode.UserCreateError]?.title ||
-                        title ||
-                        t("auth.errors.user_create_error.name"),
+                    handler?.[ErrorCode.UserCreateError]?.title
+                    || title
+                    || t("auth.errors.user_create_error.name"),
                     {
                         description:
-                            handler?.[ErrorCode.UserCreateError]?.description ||
-                            t("auth.errors.user_create_error.description"),
+                            handler?.[ErrorCode.UserCreateError]?.description
+                            || t("auth.errors.user_create_error.description"),
                         position: "top-left",
                         ...options,
                     },
@@ -168,26 +168,26 @@ export default function () {
                 break;
             case ErrorCode.UnAuthorized:
                 toast.error(
-                    handler?.[ErrorCode.UnAuthorized]?.title ||
-                        title ||
-                        t("auth.errors.unauthorized.name"),
+                    handler?.[ErrorCode.UnAuthorized]?.title
+                    || title
+                    || t("auth.errors.unauthorized.name"),
                     {
                         description:
-                            handler?.[ErrorCode.UnAuthorized]?.description ||
-                            t("auth.errors.unauthorized.description"),
+                            handler?.[ErrorCode.UnAuthorized]?.description
+                            || t("auth.errors.unauthorized.description"),
                         ...options,
                     },
                 );
                 break;
             case ErrorCode.AddressNotFound:
                 toast.error(
-                    handler?.[ErrorCode.AddressNotFound]?.title ||
-                        title ||
-                        t("models.orders.errors.address_not_found.title"),
+                    handler?.[ErrorCode.AddressNotFound]?.title
+                    || title
+                    || t("models.orders.errors.address_not_found.title"),
                     {
                         description:
-                            handler?.[ErrorCode.AddressNotFound]?.description ||
-                            t(
+                            handler?.[ErrorCode.AddressNotFound]?.description
+                            || t(
                                 "models.orders.errors.address_not_found.description",
                             ),
                     },
@@ -195,26 +195,26 @@ export default function () {
                 break;
             case ErrorCode.EmptyCart:
                 toast.error(
-                    handler?.[ErrorCode.EmptyCart]?.title ||
-                        title ||
-                        t("models.orders.errors.empty_cart.title"),
+                    handler?.[ErrorCode.EmptyCart]?.title
+                    || title
+                    || t("models.orders.errors.empty_cart.title"),
                     {
                         description:
-                            handler?.[ErrorCode.EmptyCart]?.description ||
-                            t("models.orders.errors.empty_cart.description"),
+                            handler?.[ErrorCode.EmptyCart]?.description
+                            || t("models.orders.errors.empty_cart.description"),
                     },
                 );
                 break;
             case ErrorCode.OrderMixedCurrencies:
                 toast.error(
-                    handler?.[ErrorCode.OrderMixedCurrencies]?.title ||
-                        title ||
-                        t("models.orders.errors.invalid_currency.title"),
+                    handler?.[ErrorCode.OrderMixedCurrencies]?.title
+                    || title
+                    || t("models.orders.errors.invalid_currency.title"),
                     {
                         description:
                             handler?.[ErrorCode.OrderMixedCurrencies]
-                                ?.description ||
-                            t(
+                                ?.description
+                            || t(
                                 "models.orders.errors.invalid_currency.description",
                             ),
                     },

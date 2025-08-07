@@ -8,7 +8,9 @@
 
 <template>
     <div class="space-y-3">
-        <h4 class="font-semibold text-lg text-purple-600">{{ specs.title }}</h4>
+        <h4 class="font-semibold text-lg text-purple-600">
+            {{ specs.title }}
+        </h4>
 
         <ul>
             <li

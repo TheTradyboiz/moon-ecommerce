@@ -5,8 +5,8 @@
      *
      */
 
-    import { Plus } from "lucide-vue-next";
     import { MasonryInfiniteGrid } from "@egjs/vue3-infinitegrid";
+    import { Plus } from "lucide-vue-next";
 
     const { $eventBus } = useNuxtApp();
 
@@ -16,8 +16,7 @@
     const container = templateRef("container");
     const sentinel = templateRef("sentinel");
 
-    // @ts-expect-error it works, so ...
-    const masonryGrid = templateRef("masonryGrid");
+    const masonryGrid = useTemplateRef("masonryGrid");
 
     const currentPage = useState(() => 1);
     const columnCount = useState(() => 3);

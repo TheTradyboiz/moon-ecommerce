@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { MapPin, Plus } from "lucide-vue-next";
     import type { WatchStopHandle } from "vue";
+    import { MapPin, Plus } from "lucide-vue-next";
 
     interface Emits {
         valid: [];

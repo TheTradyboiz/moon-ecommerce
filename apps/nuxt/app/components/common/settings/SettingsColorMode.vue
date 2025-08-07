@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { Laptop, Sun, Moon } from "lucide-vue-next";
     import type { TooltipContentProps } from "reka-ui";
+    import { Laptop, Moon, Sun } from "lucide-vue-next";
 
     interface Props {
         contentProps?: TooltipContentProps;
@@ -95,7 +95,9 @@
                     </Button>
                 </TooltipTrigger>
                 <TooltipContent v-bind="contentProps">
-                    <p class="line-clamp-2">{{ $t(currentMode.label) }}</p>
+                    <p class="line-clamp-2">
+                        {{ $t(currentMode.label) }}
+                    </p>
                 </TooltipContent>
             </Tooltip>
         </TooltipProvider>

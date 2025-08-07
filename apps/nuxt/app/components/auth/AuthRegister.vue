@@ -1,7 +1,7 @@
 <script setup lang="ts">
-    import { useForm } from "vee-validate";
-    import { toTypedSchema } from "@vee-validate/zod";
     import type { H3Error } from "h3";
+    import { toTypedSchema } from "@vee-validate/zod";
+    import { useForm } from "vee-validate";
 
     const modal = useModal();
 
@@ -54,9 +54,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <FormField v-slot="{ componentField }" name="firstName">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.first_name.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("auth.register.fields.first_name.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -74,9 +74,9 @@
 
             <FormField v-slot="{ componentField }" name="lastName">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.last_name.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("auth.register.fields.last_name.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -93,9 +93,9 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="email">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.email.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("auth.register.fields.email.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -115,9 +115,9 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="password">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.password.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("auth.register.fields.password.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="password"
@@ -134,9 +134,9 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="confirmPassword">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.confirm.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("auth.register.fields.confirm.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="password"
@@ -153,9 +153,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <FormField v-slot="{ componentField }" name="phoneCode">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.phone.code.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("auth.register.fields.phone.code.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -170,9 +170,11 @@
 
             <FormField v-slot="{ componentField }" name="phoneNumber">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("auth.register.fields.phone.phone_number.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{
+                            $t("auth.register.fields.phone.phone_number.label")
+                        }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"

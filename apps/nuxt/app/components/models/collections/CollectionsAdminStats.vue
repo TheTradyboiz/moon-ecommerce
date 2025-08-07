@@ -32,9 +32,9 @@
             class="gap-2"
         >
             <CardHeader>
-                <CardTitle class="text-sm font-medium text-gray-600">{{
-                    stat.title
-                }}</CardTitle>
+                <CardTitle class="text-sm font-medium text-gray-600">
+                    {{ stat.title }}
+                </CardTitle>
             </CardHeader>
             <CardContent>
                 <div class="text-2xl font-bold">

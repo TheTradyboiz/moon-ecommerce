@@ -17,10 +17,9 @@
                         "
                         class="bg-white/10 border-white/20 text-white placeholder:text-white/60"
                     />
-                    <Button
-                        class="bg-white text-purple-600 hover:bg-gray-100"
-                        >{{ $t("components.home.subscribe.button") }}</Button
-                    >
+                    <Button class="bg-white text-purple-600 hover:bg-gray-100">
+                        {{ $t("components.home.subscribe.button") }}
+                    </Button>
                 </div>
                 <p class="text-xs text-purple-200">
                     {{ $t("components.home.subscribe.note") }}

@@ -3,9 +3,9 @@
         product: Models.Product.CardProduct;
     }
 
-    const THRESHOLD = 10;
-
     const { product } = defineProps<Props>();
+
+    const THRESHOLD = 10;
 
     const stockMessage = computed(() => {
         if (product.status === "in-stock") {
@@ -35,12 +35,12 @@
                 class="flex items-center space-x-2"
                 :class="{
                     'text-orange-600':
-                        product.status === 'in-stock' &&
-                        product.quantityInInventory <= THRESHOLD,
+                        product.status === 'in-stock'
+                        && product.quantityInInventory <= THRESHOLD,
 
                     'text-green-600':
-                        product.status === 'in-stock' &&
-                        product.quantityInInventory > THRESHOLD,
+                        product.status === 'in-stock'
+                        && product.quantityInInventory > THRESHOLD,
 
                     'text-red-500': product.status === 'out-stock',
 

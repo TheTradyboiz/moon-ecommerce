@@ -80,7 +80,7 @@
                         (t) => t.locale === locale.value,
                     );
 
-                    if (!categoryTranslation) return;
+                    if (!categoryTranslation) return undefined;
 
                     return {
                         ...category,
@@ -149,8 +149,6 @@
                         },
                     }),
                 );
-
-                return;
             },
         });
     });
@@ -167,9 +165,9 @@
                     <CardHeader>
                         <div class="flex items-center justify-between">
                             <div>
-                                <CardTitle class="text-2xl"
-                                    >Pedido #{{ data?.data.id }}</CardTitle
-                                >
+                                <CardTitle class="text-2xl">
+                                    Pedido #{{ data?.data.id }}
+                                </CardTitle>
                                 <p class="text-gray-600 mt-1">
                                     Realizado el
                                     {{
@@ -181,10 +179,8 @@
                             </div>
                             <Badge
                                 v-if="statusInfo"
-                                :class="[
-                                    'border-0 cursor-default',
-                                    statusInfo.class,
-                                ]"
+                                class="border-0 cursor-default"
+                                :class="[statusInfo.class]"
                             >
                                 <component
                                     :is="statusInfo.icon"

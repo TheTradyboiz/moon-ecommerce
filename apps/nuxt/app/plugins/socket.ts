@@ -21,25 +21,28 @@ export default defineNuxtPlugin({
             const stopWatcher = watch(
                 () => socket.data,
                 () => {
-                    if (!socket.data.value) return;
+                    if (!socket.data.value)
+                        return;
 
                     const parsedMessage = JSON.parse(
                         socket.data.value,
                     ) as Socket.toClient;
 
                     if (
-                        parsedMessage.event === targetEvent &&
-                        "data" in parsedMessage
-                    )
+                        parsedMessage.event === targetEvent
+                        && "data" in parsedMessage
+                    ) {
                         cb(parsedMessage.data);
+                    }
                 },
                 { immediate: true },
             );
 
-            if (getCurrentInstance())
+            if (getCurrentInstance()) {
                 onUnmounted(() => {
                     stopWatcher();
                 });
+            }
         }
 
         return {

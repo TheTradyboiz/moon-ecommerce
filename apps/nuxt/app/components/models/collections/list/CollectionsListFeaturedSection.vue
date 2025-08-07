@@ -1,10 +1,4 @@
 <script setup lang="ts">
-    /**
-     * TODO
-     * This still requires some work
-     *
-     */
-
     import { ArrowRight } from "lucide-vue-next";
 
     const { featuredCollections } = useCollections();

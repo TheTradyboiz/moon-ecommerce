@@ -1,7 +1,7 @@
 <script setup lang="ts">
     // TODO: i18n
 
-    import { Search, Package } from "lucide-vue-next";
+    import { Package, Search } from "lucide-vue-next";
 
     definePageMeta({
         title: "pages.orders.title",
@@ -33,8 +33,9 @@
         if (
             !searchTerm.value.trim() ||
             (!byId.value && !byStatus.value && !byTranslation.value)
-        )
+        ) {
             return orders.value;
+        }
 
         const term = debouncedSearchTerm.value.toLowerCase();
 
@@ -54,8 +55,11 @@
                 safeT(`models.orders.statuses.${order.status}`)
                     ?.toLocaleLowerCase()
                     .includes(term)
-            )
+            ) {
                 return true;
+            }
+
+            return false;
         });
     });
 

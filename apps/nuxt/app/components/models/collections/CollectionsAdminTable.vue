@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Eye, Trash2, Edit, MoreHorizontal } from "lucide-vue-next";
+    import { Edit, Eye, MoreHorizontal, Trash2 } from "lucide-vue-next";
 
     interface Props {
         searchValue: MaybeRefOrGetter<string>;
@@ -9,9 +9,8 @@
         >;
     }
 
-    const { locale } = useI18n();
     const props = defineProps<Props>();
-
+    const { locale } = useI18n();
     const { searchValue, collections } = useReactiveProps(props);
 
     const emptyMessage = computed<string>(() => {
@@ -28,7 +27,7 @@
                     (t) => t.locale === locale.value,
                 );
 
-                if (!translation) return;
+                if (!translation) return undefined;
 
                 return {
                     ...item,
@@ -63,7 +62,7 @@
                             label: "models.collections.admin.actions.delete",
                             icon: Trash2,
                             action: () => {
-                                console.log("implement this");
+                                console.error("implement this");
                             },
                         },
                     ],
@@ -79,21 +78,23 @@
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead class="pl-4">{{
-                            $t("models.collections.admin.headers.name")
-                        }}</TableHead>
-                        <TableHead>{{
-                            $t("models.collections.admin.headers.status")
-                        }}</TableHead>
-                        <TableHead>{{
-                            $t("models.collections.admin.headers.products")
-                        }}</TableHead>
-                        <TableHead>{{
-                            $t("models.collections.admin.headers.updated")
-                        }}</TableHead>
-                        <TableHead class="pr-4 w-[50px]">{{
-                            $t("models.collections.admin.actions.title")
-                        }}</TableHead>
+                        <TableHead class="pl-4">
+                            {{ $t("models.collections.admin.headers.name") }}
+                        </TableHead>
+                        <TableHead>
+                            {{ $t("models.collections.admin.headers.status") }}
+                        </TableHead>
+                        <TableHead>
+                            {{
+                                $t("models.collections.admin.headers.products")
+                            }}
+                        </TableHead>
+                        <TableHead>
+                            {{ $t("models.collections.admin.headers.updated") }}
+                        </TableHead>
+                        <TableHead class="pr-4 w-[50px]">
+                            {{ $t("models.collections.admin.actions.title") }}
+                        </TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>

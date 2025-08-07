@@ -9,8 +9,8 @@ export default function () {
 
     const breadcrumbs = computed<Components.Breadcrumb.GeneratedItem[]>(() => {
         if (
-            allBreadcrumbs.value.length >
-            CONSTANTS.COMPONENTS.BREADCRUMB.MAX_ITEMS
+            allBreadcrumbs.value.length
+            > CONSTANTS.COMPONENTS.BREADCRUMB.MAX_ITEMS
         ) {
             const firstElement = allBreadcrumbs.value[0]!;
 
@@ -32,7 +32,8 @@ export default function () {
         const generatedItems = items.map((element, index, array) => {
             const nextItem = array[index + 1];
 
-            if (!nextItem) return { ...element };
+            if (!nextItem)
+                return { ...element };
 
             return {
                 label: element.label,
@@ -50,14 +51,14 @@ export default function () {
         const segments = route.path.split("/").filter(Boolean);
         const paths = segments.map((_, index) => {
             const pathSegments = segments.slice(0, index + 1);
-            return "/" + pathSegments.join("/");
+            return `/${pathSegments.join("/")}`;
         });
 
         const items: Components.Breadcrumb.ExtractedFromRoute[] = paths
             .map((path) => {
-                const matchedRoute =
-                    routes.find((r) => r.path === path) ||
-                    routes.find((r) => {
+                const matchedRoute
+                    = routes.find(r => r.path === path)
+                    || routes.find((r) => {
                         const pattern = r.path
                             .replace(/:\w+\(\)/g, "[^/]+")
                             .replace(/:\w+/g, "[^/]+")
@@ -67,13 +68,16 @@ export default function () {
                         return regex.test(path);
                     });
 
-                if (!matchedRoute) return null;
-                if (!matchedRoute.meta.breadcrumb) return null;
-                if (matchedRoute.meta.breadcrumb.visible === false) return null;
+                if (!matchedRoute)
+                    return null;
+                if (!matchedRoute.meta.breadcrumb)
+                    return null;
+                if (matchedRoute.meta.breadcrumb.visible === false)
+                    return null;
 
                 const breadcrumb = matchedRoute.meta.breadcrumb;
-                const label =
-                    typeof breadcrumb.label === "function"
+                const label
+                    = typeof breadcrumb.label === "function"
                         ? breadcrumb.label()
                         : breadcrumb.label;
 

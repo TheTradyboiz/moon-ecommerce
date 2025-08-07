@@ -9,7 +9,8 @@ export default function ({ id }: Pick<Models.Product.Base, "id">) {
     });
 
     const parsedProduct = computed(() => {
-        if (!product.value) return;
+        if (!product.value)
+            return;
 
         return {
             ...product.value.data,
@@ -21,7 +22,8 @@ export default function ({ id }: Pick<Models.Product.Base, "id">) {
     });
 
     const allImages = computed<Models.Image.Base[] | undefined>(() => {
-        if (!parsedProduct.value) return;
+        if (!parsedProduct.value)
+            return;
 
         const imageList: Models.Image.Base[] = [];
 
@@ -36,7 +38,7 @@ export default function ({ id }: Pick<Models.Product.Base, "id">) {
         }
 
         imageList.push(
-            ...parsedProduct.value.images.map((image) => ({
+            ...parsedProduct.value.images.map(image => ({
                 ...image,
                 image: image.image as Branded.Base64,
                 createdAt: new Date(image.createdAt),
@@ -47,27 +49,31 @@ export default function ({ id }: Pick<Models.Product.Base, "id">) {
     });
 
     const mainImage = computed<Models.Image.Base | undefined>(() => {
-        if (!allImages.value) return;
+        if (!allImages.value)
+            return;
         return allImages.value[0];
     });
 
     const images = computed<Models.Image.Base[] | undefined>(() => {
-        if (!allImages.value) return;
+        if (!allImages.value)
+            return;
         return allImages.value.slice(1);
     });
 
     const localizedCategories = computed<
         Models.Category.Localized[] | undefined
     >(() => {
-        if (!parsedProduct.value) return;
+        if (!parsedProduct.value)
+            return;
 
         return parsedProduct.value.categories
             .map((category) => {
                 const translation = category.translations.find(
-                    (t) => t.locale === locale.value,
+                    t => t.locale === locale.value,
                 );
 
-                if (!translation) return;
+                if (!translation)
+                    return undefined;
 
                 return {
                     ...category,
@@ -75,18 +81,20 @@ export default function ({ id }: Pick<Models.Product.Base, "id">) {
                     createdAt: new Date(category.createdAt),
                 };
             })
-            .filter((category) => category !== undefined);
+            .filter(category => category !== undefined);
     });
 
     const localizedData = computed<Models.Product.Translation.Base | undefined>(
         () => {
-            if (!parsedProduct.value) return;
+            if (!parsedProduct.value)
+                return;
 
             const translation = parsedProduct.value.translations.find(
-                (t) => t.locale === locale.value,
+                t => t.locale === locale.value,
             );
 
-            if (!translation) return;
+            if (!translation)
+                return;
 
             return {
                 ...translation,

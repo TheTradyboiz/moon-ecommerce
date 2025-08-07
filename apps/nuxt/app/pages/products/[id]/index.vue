@@ -152,7 +152,6 @@
                         },
                     }),
                 );
-                return;
             },
         });
     });
@@ -161,7 +160,9 @@
 <template>
     <section>
         <Head>
-            <Title v-if="localizedData">{{ localizedData.name }}</Title>
+            <Title v-if="localizedData">
+                {{ localizedData.name }}
+            </Title>
         </Head>
 
         <section class="py-8">
@@ -200,13 +201,13 @@
                                     class="object-cover w-full h-full"
                                     :class="{
                                         'ring-2 ring-purple-600 opacity-100':
-                                            image.id === selectedImage?.id ||
-                                            (!selectedImage &&
-                                                image.id === mainImage?.id),
+                                            image.id === selectedImage?.id
+                                            || (!selectedImage
+                                                && image.id === mainImage?.id),
                                         'opacity-70 hover:opacity-100':
-                                            image.id !== selectedImage?.id &&
-                                            (!!selectedImage ||
-                                                image.id !== mainImage?.id),
+                                            image.id !== selectedImage?.id
+                                            && (!!selectedImage
+                                                || image.id !== mainImage?.id),
                                     }"
                                 />
                             </Button>
@@ -244,8 +245,8 @@
                                             {{
                                                 product.fullPrice
                                                     .multiply(
-                                                        1 -
-                                                            product.discount
+                                                        1
+                                                            - product.discount
                                                                 .value,
                                                     )
                                                     .format()
@@ -301,15 +302,15 @@
                                     }"
                                 >
                                     <div
+                                        class="size-2 rounded-full"
                                         :class="[
-                                            'size-2 rounded-full',
                                             {
                                                 'bg-green-500':
-                                                    product.status ===
-                                                    'in-stock',
+                                                    product.status
+                                                    === 'in-stock',
                                                 'bg-red-500':
-                                                    product.status ===
-                                                    'out-stock',
+                                                    product.status
+                                                    === 'out-stock',
                                                 'bg-blue-500':
                                                     product.status === 'soon',
                                             },
@@ -334,8 +335,8 @@
                                 <ModelsProductsQuantitySelector
                                     v-model:model-value="quantity"
                                     :max-quantity="
-                                        product.quantityInInventory -
-                                        product.reservedQuantity
+                                        product.quantityInInventory
+                                        - product.reservedQuantity
                                     "
                                     class="justify-stretch gap-6"
                                 />

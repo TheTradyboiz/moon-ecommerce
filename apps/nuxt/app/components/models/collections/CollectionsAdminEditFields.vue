@@ -1,55 +1,58 @@
 <script setup lang="ts">
-    import { X } from "lucide-vue-next";
-    import type { Locale } from "#i18n";
+import type { Locale } from "#i18n";
+import { X } from "lucide-vue-next";
 
-    interface Props {
-        originalTranslationsMap: MaybeRefOrGetter<
+interface Props {
+    originalTranslationsMap: MaybeRefOrGetter<
             Map<Locale, Omit<Models.Collection.Translation.Base, "locale">>
         >;
-        translationsMap: MaybeRefOrGetter<
+    translationsMap: MaybeRefOrGetter<
             Map<Locale, Omit<Models.Collection.Translation.Base, "locale">>
         >;
-        editingLocale: MaybeRefOrGetter<Locale>;
-    }
+    editingLocale: MaybeRefOrGetter<Locale>;
+}
 
-    const componentKey = ref<string>(Date.now().toString());
+const props = defineProps<Props>();
 
-    const props = defineProps<Props>();
-    const { originalTranslationsMap, translationsMap, editingLocale } =
-        useReactiveProps(props);
+const componentKey = ref<string>(Date.now().toString());
 
-    const originalTranslation = computed(() =>
-        originalTranslationsMap.value.get(editingLocale.value),
-    );
+const { originalTranslationsMap, translationsMap, editingLocale }
+        = useReactiveProps(props);
 
-    function updateTranslationField(
-        field: keyof Omit<Models.Collection.Translation.Base, "locale">,
-        value: string,
-    ) {
-        const translation = translationsMap.value.get(editingLocale.value);
-        if (translation && field in translation) {
-            translationsMap.value.set(editingLocale.value, {
-                ...translation,
-                [field]: value.trim(),
-            });
-        }
-    }
+const originalTranslation = computed(() =>
+    originalTranslationsMap.value.get(editingLocale.value),
+);
 
-    function resetField(
-        field: keyof Omit<Models.Collection.Translation.Base, "locale">,
-    ) {
-        if (!originalTranslation.value) return;
-
-        const translation = translationsMap.value.get(editingLocale.value);
-        if (!translation) return;
-
+function updateTranslationField(
+    field: keyof Omit<Models.Collection.Translation.Base, "locale">,
+    value: string,
+) {
+    const translation = translationsMap.value.get(editingLocale.value);
+    if (translation && field in translation) {
         translationsMap.value.set(editingLocale.value, {
             ...translation,
-            [field]: originalTranslation.value[field] ?? "",
+            [field]: value.trim(),
         });
-
-        componentKey.value = Date.now().toString();
     }
+}
+
+function resetField(
+    field: keyof Omit<Models.Collection.Translation.Base, "locale">,
+) {
+    if (!originalTranslation.value)
+        return;
+
+    const translation = translationsMap.value.get(editingLocale.value);
+    if (!translation)
+        return;
+
+    translationsMap.value.set(editingLocale.value, {
+        ...translation,
+        [field]: originalTranslation.value[field] ?? "",
+    });
+
+    componentKey.value = Date.now().toString();
+}
 </script>
 
 <template>
@@ -59,10 +62,8 @@
     >
         <div class="flex items-end space-x-2">
             <div class="flex-1 space-y-2">
-                <Label for="name"
-                    >Nombre de la Coleccion
-                    <span class="text-red-500">*</span></Label
-                >
+                <Label for="name">Nombre de la Coleccion
+                    <span class="text-red-500">*</span></Label>
                 <Input
                     :default-value="translationsMap.get(editingLocale)?.name"
                     name="name"
@@ -74,8 +75,8 @@
             </div>
             <template
                 v-if="
-                    translationsMap.get(editingLocale)?.name !==
-                    originalTranslationsMap.get(editingLocale)?.name
+                    translationsMap.get(editingLocale)?.name
+                        !== originalTranslationsMap.get(editingLocale)?.name
                 "
             >
                 <Button
@@ -108,8 +109,8 @@
             </div>
             <template
                 v-if="
-                    translationsMap.get(editingLocale)?.description !==
-                    originalTranslationsMap.get(editingLocale)?.description
+                    translationsMap.get(editingLocale)?.description
+                        !== originalTranslationsMap.get(editingLocale)?.description
                 "
             >
                 <Button
@@ -128,8 +129,8 @@
                 <Label for="long-description"> Descripcion Larga </Label>
                 <Textarea
                     :default-value="
-                        translationsMap.get(editingLocale)?.longDescription ??
-                        ''
+                        translationsMap.get(editingLocale)?.longDescription
+                            ?? ''
                     "
                     name="long-description"
                     class="resize-y"
@@ -144,8 +145,8 @@
             </div>
             <template
                 v-if="
-                    translationsMap.get(editingLocale)?.longDescription !==
-                    originalTranslationsMap.get(editingLocale)?.longDescription
+                    translationsMap.get(editingLocale)?.longDescription
+                        !== originalTranslationsMap.get(editingLocale)?.longDescription
                 "
             >
                 <Button

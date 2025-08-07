@@ -1,9 +1,9 @@
 <script setup lang="ts">
-    import { z } from "zod";
-    import { useForm } from "vee-validate";
-    import { toTypedSchema } from "@vee-validate/zod";
-    import { X, Upload, StepBack, StepForward } from "lucide-vue-next";
     import type { H3Error } from "h3";
+    import { toTypedSchema } from "@vee-validate/zod";
+    import { StepBack, StepForward, Upload, X } from "lucide-vue-next";
+    import { useForm } from "vee-validate";
+    import { z } from "zod";
 
     const { $eventBus } = useNuxtApp();
 
@@ -65,12 +65,14 @@
                 reader.addEventListener("load", (e) => {
                     const result = e.target?.result?.toString();
 
-                    if (!result) return;
+                    if (!result) return undefined;
 
                     fileURL.value.set(file.name, result);
                 });
 
                 reader.readAsDataURL(file);
+
+                return reader;
             }),
         );
 
@@ -141,9 +143,13 @@
                 <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
                     <FormField name="image">
                         <FormItem>
-                            <FormLabel>{{
-                                $t("models.images.create.fields.image.label")
-                            }}</FormLabel>
+                            <FormLabel>
+                                {{
+                                    $t(
+                                        "models.images.create.fields.image.label",
+                                    )
+                                }}
+                            </FormLabel>
                             <FormControl>
                                 <Input
                                     multiple
@@ -223,7 +229,8 @@
                                     :disabled="!canScrollNext"
                                     size="icon"
                                     @click="scrollNext"
-                                    ><StepForward />
+                                >
+                                    <StepForward />
                                 </Button>
                             </div>
                         </div>

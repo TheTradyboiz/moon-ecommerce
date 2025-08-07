@@ -1,13 +1,22 @@
 <script setup lang="ts">
-    import { cn } from "@/lib/utils";
-    import { cva, type VariantProps } from "class-variance-authority";
+    import type { VariantProps } from "class-variance-authority";
     import type { ClassValue } from "class-variance-authority/types";
+    import { cva } from "class-variance-authority";
+    import { cn } from "@/lib/utils";
 
     type Variants = VariantProps<typeof variants>;
 
     interface Props {
         size?: Variants["size"];
     }
+
+    defineOptions({
+        inheritAttrs: false,
+    });
+
+    const props = withDefaults(defineProps<Props>(), {
+        size: "default",
+    });
 
     const variants = cva("animate-pulse", {
         variants: {
@@ -26,15 +35,7 @@
         },
     });
 
-    defineOptions({
-        inheritAttrs: false,
-    });
-
     const attrs = useAttrs();
-    const props = withDefaults(defineProps<Props>(), {
-        size: "default",
-    });
-
     const classes = computed(() =>
         cn(variants({ size: props.size }), attrs.class as ClassValue),
     );
@@ -43,25 +44,20 @@
 <template>
     <div class="flex space-x-1">
         <div
-            :class="[classes, '[animation-delay:0s] [animation-duration:1.2s]']"
+            class="[animation-delay:0s] [animation-duration:1.2s]"
+            :class="[classes]"
         />
         <div
-            :class="[
-                classes,
-                '[animation-delay:0.2s] [animation-duration:1.2s]',
-            ]"
+            class="[animation-delay:0.2s] [animation-duration:1.2s]"
+            :class="[classes]"
         />
         <div
-            :class="[
-                classes,
-                '[animation-delay:0.4s] [animation-duration:1.2s]',
-            ]"
+            class="[animation-delay:0.4s] [animation-duration:1.2s]"
+            :class="[classes]"
         />
         <div
-            :class="[
-                classes,
-                '[animation-delay:0.6s] [animation-duration:1.2s]',
-            ]"
+            class="[animation-delay:0.6s] [animation-duration:1.2s]"
+            :class="[classes]"
         />
     </div>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { Upload, Check, Trash, Package, Plus } from "lucide-vue-next";
     import type { Locale } from "#i18n";
+    import { Check, Package, Plus, Trash, Upload } from "lucide-vue-next";
 
     const { $localeRoute } = useNuxtApp();
     const id = useRouteParams("id", -1, { transform: Number });
@@ -297,7 +297,6 @@
                         },
                     }),
                 );
-                return;
             },
         });
     });
@@ -312,7 +311,9 @@
 <template>
     <div>
         <Head>
-            <Title v-if="localizedData">{{ localizedData.name }}</Title>
+            <Title v-if="localizedData">
+                {{ localizedData.name }}
+            </Title>
         </Head>
 
         <section class="container px-4 mx-auto">
@@ -321,9 +322,9 @@
                     <Card>
                         <CardHeader>
                             <div class="flex items-center justify-between">
-                                <CardTitle class="font-bold text-lg"
-                                    >Informacion Basica</CardTitle
-                                >
+                                <CardTitle class="font-bold text-lg">
+                                    Informacion Basica
+                                </CardTitle>
                                 <SettingsLocale
                                     v-model="editingLocale"
                                     behavior="select"
@@ -422,8 +423,8 @@
                                         >
                                             <template #trigger>
                                                 <div
+                                                    class="aspect-square group overflow-hidden rounded-lg border-2 hover:cursor-pointer"
                                                     :class="[
-                                                        'aspect-square group overflow-hidden rounded-lg border-2 hover:cursor-pointer',
                                                         {
                                                             'border-purple-600 ring-2 ring-purple-200':
                                                                 index === 0,

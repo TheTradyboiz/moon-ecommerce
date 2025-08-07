@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { ZoomIn } from "lucide-vue-next";
     import type { AsyncDataRequestStatus } from "#app";
+    import { ZoomIn } from "lucide-vue-next";
 
     interface Props {
         status: MaybeRefOrGetter<AsyncDataRequestStatus>;
@@ -74,11 +74,16 @@
                                     {{ translations.description }}
                                 </p>
 
-                                <Badge variant="outline" class="text-white">{{
-                                    $t("models.collections.gallery.products", {
-                                        count: productCount,
-                                    })
-                                }}</Badge>
+                                <Badge variant="outline" class="text-white">
+                                    {{
+                                        $t(
+                                            "models.collections.gallery.products",
+                                            {
+                                                count: productCount,
+                                            },
+                                        )
+                                    }}
+                                </Badge>
                             </div>
                         </div>
                     </div>

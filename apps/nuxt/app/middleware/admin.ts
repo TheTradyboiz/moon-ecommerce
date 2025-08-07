@@ -5,9 +5,9 @@ export default defineNuxtRouteMiddleware(() => {
     const { $localeRoute } = useNuxtApp();
 
     if (
-        !loggedIn.value ||
-        !user.value ||
-        (user.value as User | null)?.role !== "admin"
+        !loggedIn.value
+        || !user.value
+        || (user.value as User | null)?.role !== "admin"
     ) {
         return navigateTo(
             $localeRoute({

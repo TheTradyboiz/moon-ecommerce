@@ -57,9 +57,11 @@ export default defineNuxtPlugin({
         ) {
             const eventListeners = listeners.value.get(event);
 
-            if (!eventListeners) return;
+            if (!eventListeners)
+                return;
 
-            if (!eventListeners.has(key)) return;
+            if (!eventListeners.has(key))
+                return;
 
             const listener = eventListeners.get(key);
             if (listener) {
@@ -68,7 +70,8 @@ export default defineNuxtPlugin({
 
             eventListeners.delete(key);
 
-            if (eventListeners.size === 0) listeners.value.delete(event);
+            if (eventListeners.size === 0)
+                listeners.value.delete(event);
         }
 
         return {

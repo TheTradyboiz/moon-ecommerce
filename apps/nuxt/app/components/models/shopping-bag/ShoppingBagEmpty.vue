@@ -1,6 +1,6 @@
 <script setup lang="ts">
     // TODO: i18n
-    import { ShoppingBag, ArrowRight } from "lucide-vue-next";
+    import { ArrowRight, ShoppingBag } from "lucide-vue-next";
 </script>
 
 <template>
@@ -31,9 +31,9 @@
                         </NuxtLink>
                     </Button>
                     <Button size="lg" variant="outline" as-child>
-                        <NuxtLink :to="$localeRoute({ path: '/' })"
-                            >Volver al Inicio</NuxtLink
-                        >
+                        <NuxtLink :to="$localeRoute({ path: '/' })">
+                            Volver al Inicio
+                        </NuxtLink>
                     </Button>
                 </div>
             </div>

@@ -1,20 +1,13 @@
 <script setup lang="ts">
-    import { cn } from "~/lib/utils";
-    import { Languages } from "lucide-vue-next";
     import type { Locale } from "#i18n";
-    import type { AcceptableValue } from "reka-ui";
     import type { ClassValue } from "class-variance-authority/types";
+    import type { AcceptableValue } from "reka-ui";
+    import { Languages } from "lucide-vue-next";
+    import { cn } from "~/lib/utils";
 
     defineOptions({
         inheritAttrs: false,
     });
-
-    interface Props {
-        behavior?: "change-locale" | "select";
-        modelValue?: Locale;
-    }
-
-    const { locales, locale } = useI18n();
 
     const props = withDefaults(defineProps<Props>(), {
         behavior: "change-locale",
@@ -22,6 +15,13 @@
     });
 
     const emit = defineEmits<{ "update:modelValue": [value: Locale] }>();
+
+    interface Props {
+        behavior?: "change-locale" | "select";
+        modelValue?: Locale;
+    }
+
+    const { locales, locale } = useI18n();
 
     const router = useRouter();
     const switchLocalePath = useSwitchLocalePath();

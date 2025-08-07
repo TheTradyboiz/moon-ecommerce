@@ -32,7 +32,7 @@
                     (t) => t.locale === locale.value,
                 );
 
-                if (!translation) return;
+                if (!translation) return undefined;
 
                 return {
                     ...category,
@@ -136,8 +136,8 @@
 
                 <ModelsProductsAddToCartButton
                     v-if="
-                        productQuantities.size > 0 &&
-                        product.quantity !== productQuantities.get(product.id)
+                        productQuantities.size > 0
+                        && product.quantity !== productQuantities.get(product.id)
                     "
                     class="h-full"
                     :status="product.status"

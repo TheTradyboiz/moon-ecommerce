@@ -1,16 +1,18 @@
 <script setup lang="ts">
-    import { Line } from "vue-chartjs";
     import {
-        Chart as ChartJS,
         CategoryScale,
+        Chart as ChartJS,
+        Filler,
+        Legend,
         LinearScale,
-        PointElement,
         LineElement,
+        PointElement,
         Title,
         Tooltip,
-        Legend,
-        Filler,
     } from "chart.js";
+    import { Line } from "vue-chartjs";
+
+    const { specs } = defineProps<Props>();
 
     ChartJS.register(
         CategoryScale,
@@ -26,8 +28,6 @@
     interface Props {
         specs: Models.Product.Specs.Chart;
     }
-
-    const { specs } = defineProps<Props>();
 
     const chartData = computed(() => ({
         labels: specs.data.labels,
@@ -91,7 +91,9 @@
 
 <template>
     <div class="prose max-w-none space-y-3">
-        <h4 class="font-semibold text-lg text-purple-600">{{ specs.title }}</h4>
+        <h4 class="font-semibold text-lg text-purple-600">
+            {{ specs.title }}
+        </h4>
 
         <div class="h-[350px] md:h-[450px] w-full">
             <Line :data="chartData" :options="chartOptions" />

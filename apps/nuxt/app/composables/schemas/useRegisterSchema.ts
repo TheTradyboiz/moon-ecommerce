@@ -56,10 +56,10 @@ export default function () {
                 }),
             })
             .strict()
-            .refine((data) => data.password === data.confirmPassword, {
+            .refine(data => data.password === data.confirmPassword, {
                 message:
-                    t("auth.register.fields.confirm.match_error") ||
-                    "Passwords must match",
+                    t("auth.register.fields.confirm.match_error")
+                    || "Passwords must match",
                 path: ["confirmPassword"],
             }),
     );

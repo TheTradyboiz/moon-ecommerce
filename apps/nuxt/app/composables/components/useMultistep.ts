@@ -29,7 +29,7 @@ export default function <C extends Component>(
 
     const current = computed(() => steps.value[currentIndex.value] ?? null);
 
-    if (getCurrentInstance())
+    if (getCurrentInstance()) {
         onMounted(() => {
             watch(
                 () => initialSteps.length,
@@ -48,16 +48,18 @@ export default function <C extends Component>(
                 { immediate: true },
             );
         });
+    }
 
     const hasPrev = computed(() => currentIndex.value > 0);
     const hasNext = computed(
         () =>
-            currentIndex.value < steps.value.length - 1 &&
-            state.value === "valid",
+            currentIndex.value < steps.value.length - 1
+            && state.value === "valid",
     );
 
     function prev() {
-        if (hasPrev.value) currentIndex.value--;
+        if (hasPrev.value)
+            currentIndex.value--;
     }
 
     function next() {

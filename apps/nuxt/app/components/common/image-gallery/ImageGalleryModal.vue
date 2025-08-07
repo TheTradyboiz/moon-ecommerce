@@ -22,9 +22,9 @@
         class="max-w-[80dvw] sm:max-w-[65dvw] w-full h-[80vh] max-h-[90vh] p-0 flex flex-col"
     >
         <DialogHeader class="px-6 py-4 border-b flex-shrink-0">
-            <DialogTitle class="text-xl font-semibold">{{
-                $t("models.images.gallery.title")
-            }}</DialogTitle>
+            <DialogTitle class="text-xl font-semibold">
+                {{ $t("models.images.gallery.title") }}
+            </DialogTitle>
             <DialogDescription />
         </DialogHeader>
 

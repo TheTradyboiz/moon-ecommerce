@@ -21,7 +21,8 @@ export default function () {
         const stopWatcher = watch(
             () => route.query.error,
             (generatedError) => {
-                if ((generatedError as T) !== error) return;
+                if ((generatedError as T) !== error)
+                    return;
 
                 const query = new Map(Object.entries(route.query));
                 query.delete("error");
@@ -45,7 +46,7 @@ export default function () {
     }
 
     onUnmounted(() => {
-        watchers.value.forEach((watcher) => watcher());
+        watchers.value.forEach(watcher => watcher());
         watchers.value.clear();
     });
 

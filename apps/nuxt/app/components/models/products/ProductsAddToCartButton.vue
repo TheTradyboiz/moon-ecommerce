@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { X, Clock } from "lucide-vue-next";
+    import { Clock, X } from "lucide-vue-next";
 
     interface Props {
         status: Models.Product.Base["status"];
@@ -25,7 +25,7 @@
             :disabled="loading"
             class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 h-12 transition-colors dark:text-white"
             v-bind="$attrs"
-            @click="addToCart({ id: productId, quantity: quantity })"
+            @click="addToCart({ id: productId, quantity })"
         >
             <template v-if="loading">
                 <div

@@ -1,8 +1,6 @@
 <script setup lang="ts">
-    // TODO: Autocomplete fields
-
-    import { useForm } from "vee-validate";
     import { toTypedSchema } from "@vee-validate/zod";
+    import { useForm } from "vee-validate";
 
     const { $eventBus } = useNuxtApp();
 
@@ -51,9 +49,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <FormField v-slot="{ componentField }" name="firstName">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.first_name.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{
+                            $t(
+                                "models.users.add_address.fields.first_name.label",
+                            )
+                        }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -72,9 +74,13 @@
 
             <FormField v-slot="{ componentField }" name="lastName">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.last_name.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{
+                            $t(
+                                "models.users.add_address.fields.last_name.label",
+                            )
+                        }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -95,9 +101,9 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="phone">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.phone.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("models.users.add_address.fields.phone.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -125,9 +131,11 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="country">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.country.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{
+                            $t("models.users.add_address.fields.country.label")
+                        }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -155,9 +163,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <FormField v-slot="{ componentField }" name="state">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.state.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("models.users.add_address.fields.state.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -183,9 +191,9 @@
 
             <FormField v-slot="{ componentField }" name="city">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.city.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{ $t("models.users.add_address.fields.city.label") }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -213,9 +221,13 @@
         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
             <FormField v-slot="{ componentField }" name="addressLine">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.address_line.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{
+                            $t(
+                                "models.users.add_address.fields.address_line.label",
+                            )
+                        }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -246,11 +258,13 @@
                 name="complementaryAddressLine"
             >
                 <FormItem>
-                    <FormLabel>{{
-                        $t(
-                            "models.users.add_address.fields.complementary_address_line.label",
-                        )
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{
+                            $t(
+                                "models.users.add_address.fields.complementary_address_line.label",
+                            )
+                        }}
+                    </FormLabel>
                     <FormControl>
                         <Textarea
                             autocomplete="address-line2"
@@ -278,9 +292,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <FormField v-slot="{ componentField }" name="company">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.company.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{
+                            $t("models.users.add_address.fields.company.label")
+                        }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -306,9 +322,13 @@
 
             <FormField v-slot="{ componentField }" name="postalCode">
                 <FormItem>
-                    <FormLabel>{{
-                        $t("models.users.add_address.fields.postal_code.label")
-                    }}</FormLabel>
+                    <FormLabel>
+                        {{
+                            $t(
+                                "models.users.add_address.fields.postal_code.label",
+                            )
+                        }}
+                    </FormLabel>
                     <FormControl>
                         <Input
                             type="text"
@@ -349,11 +369,13 @@
                         />
                     </FormControl>
                     <div class="space-y-1 leading-none">
-                        <FormLabel>{{
-                            $t(
-                                "models.users.add_address.fields.is_default.label",
-                            )
-                        }}</FormLabel>
+                        <FormLabel>
+                            {{
+                                $t(
+                                    "models.users.add_address.fields.is_default.label",
+                                )
+                            }}
+                        </FormLabel>
                         <FormDescription>
                             {{
                                 $t(

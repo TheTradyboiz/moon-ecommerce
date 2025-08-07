@@ -1,5 +1,5 @@
-import { addDevServerHandler, defineNuxtModule } from "nuxt/kit";
 import { defineEventHandler } from "h3";
+import { addDevServerHandler, defineNuxtModule } from "nuxt/kit";
 
 export default defineNuxtModule({
     meta: {
