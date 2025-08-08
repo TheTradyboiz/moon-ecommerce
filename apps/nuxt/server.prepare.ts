@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import process from "node:process";
 import { consola } from "consola";
 import { createError } from "h3";
@@ -8,7 +10,7 @@ import { seed } from "./server/utils/seed";
 export default defineNuxtPrepareHandler(async () => {
     const EnvSchema = z.object({
         DATABASE_URL: z.string(),
-        BASE_URL: z.string().url(),
+        BASE_URL: z.url(),
         PAGE_NAME: z.string().min(1),
         NUXT_SESSION_PASSWORD: z.string().min(1),
         GMAIL_USER: z.string().min(1),
@@ -38,6 +40,28 @@ export default defineNuxtPrepareHandler(async () => {
         consola.info("Calling seed script");
         await seed();
     }
+
+    const cachePaths = [
+        ".nuxt/cache/nitro",
+        "./storage/images/nitro",
+    ];
+
+    await Promise.all(
+        cachePaths.map(async (cachePath) => {
+            const fullPath = path.resolve(cachePath);
+
+            if (!fs.existsSync(fullPath))
+                return undefined;
+
+            try {
+                fs.rmSync(fullPath, { recursive: true, force: true });
+                consola.info(`Cache deleted ${cachePath}`);
+            }
+            catch (error) {
+                consola.warn(`Could not delete ${fullPath} | ${error}`);
+            }
+        }),
+    );
 
     return {};
 });

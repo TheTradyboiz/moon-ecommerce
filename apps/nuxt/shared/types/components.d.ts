@@ -160,4 +160,3 @@ declare global {
     }
 }
 
-export {};

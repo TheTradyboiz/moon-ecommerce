@@ -4,7 +4,7 @@ import "dotenv/config";
 
 export default defineConfig({
     out: "./drizzle",
-    schema: "./schema/index.ts",
+    schema: "./src/schema/index.ts",
     dialect: "postgresql",
     dbCredentials: {
         url: process.env.DATABASE_URL!,

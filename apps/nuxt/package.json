@@ -28,6 +28,7 @@
         "drizzle-orm": "^0.44.4",
         "effect": "^3.17.6",
         "embla-carousel-vue": "^8.6.0",
+        "h3": "^1.15.4",
         "lucide-vue-next": "^0.536.0",
         "mitt": "^3.0.1",
         "nodemailer": "^7.0.5",

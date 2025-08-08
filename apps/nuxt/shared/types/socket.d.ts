@@ -51,5 +51,3 @@ declare global {
             : never;
     }
 }
-
-export { };

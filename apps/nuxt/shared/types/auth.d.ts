@@ -15,4 +15,4 @@ declare module "nuxt-auth-utils" {
     }
 }
 
-export {};
+export { };
