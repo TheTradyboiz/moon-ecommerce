@@ -1,6 +1,6 @@
 import { relations } from "drizzle-orm";
-import { pgTable, serial, timestamp, text } from "drizzle-orm/pg-core";
-import { productImages, collectionsBanners } from "./index";
+import { pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { collectionsBanners, productImages } from "./index";
 
 export const images = pgTable("images", {
     id: serial("id").primaryKey(),

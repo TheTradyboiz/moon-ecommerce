@@ -1,22 +1,23 @@
+/* eslint-disable ts/no-use-before-define */
 import { relations, sql } from "drizzle-orm";
 import {
+    boolean,
+    integer,
+    pgEnum,
     pgTable,
     serial,
-    varchar,
     text,
     timestamp,
-    integer,
-    boolean,
     uniqueIndex,
-    pgEnum,
+    varchar,
 } from "drizzle-orm/pg-core";
 import {
-    shoppingBag,
-    orders,
-    socketUsers,
     collectionsRatings,
-    productsRatings,
+    orders,
     productsFavorites,
+    productsRatings,
+    shoppingBag,
+    socketUsers,
 } from "./index";
 
 export const userRole = pgEnum("user_role", ["user", "admin"]);
@@ -79,7 +80,7 @@ export const userAddresses = pgTable(
             .$onUpdateFn(() => new Date())
             .notNull(),
     },
-    (table) => [
+    table => [
         uniqueIndex("user_addresses_default_idx")
             .on(table.userId)
             .where(sql`${table.isDefault} = true`),

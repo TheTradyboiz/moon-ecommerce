@@ -1,12 +1,15 @@
 {
     "compilerOptions": {
-        "moduleResolution": "bundler",
+        "rootDir": "./src",
         "module": "preserve",
+        "moduleResolution": "bundler",
         "allowImportingTsExtensions": false,
-        "noEmit": false,
         "declaration": true,
         "declarationMap": true,
-        "rootDir": "./src"
+        "noEmit": false
     },
-    "exclude": ["drizzle.config.ts", "tsup.config.ts"]
+    "exclude": [
+        "drizzle.config.ts",
+        "tsup.config.ts"
+    ]
 }

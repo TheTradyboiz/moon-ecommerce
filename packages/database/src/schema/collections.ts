@@ -1,16 +1,17 @@
+/* eslint-disable ts/no-use-before-define */
 import { relations } from "drizzle-orm";
 import {
-    pgTable,
+    boolean,
+    integer,
     pgEnum,
+    pgTable,
+    primaryKey,
     serial,
+    text,
     timestamp,
     varchar,
-    integer,
-    text,
-    boolean,
-    primaryKey,
 } from "drizzle-orm/pg-core";
-import { products, images, collectionsRatings } from "./index";
+import { collectionsRatings, images, products } from "./index";
 
 // ! --------------------------------------------------------------------------------------------|>
 
@@ -84,7 +85,7 @@ export const collectionsProducts = pgTable(
                 onDelete: "cascade",
             }),
     },
-    (table) => [primaryKey({ columns: [table.collectionId, table.productId] })],
+    table => [primaryKey({ columns: [table.collectionId, table.productId] })],
 );
 
 export const collectionsProductsRelations = relations(
@@ -120,7 +121,7 @@ export const collectionsBanners = pgTable(
             }),
         isPrimary: boolean("is_primary").notNull().default(false),
     },
-    (table) => [primaryKey({ columns: [table.collectionId, table.imageId] })],
+    table => [primaryKey({ columns: [table.collectionId, table.imageId] })],
 );
 
 export const collectionsBannersRelations = relations(

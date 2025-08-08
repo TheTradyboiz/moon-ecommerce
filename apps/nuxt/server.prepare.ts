@@ -1,8 +1,9 @@
-import { defineNuxtPrepareHandler } from "nuxt-prepare/config";
-import { createError } from "h3";
-import { seed } from "./server/utils/seed";
+import process from "node:process";
 import { consola } from "consola";
+import { createError } from "h3";
+import { defineNuxtPrepareHandler } from "nuxt-prepare/config";
 import { z } from "zod";
+import { seed } from "./server/utils/seed";
 
 export default defineNuxtPrepareHandler(async () => {
     const EnvSchema = z.object({
@@ -14,23 +15,24 @@ export default defineNuxtPrepareHandler(async () => {
         GMAIL_APP_PASSWORD: z.string().min(1),
         ENABLE_MOCK_DATA: z
             .enum(["0", "1"])
-            .transform((value) => value === "1")
+            .transform(value => value === "1")
             .optional()
             .default(false),
     });
 
     const result = EnvSchema.safeParse(process.env);
 
-    if (!result.success)
+    if (!result.success) {
         throw createError({
             statusCode: 500,
             statusMessage: `Missing environment variables:\n
                 ${result.error.issues
-                    .filter((issue) => issue.path)
-                    .map((issue) => ` - ${issue.path}: ${issue.message}`)
+                    .filter(issue => issue.path)
+                    .map(issue => ` - ${issue.path}: ${issue.message}`)
                     .join("\n")}
             `,
         });
+    }
 
     if (result.data.ENABLE_MOCK_DATA) {
         consola.info("Calling seed script");

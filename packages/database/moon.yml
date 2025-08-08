@@ -6,7 +6,7 @@ project:
     name: database
     description: NuxtApp
     owner: MauroGonzalez51
-    maintainers: ["MauroGonzalez51"]
+    maintainers: [MauroGonzalez51]
 
 tasks:
     drizzle-kit:

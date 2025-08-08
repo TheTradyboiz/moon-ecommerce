@@ -1,11 +1,11 @@
 import { relations } from "drizzle-orm";
 import {
+    index,
     integer,
     pgTable,
-    varchar,
-    timestamp,
     primaryKey,
-    index,
+    timestamp,
+    varchar,
 } from "drizzle-orm/pg-core";
 import { users } from "./index";
 
@@ -26,7 +26,7 @@ export const socketUsers = pgTable(
             .notNull()
             .defaultNow(),
     },
-    (table) => [
+    table => [
         primaryKey({ columns: [table.socketId, table.userId] }),
         index("socket_users_user_id_idx").on(table.userId),
         index("socket_users_socket_id_idx").on(table.socketId),

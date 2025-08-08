@@ -1,8 +1,9 @@
 {
     "name": "@moon-ecommerce/apps-nuxt",
-    "private": true,
     "type": "module",
     "version": "0.2",
+    "private": true,
+    "packageManager": "pnpm@10.14.0",
     "dependencies": {
         "@egjs/vue3-infinitegrid": "^4.12.0",
         "@moon-ecommerce/packages-database": "workspace:*",
@@ -58,6 +59,5 @@
         "@types/sanitize-html": "^2.16.0",
         "eslint": "^9.32.0",
         "typescript": "^5.9.2"
-    },
-    "packageManager": "pnpm@10.14.0"
+    }
 }

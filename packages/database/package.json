@@ -1,11 +1,11 @@
 {
     "name": "@moon-ecommerce/packages-database",
-    "version": "1.0.0",
     "type": "module",
+    "version": "1.0.0",
     "exports": {
         ".": {
-            "import": "./dist/index.js",
-            "types": "./dist/index.d.ts"
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
         }
     },
     "dependencies": {
@@ -13,7 +13,9 @@
         "tsup": "^8.5.0"
     },
     "devDependencies": {
+        "@antfu/eslint-config": "^5.2.0",
         "@types/node": "^24.2.0",
-        "drizzle-kit": "^0.31.4"
+        "drizzle-kit": "^0.31.4",
+        "eslint": "^9.32.0"
     }
 }

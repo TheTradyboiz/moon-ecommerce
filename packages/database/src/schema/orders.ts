@@ -1,16 +1,17 @@
+/* eslint-disable ts/no-use-before-define */
 import { relations } from "drizzle-orm";
 import {
-    pgTable,
-    pgEnum,
+    decimal,
     integer,
+    pgEnum,
+    pgTable,
+    primaryKey,
     serial,
     text,
     timestamp,
     varchar,
-    decimal,
-    primaryKey,
 } from "drizzle-orm/pg-core";
-import { users, products } from "./index";
+import { products, users } from "./index";
 
 // ! --------------------------------------------------------------------------------------------|>
 
@@ -123,7 +124,7 @@ export const ordersProducts = pgTable(
             .defaultNow()
             .notNull(),
     },
-    (table) => [primaryKey({ columns: [table.orderId, table.productId] })],
+    table => [primaryKey({ columns: [table.orderId, table.productId] })],
 );
 
 export const ordersProductsRelations = relations(ordersProducts, ({ one }) => ({

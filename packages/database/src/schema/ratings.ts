@@ -1,5 +1,5 @@
 import { relations, sql } from "drizzle-orm";
-import { pgTable, integer, check, primaryKey } from "drizzle-orm/pg-core";
+import { check, integer, pgTable, primaryKey } from "drizzle-orm/pg-core";
 import { collections, products, users } from "./index";
 
 export const collectionsRatings = pgTable(
@@ -19,7 +19,7 @@ export const collectionsRatings = pgTable(
             }),
         value: integer("value").notNull(),
     },
-    (table) => [
+    table => [
         primaryKey({ columns: [table.collectionId, table.userId] }),
         check(
             "value_in_range",
@@ -59,7 +59,7 @@ export const productsRatings = pgTable(
             }),
         value: integer("value").notNull(),
     },
-    (table) => [
+    table => [
         primaryKey({ columns: [table.productId, table.userId] }),
         check(
             "value_in_range",

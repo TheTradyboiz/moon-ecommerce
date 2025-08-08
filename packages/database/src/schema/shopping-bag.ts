@@ -1,13 +1,14 @@
+/* eslint-disable ts/no-use-before-define */
 import { relations } from "drizzle-orm";
 import {
-    pgTable,
-    serial,
     integer,
+    pgTable,
+    primaryKey,
+    serial,
     timestamp,
     uniqueIndex,
-    primaryKey,
 } from "drizzle-orm/pg-core";
-import { users, products } from "./index";
+import { products, users } from "./index";
 
 // ! --------------------------------------------------------------------------------------------|>
 
@@ -25,7 +26,7 @@ export const shoppingBag = pgTable(
             .defaultNow()
             .notNull(),
     },
-    (table) => [uniqueIndex("shopping_bag_unique_user_id").on(table.userId)],
+    table => [uniqueIndex("shopping_bag_unique_user_id").on(table.userId)],
 );
 
 export const shoppingBagRelations = relations(shoppingBag, ({ one, many }) => ({
@@ -63,7 +64,7 @@ export const shoppingBagProducts = pgTable(
             .$onUpdateFn(() => new Date())
             .notNull(),
     },
-    (table) => [
+    table => [
         primaryKey({ columns: [table.shoppingBagId, table.productId] }),
     ],
 );

@@ -1,5 +1,21 @@
 {
-    "files": [],
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "~/*": [
+                "./app/*"
+            ],
+            "@/*": [
+                "./app/*"
+            ],
+            "~~/*": [
+                "./*"
+            ],
+            "@@/*": [
+                "./*"
+            ]
+        }
+    },
     "references": [
         {
             "path": "./.nuxt/tsconfig.app.json"
@@ -14,13 +30,5 @@
             "path": "./.nuxt/tsconfig.node.json"
         }
     ],
-    "compilerOptions": {
-        "baseUrl": ".",
-        "paths": {
-            "~/*": ["./app/*"],
-            "@/*": ["./app/*"],
-            "~~/*": ["./*"],
-            "@@/*": ["./*"]
-        }
-    }
+    "files": []
 }

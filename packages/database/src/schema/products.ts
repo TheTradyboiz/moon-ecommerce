@@ -1,24 +1,25 @@
+/* eslint-disable ts/no-use-before-define */
 import { relations } from "drizzle-orm";
 import {
-    pgTable,
-    pgEnum,
-    serial,
+    boolean,
     decimal,
-    varchar,
-    text,
-    timestamp,
     integer,
     jsonb,
-    boolean,
+    pgEnum,
+    pgTable,
     primaryKey,
+    serial,
+    text,
+    timestamp,
+    varchar,
 } from "drizzle-orm/pg-core";
 import {
-    users,
     collectionsProducts,
     images,
-    shoppingBagProducts,
     ordersProducts,
     productsRatings,
+    shoppingBagProducts,
+    users,
 } from "./index";
 
 export const productStatus = pgEnum("product_status", [
@@ -108,7 +109,7 @@ export const productImages = pgTable(
             }),
         isPrimary: boolean("is_primary").notNull().default(false),
     },
-    (table) => [primaryKey({ columns: [table.productId, table.imageId] })],
+    table => [primaryKey({ columns: [table.productId, table.imageId] })],
 );
 
 export const productImagesRelations = relations(productImages, ({ one }) => ({
@@ -179,7 +180,7 @@ export const productCategories = pgTable(
                 onUpdate: "cascade",
             }),
     },
-    (table) => [primaryKey({ columns: [table.productId, table.categoryId] })],
+    table => [primaryKey({ columns: [table.productId, table.categoryId] })],
 );
 
 export const productCategoriesRelations = relations(
@@ -212,7 +213,7 @@ export const productsFavorites = pgTable(
             .notNull()
             .references(() => users.id),
     },
-    (t) => [primaryKey({ columns: [t.productId, t.userId] })],
+    t => [primaryKey({ columns: [t.productId, t.userId] })],
 );
 
 export const productsFavoritesRelations = relations(
