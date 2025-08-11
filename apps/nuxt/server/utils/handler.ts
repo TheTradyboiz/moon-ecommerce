@@ -11,8 +11,7 @@ export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
             const response = await handler(event);
 
             return response;
-        }
-        catch (error) {
+        } catch (error) {
             if (error instanceof z.ZodError) {
                 throw createError({
                     statusCode: 400,
@@ -20,8 +19,7 @@ export function defineWrappedResponseHandler<T extends EventHandlerRequest, D>(
                 });
             }
 
-            if (error instanceof H3Error)
-                throw createError(error);
+            if (error instanceof H3Error) throw createError(error);
 
             throw createError({
                 statusCode: 500,
@@ -43,8 +41,7 @@ export function defineWrappedCachedResponseHandler<
             const response = await handler(event);
 
             return response;
-        }
-        catch (error) {
+        } catch (error) {
             if (error instanceof z.ZodError) {
                 throw createError({
                     statusCode: 400,
@@ -52,8 +49,7 @@ export function defineWrappedCachedResponseHandler<
                 });
             }
 
-            if (error instanceof H3Error)
-                throw createError(error);
+            if (error instanceof H3Error) throw createError(error);
 
             throw createError({
                 statusCode: 500,

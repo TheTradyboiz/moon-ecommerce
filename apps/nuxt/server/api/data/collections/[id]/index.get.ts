@@ -6,10 +6,8 @@ interface Schema {
     data: Prettify<
         Models.Collection.Base & {
             productCount: number;
-            mainImage:
-                | { image: Models.Image.Base; isPrimary: boolean }
-                | undefined;
-            images: { image: Models.Image.Base }[];
+            mainImage: Models.Image.Base;
+            images: Models.Image.Base[];
         }
     >;
 }
@@ -26,11 +24,12 @@ export default defineWrappedCachedResponseHandler(
 
         const rawCollection = await Collections.get({ id });
 
-        if (!rawCollection)
+        if (!rawCollection) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "object_not_found",
             });
+        }
 
         const imagesIds = Array.from(
             new Set(rawCollection.banners.map((banner) => banner.imageId)),
@@ -40,22 +39,15 @@ export default defineWrappedCachedResponseHandler(
 
         const imagesMap = Images.toMap(images);
 
-        const processedBanners = await Promise.all(
-            rawCollection.banners.map(async (banner) => {
-                const image = imagesMap.get(banner.imageId);
-                if (!image) return null;
-
-                const processedImage = await processImage(image, "hero");
-
-                return {
-                    image: processedImage,
-                    isPrimary: banner.isPrimary,
-                };
-            }),
+        const mainImage = await processImage(
+            Images.getMainImage(rawCollection.banners, imagesMap),
+            "hero",
         );
 
-        const validBanners = processedBanners.filter(
-            (banner): banner is NonNullable<typeof banner> => banner !== null,
+        const processedImages = await Promise.all(
+            images
+                .filter((image) => image.id !== mainImage.id)
+                .map((image) => processImage(image, "hero")),
         );
 
         return {
@@ -73,14 +65,8 @@ export default defineWrappedCachedResponseHandler(
                     longDescription: translation.longDescription,
                     locale: translation.locale,
                 })),
-                mainImage: validBanners.find((banner) => banner.isPrimary),
-                images: validBanners
-                    .filter((banner) => !banner.isPrimary)
-                    .sort(
-                        (a, b) =>
-                            new Date(b.image.createdAt).getTime() -
-                            new Date(a.image.createdAt).getTime(),
-                    ),
+                mainImage,
+                images: processedImages,
                 ratings: {
                     average: calculateAverage(
                         rawCollection.ratings.map((rating) => rating.value),

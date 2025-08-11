@@ -1,6 +1,6 @@
-import { z } from "zod";
-import { pipe } from "effect";
 import type { User } from "nuxt-auth-utils";
+import { pipe } from "effect";
+import { z } from "zod";
 
 type SuccesscCode = "products-sent";
 
@@ -46,11 +46,12 @@ export default defineWrappedCachedResponseHandler(
             .where(eq(tables.collections.id, id))
             .limit(1);
 
-        if (!collection)
+        if (!collection) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "object_not_found",
             });
+        }
 
         const productIds = pipe(
             await useDrizzle()
@@ -60,7 +61,7 @@ export default defineWrappedCachedResponseHandler(
                 .orderBy(asc(tables.collectionsProducts.productId))
                 .limit(pageSize)
                 .offset((page - 1) * pageSize),
-            (ids) =>
+            ids =>
                 Array.from(new Set(ids.flatMap(({ productId }) => productId))),
         );
 
@@ -76,32 +77,32 @@ export default defineWrappedCachedResponseHandler(
 
         const favoriteProductsId = user
             ? await useDrizzle()
-                  .select({ productId: tables.productsFavorites.productId })
-                  .from(tables.productsFavorites)
-                  .where(eq(tables.productsFavorites.userId, user.id))
-                  .then(
-                      (favorites) =>
-                          new Map(
-                              favorites.map((favorite) => [
-                                  favorite.productId,
-                                  true,
-                              ]),
-                          ),
-                  )
+                .select({ productId: tables.productsFavorites.productId })
+                .from(tables.productsFavorites)
+                .where(eq(tables.productsFavorites.userId, user.id))
+                .then(
+                    favorites =>
+                        new Map(
+                            favorites.map(favorite => [
+                                favorite.productId,
+                                true,
+                            ]),
+                        ),
+                )
             : new Map<Models.Product.Base["id"], boolean>();
 
         const imageIds = Array.from(
             new Set(
-                products.flatMap((product) =>
-                    product.images.map((image) => image.imageId),
+                products.flatMap(product =>
+                    product.images.map(image => image.imageId),
                 ),
             ),
         );
 
         const categoryIds = Array.from(
             new Set(
-                products.flatMap((product) =>
-                    product.categories.map((category) => category.categoryId),
+                products.flatMap(product =>
+                    product.categories.map(category => category.categoryId),
                 ),
             ),
         );
@@ -127,7 +128,7 @@ export default defineWrappedCachedResponseHandler(
 
         const imagesMap = Images.toMap(images);
         const categoriesMap = new Map(
-            categories.map((category) => [category.id, category]),
+            categories.map(category => [category.id, category]),
         );
 
         const data = await Promise.all(
@@ -140,13 +141,13 @@ export default defineWrappedCachedResponseHandler(
                 const processedCategories = pipe(
                     product.categories
                         .map(({ categoryId }) => categoriesMap.get(categoryId))
-                        .filter((v) => v !== undefined),
+                        .filter(v => v !== undefined),
                     (categories): Models.Category.Base[] => {
-                        return categories.map((category) => ({
+                        return categories.map(category => ({
                             ...category,
                             translations:
                                 category.translations.map<Models.Category.Translation>(
-                                    (translation) => ({
+                                    translation => ({
                                         name: translation.name,
                                         description: translation.description,
                                         locale: translation.locale,
@@ -174,7 +175,7 @@ export default defineWrappedCachedResponseHandler(
                     imageCount: product.images.length,
                     ratings: {
                         average: calculateAverage(
-                            product.ratings.map((rating) => rating.value),
+                            product.ratings.map(rating => rating.value),
                             1,
                             0,
                         ),

@@ -33,28 +33,24 @@ export default function (
     });
 
     const localizedData = computed(() => {
-        if (!collection.value)
-            return;
+        if (!collection.value) return;
 
         const translation = collection.value.data.translations.find(
-            t => t.locale === locale.value,
+            (t) => t.locale === locale.value,
         );
 
-        if (!translation)
-            return;
+        if (!translation) return;
 
         return translation;
     });
 
     const allImages = computed<Models.Image.Base[]>(() => {
-        if (!collection.value)
-            return [];
+        if (!collection.value) return [];
 
         const imageList: Models.Image.Base[] = [];
 
-        if (collection.value.data.mainImage?.image) {
-            const { id, image, createdAt }
-                = collection.value.data.mainImage.image;
+        if (collection.value.data.mainImage) {
+            const { id, image, createdAt } = collection.value.data.mainImage;
 
             imageList.push({
                 id,
@@ -64,13 +60,10 @@ export default function (
         }
 
         imageList.push(
-            ...collection.value.data.images
-                .map(d => d.image)
-                .map(image => ({
-                    id: image.id,
-                    image: image.image as Branded.Base64,
-                    createdAt: new Date(image.createdAt),
-                })),
+            ...collection.value.data.images.map((image) => ({
+                ...image,
+                createdAt: new Date(image.createdAt),
+            })),
         );
 
         return imageList;
@@ -92,8 +85,7 @@ export default function (
             },
         })
             .then((response) => {
-                if (response.code !== "products-sent")
-                    return;
+                if (response.code !== "products-sent") return;
 
                 const allProducts = [
                     ...products.value,
@@ -103,12 +95,12 @@ export default function (
                             discount: Number(product.discount),
                             updatedAt: new Date(product.updatedAt),
                             createdAt: new Date(product.createdAt),
-                            categories: product.categories.map(category => ({
+                            categories: product.categories.map((category) => ({
                                 ...category,
                                 createdAt: new Date(category.createdAt),
                             })),
                             translations: product.translations.map(
-                                translation => ({
+                                (translation) => ({
                                     ...translation,
                                     specs: translation.specs as Models.Product.Specs.Union[],
                                 }),
@@ -125,14 +117,14 @@ export default function (
 
                 const uniqueProducts = Array.from(
                     new Map(
-                        allProducts.map(product => [product.id, product]),
+                        allProducts.map((product) => [product.id, product]),
                     ).values(),
                 );
 
                 products.value = uniqueProducts;
                 productMeta.value = response.meta;
             })
-            .catch(error => console.error(error));
+            .catch((error) => console.error(error));
     }
 
     return {

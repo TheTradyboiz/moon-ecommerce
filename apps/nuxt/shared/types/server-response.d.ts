@@ -1,0 +1,20 @@
+import type { ServerResponseCodes } from "#shared/types/server-response-codes";
+
+declare global {
+    namespace ServerResponse {
+        type ErrorType =
+            (typeof ServerResponseCodes.ErrorCode)[keyof typeof ServerResponseCodes.ErrorCode];
+
+        type Response<
+            SuccessCode extends string,
+            Schema extends object = object,
+        > = { code: SuccessCode } & Schema;
+
+        type Async<
+            SuccessCode extends string,
+            Schema extends object = object,
+        > = Promise<Response<SuccessCode, Schema>>;
+    }
+}
+
+

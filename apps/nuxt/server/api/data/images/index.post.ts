@@ -11,17 +11,19 @@ export default defineWrappedResponseHandler(
 
         const form = await readMultipartFormData(event);
 
-        if (!Users.hasPermission(user, "create", "images"))
+        if (!Users.hasPermission(user, "create", "images")) {
             throw createError({
                 statusCode: 401,
                 statusMessage: "unauthorized",
             });
+        }
 
-        if (!form)
+        if (!form) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "no_form_data_received",
             });
+        }
 
         const imageFields = form.filter(
             (field) =>
@@ -30,11 +32,12 @@ export default defineWrappedResponseHandler(
                 field.type?.startsWith("image/"),
         );
 
-        if (!imageFields.length)
+        if (!imageFields.length) {
             throw createError({
                 statusCode: 400,
                 statusMessage: "invalid_data",
             });
+        }
 
         const imageBuffers = await Promise.all(
             imageFields.map((field) =>
@@ -44,7 +47,7 @@ export default defineWrappedResponseHandler(
                         height: 1600,
                         fit: "inside",
                     })
-                    .jpeg({ quality: 80, progressive: true })
+                    .jpeg({ quality: 100, progressive: true })
                     .toBuffer(),
             ),
         );
@@ -58,11 +61,12 @@ export default defineWrappedResponseHandler(
             .values(savedInStorage.map((fileName) => ({ path: fileName })))
             .returning();
 
-        if (!inserted.length)
+        if (!inserted.length) {
             throw createError({
                 statusCode: 500,
                 statusMessage: "insert_error",
             });
+        }
 
         return {
             code: "image-saved",
