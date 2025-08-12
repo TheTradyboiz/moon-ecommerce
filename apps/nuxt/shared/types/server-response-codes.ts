@@ -20,5 +20,6 @@ export const ServerResponseCodes = {
         AddressNotFound: "address_not_found",
         EmptyCart: "empty_cart",
         NotEnoughInventory: "not_enough_inventory",
+        JobAlreadyExists: "job_already_exists",
     },
 } as const;

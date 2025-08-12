@@ -228,5 +228,12 @@ declare global {
                 }
             >;
         }
+
+        namespace Cron {
+            type TaskType = InferEnum<typeof tables.cronTaskType>;
+
+            type Select = InferSelectModel<typeof tables.cronTasks>;
+            type Insert = InferInsertModel<typeof tables.cronTasks>;
+        }
     }
 }
