@@ -8,7 +8,7 @@ import {
     varchar,
 } from "drizzle-orm/pg-core";
 
-export const cronTaskType = pgEnum("cron_tasks_type", ["email"]);
+export const cronTaskType = pgEnum("cron_tasks_type", ["socket-id-cleanup"]);
 
 export const cronTasks = pgTable("cron_tasks", {
     id: serial("id").primaryKey(),

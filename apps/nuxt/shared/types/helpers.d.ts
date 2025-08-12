@@ -37,3 +37,5 @@ declare global {
         [P in keyof T]: Ref<T[P]>;
     };
 }
+
+export {};

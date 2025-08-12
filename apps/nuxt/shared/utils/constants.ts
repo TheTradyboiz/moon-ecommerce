@@ -27,4 +27,8 @@ export const CONSTANTS = {
         PHONE_WITH_COUNTRY_CODE_REGEX: /^\+\d{10,}$/,
         PHONE_OR_PHONE_WITH_COUNTRY_CODE_REGEX: /^(\d{10,}|\+\d{10,})$/,
     },
+    CRON: {
+        SOCKETID_CLEANUP: "sockets-ids-cleanup-interval",
+        SOCKETID_INACTIVITY_TRESHOLD: 120000,
+    },
 } as const;
