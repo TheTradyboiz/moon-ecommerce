@@ -1,11 +1,13 @@
 <script setup lang="ts">
+    const { t } = useI18n();
+
     const selectedStatus = defineModel<Models.Collection.Status>();
 
     const statusRecord = computed<Record<Models.Collection.Status, string>>(
         () => ({
-            active: $t("models.collections.status.active"),
-            inactive: $t("models.collections.status.inactive"),
-            soon: $t("models.collections.status.soon"),
+            active: t("models.collections.status.active"),
+            inactive: t("models.collections.status.inactive"),
+            soon: t("models.collections.status.soon"),
         }),
     );
 </script>

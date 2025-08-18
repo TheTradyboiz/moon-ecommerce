@@ -39,11 +39,6 @@ declare module "#app" {
 
         $eventBus: Emitter<EventBus.Events>;
     }
-
-    interface PageMeta {
-        title: string;
-        breadcrumb: Components.Breadcrumb.PageMeta;
-    }
 }
 
 declare module "vue" {

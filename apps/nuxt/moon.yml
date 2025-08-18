@@ -20,7 +20,8 @@ tasks:
         toolchain: node
         local: true
         deps:
-            - database:tsup
+           - database:tsup
+           - shared:tsup
 
     prepare:
         command: npx nuxi prepare

@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import type { Locale } from "#i18n";
-    import { Check, Package, Plus, Trash, Upload } from "lucide-vue-next";
+    import { Check, Edit, Package, Plus, Trash, Upload } from "lucide-vue-next";
 
     const { $localeRoute } = useNuxtApp();
     const id = useRouteParams("id", -1, { transform: Number });
@@ -75,7 +75,7 @@
             displayImages.value[0]?.id !== mainImage.value?.id;
 
         const originalSecondaryImages = new Set(
-            collection.value?.data.images.map((image) => image.image.id) || [],
+            collection.value?.data.images.map((image) => image.id) || [],
         );
 
         const currentSecondaryImages = new Set(
@@ -237,6 +237,18 @@
                 ];
             })
             .catch((error) => errorToast.handle(error));
+    }
+
+    function handleProductModal() {
+        modal.loadComponent({
+            loader: () =>
+                import(
+                    "@/components/models/products/ProductsSelectSearchModal.vue"
+                ),
+            key: "products:select-search",
+        });
+
+        modal.open.value = true;
     }
 
     onMounted(() => {
@@ -403,7 +415,14 @@
                                             )
                                         "
                                         @submit="handleImagesSelect"
-                                    />
+                                    >
+                                        <template #trigger>
+                                            <Button variant="outline" size="sm">
+                                                <Edit class="mr-2 size-4" />
+                                                Editar
+                                            </Button>
+                                        </template>
+                                    </ModelsImagesSelectScroll>
                                 </div>
                             </div>
                         </CardHeader>
@@ -460,7 +479,11 @@
                                     />
                                     Productos en la coleccion
                                 </CardTitle>
-                                <Button size="sm" variant="outline">
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    @click="handleProductModal"
+                                >
                                     <Plus class="mr-2 size-4" />
                                     Agregar Productos
                                 </Button>

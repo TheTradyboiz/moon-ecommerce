@@ -12,6 +12,8 @@ tasks:
     drizzle-kit:
         command: npx drizzle-kit
         toolchain: node
+        options:
+            cache: false
 
     tsup:
         command: npx tsup

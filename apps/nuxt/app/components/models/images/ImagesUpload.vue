@@ -6,12 +6,15 @@
     import { z } from "zod";
 
     const { $eventBus } = useNuxtApp();
+    const { t } = useI18n();
+    const { loading } = useLoading();
+    const errorToast = useServerErrorToast();
 
     const { open } = useModal();
 
     const Schema = z.object({
         image: z.instanceof(FileList, {
-            message: $t("models.images.create.fields.image.valid"),
+            message: t("models.images.create.fields.image.valid"),
         }),
     });
 
@@ -101,6 +104,8 @@
     }
 
     const onSubmit = handleSubmit((values) => {
+        loading.value = true;
+
         const formData = new FormData();
 
         Array.from(values.image).forEach((file) =>
@@ -115,7 +120,7 @@
                 if (response.code !== "image-saved") return;
 
                 toast.success(
-                    $t("models.images.create.success.image_saved.title"),
+                    t("models.images.create.success.image_saved.title"),
                 );
 
                 open.value = false;
@@ -124,7 +129,12 @@
                     $eventBus.emit("images:refresh");
                 });
             })
-            .catch((error: H3Error) => useServerErrorToast().handle(error));
+            .catch((error: H3Error) => errorToast.handle(error))
+            .finally(() => (loading.value = false));
+    });
+
+    onMounted(() => {
+        loading.value = true;
     });
 
     onBeforeUnmount(() => {
@@ -162,7 +172,15 @@
                     </FormField>
                 </div>
 
-                <Button type="submit" class="w-full"> Submit </Button>
+                <Button type="submit" class="w-full" :disabled="loading">
+                    Submit
+                    <template v-if="loading">
+                        <CircularSpinner
+                            size="sm"
+                            class="border-t-blue-800 border-blue-200"
+                        />
+                    </template>
+                </Button>
             </form>
 
             <Separator />

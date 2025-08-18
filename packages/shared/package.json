@@ -1,0 +1,20 @@
+{
+    "name": "@moon-ecommerce/packages-shared",
+    "type": "module",
+    "version": "1.0.0",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "dependencies": {
+        "tsup": "^8.5.0"
+    },
+    "devDependencies": {
+        "@antfu/eslint-config": "^5.2.0",
+        "@types/node": "^24.2.0",
+        "eslint": "^9.32.0",
+        "typescript": "^5.9.2"
+    }
+}

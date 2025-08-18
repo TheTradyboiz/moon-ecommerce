@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+        "rootDir": "./src",
+        "module": "preserve",
+        "moduleResolution": "bundler",
+        "allowImportingTsExtensions": false,
+        "declaration": true,
+        "declarationMap": true,
+        "noEmit": false
+    },
+    "exclude": [
+        "tsup.config.ts"
+    ]
+}

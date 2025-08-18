@@ -80,10 +80,12 @@
         </template>
 
         <template #trigger>
-            <Button variant="outline" size="sm">
-                <Plus class="mr-2 size-4" />
-                Añadir nueva
-            </Button>
+            <slot name="trigger">
+                <Button variant="outline" size="sm">
+                    <Plus class="mr-2 size-4" />
+                    Añadir nueva
+                </Button>
+            </slot>
         </template>
 
         <template #submit> Submit </template>

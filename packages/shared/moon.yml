@@ -1,0 +1,16 @@
+$schema: https://moonrepo.dev/schemas/project.json
+
+language: typescript
+
+project:
+    name: shared
+    description: Shared constants for the Moon E-commerce project
+    owner: MauroGonzalez51
+    maintainers: [MauroGonzalez51]
+
+tasks:
+    tsup:
+        command: npx tsup
+        toolchain: node
+        options:
+            cache: false

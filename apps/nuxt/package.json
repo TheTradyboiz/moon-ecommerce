@@ -7,6 +7,7 @@
     "dependencies": {
         "@egjs/vue3-infinitegrid": "^4.12.0",
         "@moon-ecommerce/packages-database": "workspace:*",
+        "@moon-ecommerce/packages-shared": "workspace:*",
         "@nuxt/image": "^1.11.0",
         "@nuxtjs/color-mode": "^3.5.2",
         "@nuxtjs/i18n": "^10.0.4",

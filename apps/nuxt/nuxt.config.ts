@@ -1,4 +1,5 @@
 import process from "node:process";
+import { SHARED_CONFIG } from "@moon-ecommerce/packages-shared";
 import tailwindcss from "@tailwindcss/vite";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -64,7 +65,7 @@ export default defineNuxtConfig({
         ],
         customRoutes: "config",
         pages: {
-            "admin": {
+            admin: {
                 "en-US": "/admin",
                 "es-ES": "/administrador",
             },
@@ -80,7 +81,7 @@ export default defineNuxtConfig({
                 "en-US": "/admin/collections/[id]",
                 "es-ES": "/administrador/colecciones/[id]",
             },
-            "collections": {
+            collections: {
                 "en-US": "/collections",
                 "es-ES": "/colecciones",
             },
@@ -96,7 +97,7 @@ export default defineNuxtConfig({
                 "en-US": "/shopping-bag",
                 "es-ES": "/carrito",
             },
-            "orders": {
+            orders: {
                 "en-US": "/my-orders",
                 "es-ES": "/mis-pedidos",
             },
@@ -132,7 +133,7 @@ export default defineNuxtConfig({
         storage: {
             images: {
                 driver: "fs",
-                base: "./storage/images",
+                base: SHARED_CONFIG.storage.images.path,
             },
         },
     },
