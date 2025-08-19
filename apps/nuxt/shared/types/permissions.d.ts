@@ -10,10 +10,10 @@ declare global {
         };
 
         type PermissionsWithModels = ABAC.MakePermissionsWithModels<{
-            "images": Models.Image.Base;
+            images: Models.Image.Base;
             "user-address": Models.User.Address.Select;
-            "orders": Models.Order.Select;
-            "collections": Models.Collection.Base;
+            orders: Models.Order.Select;
+            collections: Models.Collection.Base;
         }>;
 
         interface CheckPermissionArgs<DataType extends object> {
@@ -21,14 +21,14 @@ declare global {
             user: Models.User.Select;
         }
 
-        type CheckPermission<K extends keyof ABAC.PermissionsWithModels>
-            = | boolean
+        type CheckPermission<K extends keyof ABAC.PermissionsWithModels> =
+            | boolean
             | (({
-                data,
-                user,
-            }: ABAC.CheckPermissionArgs<
-                ABAC.PermissionsWithModels[K]["dataType"]
-            >) => boolean);
+                  data,
+                  user,
+              }: ABAC.CheckPermissionArgs<
+                  ABAC.PermissionsWithModels[K]["dataType"]
+              >) => boolean);
 
         type PermissionsWithRoles = {
             [R in Models.User.Roles]: Partial<{
@@ -39,3 +39,5 @@ declare global {
         };
     }
 }
+
+export {};
