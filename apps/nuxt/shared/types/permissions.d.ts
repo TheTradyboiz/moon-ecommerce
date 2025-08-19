@@ -2,7 +2,7 @@ declare global {
     namespace ABAC {
         type Action = "view" | "create" | "delete" | "update";
 
-        type MakePermissionsWithModels<T extends Record<string, unknown>> = {
+        type MakePermissionsWithModels<T extends Record<string, object>> = {
             [K in keyof T]: {
                 dataType: T[K];
                 action: ABAC.Action;
